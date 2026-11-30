@@ -2,77 +2,74 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1E3A2F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QALAM">
 <title>QALAM admin</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M19 19h62v62H19z"/><path d="M50 6l44 44-44 44L6 50z"/></g></svg><b>QALAM</b> <span>admin</span></div>
-  <nav id="topnav" hidden>
-    <button class="tab on" data-tab="products">Produkter</button>
-    <button class="tab" data-tab="coming">Kommer snart</button>
-    <a class="ghost" href="../" target="_blank" rel="noopener">Se siden ↗</a>
-    <button class="ghost" id="logout">Log ud</button>
-  </nav>
+  <button class="back" id="backBtn" hidden aria-label="Tilbage"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span id="backTxt">Tilbage</span></button>
+  <h1 id="title">QALAM</h1>
+  <button class="pub" id="pubBtn" hidden>Udgiv <b id="pubN"></b></button>
 </header>
 
 <main id="app">
-  <section id="login" class="card narrow" hidden>
-    <h1>Log ind</h1>
-    <p>Admin-siden gemmer direkte i dit GitHub-repository. Den kender hverken din Stripe-nøgle eller andre hemmeligheder.</p>
-    <label>GitHub-nøgle (fine-grained token)<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
-    <label>Repository<input id="repo" value="sinan-polat/khatam" spellcheck="false"></label>
-    <label class="row"><input id="remember" type="checkbox"> Husk mig på denne enhed</label>
-    <label id="passWrap" hidden>Vælg en adgangskode til denne enhed <span class="hint">(mindst 8 tegn – nøglen gemmes krypteret)</span><input id="pass" type="password" autocomplete="new-password"></label>
-    <button class="btn" id="loginBtn">Log ind</button>
+  <section id="login" class="screen pad" hidden>
+    <div class="hero-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M19 19h62v62H19z"/><path d="M50 6l44 44-44 44L6 50z"/></g></svg><b>QALAM</b><span>Din butik</span></div>
+    <div class="group">
+      <label class="field"><span>GitHub-nøgle</span><input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <label class="field"><span>Butik (repository)</span><input id="repo" value="sinan-polat/khatam" spellcheck="false" autocapitalize="off"></label>
+    </div>
+    <div class="group">
+      <label class="switch-row"><span>Husk mig på denne telefon</span><input id="remember" type="checkbox" checked role="switch"><i></i></label>
+      <label class="field" id="passWrap"><span>Vælg en kode (mindst 8 tegn)</span><input id="pass" type="password" autocomplete="new-password" placeholder="Bruges til at låse op næste gang"></label>
+    </div>
+    <button class="big" id="loginBtn">Log ind</button>
     <p class="err" id="loginErr"></p>
-    <details class="help"><summary>Sådan laver du en nøgle (2 min)</summary>
-      <ol>
-        <li>Gå til github.com → dit profilbillede → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
-        <li>Navn: <i>QALAM admin</i>. Udløb: 90 dage.</li>
-        <li><b>Repository access:</b> <i>Only select repositories</i> → vælg kun <i>khatam</i>.</li>
-        <li><b>Permissions → Repository permissions → Contents:</b> <i>Read and write</i>. Intet andet.</li>
-        <li>Tryk <b>Generate token</b>, kopiér nøglen og indsæt den her.</li>
-      </ol>
-      <p>Nøglen kan kun ændre filerne i hjemmesidens repository. Mister du telefonen, så slet nøglen på GitHub – så virker den ikke længere.</p>
-    </details>
+    <details class="howto"><summary>Hvor får jeg en nøgle?</summary>
+      <ol><li>github.com → profilbillede → <b>Settings</b> → <b>Developer settings</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+      <li>Vælg kun repositoryet <i>khatam</i> og giv <b>Contents: Read and write</b>. Intet andet.</li>
+      <li>Kopiér nøglen og sæt den ind her.</li></ol></details>
   </section>
 
-  <section id="unlock" class="card narrow" hidden>
-    <h1>Lås op</h1>
-    <p>Din GitHub-nøgle er gemt krypteret på denne enhed.</p>
-    <label>Adgangskode<input id="upass" type="password" autocomplete="current-password"></label>
-    <button class="btn" id="unlockBtn">Lås op</button>
+  <section id="unlock" class="screen pad" hidden>
+    <div class="hero-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M19 19h62v62H19z"/><path d="M50 6l44 44-44 44L6 50z"/></g></svg><b>QALAM</b><span>Velkommen tilbage</span></div>
+    <div class="group"><label class="field"><span>Din kode</span><input id="upass" type="password" autocomplete="current-password"></label></div>
+    <button class="big" id="unlockBtn">Lås op</button>
     <p class="err" id="unlockErr"></p>
-    <p><button class="ghostlink" id="forgetDev">Glem denne enhed og log ind på ny</button></p>
+    <button class="link" id="forgetDev">Glem telefonen og log ind på ny</button>
   </section>
 
-  <section id="products" hidden>
-    <div class="bar"><h1>Produkter</h1><button class="btn sm" id="newProd">+ Nyt produkt</button></div>
-    <p class="muted">Rækkefølgen her er rækkefølgen på siden. Tryk på et produkt for at rette det.</p>
-    <div id="plist"></div>
-  </section>
-
-  <section id="coming" hidden>
-    <div class="bar"><h1>Kommer snart</h1><button class="btn sm" id="newComing">+ Tilføj</button></div>
-    <p class="muted">Vises nederst på forsiden med et "Giv mig besked"-link. Tom liste = sektionen skjules.</p>
-    <div id="clist"></div>
-  </section>
-
-  <section id="editor" hidden></section>
+  <section id="loading" class="screen pad center" hidden><div class="spin"></div><p id="loadTxt">Henter din butik …</p></section>
+  <section id="s-products" class="screen" hidden></section>
+  <section id="s-edit" class="screen" hidden></section>
+  <section id="s-sales" class="screen" hidden></section>
+  <section id="s-coming" class="screen" hidden></section>
+  <section id="s-more" class="screen" hidden></section>
 </main>
 
-<div class="savebar" id="savebar" hidden>
-  <span id="dirtyTxt">Ændringer er ikke udgivet</span>
-  <button class="ghost" id="discard">Fortryd alt</button>
-  <button class="btn" id="publish">Gem og udgiv</button>
-</div>
+<nav class="tabs" id="tabs" hidden>
+  <button data-tab="products" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Produkter</button>
+  <button data-tab="sales"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg>Salg</button>
+  <button data-tab="coming"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Kommer snart</button>
+  <button data-tab="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mere</button>
+</nav>
+
+<div class="sheet-bg" id="sheetBg" hidden></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status"></div>
+<input type="file" id="picker" accept="image/*" multiple hidden>
 <script type="module" src="admin.js"></script>
 </body>
 </html>
