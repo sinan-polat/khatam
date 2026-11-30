@@ -11,46 +11,49 @@
 //   POST /checkout          body: { items:[...], checkout:{...} }   → { url }
 //   GET  /session?id=cs_... → { paid, order, email, total }
 
-// ---- keep in step with index.html (const P, SUBJECTS and FREE / SHIP_*) ----
-const PRODUCTS = {
-  hyldeskilt: { name: 'Hyldeskilt', type: 'Ét skilt til bogreolen', price: 69, pick: 1 },
-  maktaba:    { name: 'Maktaba',    type: 'Sæt med 4 hyldeskilte',  price: 249, pick: 4 },
-  lanterne:   { name: 'Lanterne',   type: 'Lanterne med LED-lys',
-                sizes: { lille: ['Lille', 99], mellem: ['Mellem', 149], stor: ['Stor', 199], saet: ['Sæt med alle 3', 275] } },
-  pyntkasse:  { name: 'Ramadan-pyntkasse', type: 'Dørskilt + 9 dele til ophæng', price: 299 },
-  bordkasse:  { name: 'Ramadan-bordpyntkasse', type: 'Til 6 personer', price: 349 },
-  qibla:      { name: 'Qibla-markør', type: 'Pil', colors: { sortguld: 'Sort med guld', hvid: 'Hvid med sort' },
-                sizes: { 1: ['1 stk', 79], 4: ['4 stk', 249] } },
-  bogmaerker: { name: 'Bogmærker', type: 'Bogmærke',
-                sizes: { saet: ['Alle 6', 129], mihrab: ['Mihrab', 25], kuppel: ['Kuppel', 25], hilal: ['Hilal', 25], linje: ['Linje', 25], stjerne: ['Stjerne', 25], buer: ['Buer', 25] } },
-};
+// ---- Produkter og priser hentes fra hjemmesiden (data/products.json) – samme fil, som admin-siden retter.
+// Workeren stoler aldrig på priser fra browseren. Fragt står her:
 const FREE = 349, SHIP_PS = 45, SHIP_HOME = 59, HOME_UPGRADE = 15;
+const MIN_PRICE = 10; // sikkerhedsnet: varer under 10 kr afvises (beskytter mod en fejl eller et hack i produktfilen)
 const SUBJECTS = { quran: 'Quran', tafsir: 'Tafsir', hadith: 'Hadith', aqidah: 'Aqidah', fiqh: 'Fiqh', seerah: 'Seerah', tazkiyah: 'Tazkiyah', adab: 'Adab', tarikh: 'Tarikh' };
 const ALLOWED_ORIGINS = ['https://qalam.dk', 'https://www.qalam.dk', 'https://sinan-polat.github.io', 'http://localhost:8765', 'http://127.0.0.1:8765'];
 
-const clean = (s, n = 40) => String(s ?? '').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, n);
-const price = it => { const p = PRODUCTS[it.id]; return p.sizes ? p.sizes[it.size][1] : p.price; };
-const title = it => { const p = PRODUCTS[it.id]; if (it.id === 'bogmaerker' && it.size !== 'saet') return 'Bogmærke – ' + p.sizes[it.size][0]; return p.sizes ? `${p.name} – ${p.sizes[it.size][0].toLowerCase()}` : `${p.name} – ${p.type}`; };
-function describe(it) {
-  if (it.subjects) return 'Emner: ' + it.subjects.map(k => SUBJECTS[k]).join(', ');
-  if (it.color) return 'Farve: ' + PRODUCTS[it.id].colors[it.color];
-  if (it.id === 'lanterne') return it.size === 'saet' ? 'Lille, mellem og stor · 3 LED-lys med batteri' : 'Inkl. LED-lys med batteri';
-  if (it.id === 'bogmaerker') return it.size === 'saet' ? 'Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer' : 'Design: ' + PRODUCTS.bogmaerker.sizes[it.size][0];
-  return PRODUCTS[it.id].type;
+let CATALOG = null, CATALOG_AT = 0;
+async function catalog(env) {
+  if (CATALOG && Date.now() - CATALOG_AT < 60_000) return CATALOG;
+  const site = (env.SITE_URL || 'https://qalam.dk').replace(/\/$/, '');
+  const res = await fetch(`${site}/data/products.json`, { cf: { cacheTtl: 60 } });
+  if (!res.ok) { if (CATALOG) return CATALOG; throw new Error('Butikken kan ikke hente priserne lige nu. Prøv igen om lidt.'); }
+  const data = await res.json();
+  CATALOG = Object.fromEntries((data.products || []).filter(p => !p.hidden).map(p => [p.id, p])); CATALOG_AT = Date.now();
+  return CATALOG;
 }
 
-function readItems(raw) {
+const clean = (s, n = 40) => String(s ?? '').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, n);
+const sizeOf = (p, it) => (p.sizes || []).find(s => s.id === it.size);
+const price = (P, it) => { const p = P[it.id]; return p.sizes ? sizeOf(p, it).price : p.price; };
+const title = (P, it) => { const p = P[it.id]; return p.sizes ? `${p.name} – ${sizeOf(p, it).label}` : `${p.name}${p.type ? ' – ' + p.type : ''}`; };
+function describe(P, it) {
+  const p = P[it.id], parts = [];
+  if (it.subjects) parts.push('Emner: ' + it.subjects.map(k => SUBJECTS[k]).join(', '));
+  if (it.color) parts.push('Farve: ' + p.colors.find(c => c.id === it.color).label);
+  const s = p.sizes && sizeOf(p, it); if (s && s.meta) parts.push(s.meta);
+  return parts.join(' · ') || p.type || p.name;
+}
+
+function readItems(P, raw) {
   if (!Array.isArray(raw) || !raw.length || raw.length > 30) throw new Error('Kurven er tom eller ugyldig.');
   return raw.map(r => {
-    const p = PRODUCTS[r.id]; if (!p) throw new Error('Varen findes ikke længere. Tøm kurven og prøv igen.');
+    const p = P[r.id]; if (!p) throw new Error('Varen findes ikke længere. Tøm kurven og prøv igen.');
     const it = { id: r.id, qty: Math.max(1, Math.min(20, parseInt(r.qty, 10) || 1)) };
-    if (p.sizes) { if (!p.sizes[r.size]) throw new Error('Vælg en størrelse.'); it.size = r.size; }
-    if (p.colors) { if (!p.colors[r.color]) throw new Error('Vælg en farve.'); it.color = r.color; }
+    if (p.sizes) { if (!sizeOf(p, r)) throw new Error('Vælg en variant.'); it.size = r.size; }
+    if (p.colors) { if (!p.colors.some(c => c.id === r.color)) throw new Error('Vælg en farve.'); it.color = r.color; }
     if (p.pick) {
       const s = Array.isArray(r.subjects) ? r.subjects.filter(k => SUBJECTS[k]) : [];
-      if (s.length !== p.pick) throw new Error(p.pick === 1 ? 'Vælg et emne.' : 'Vælg 4 emner.');
+      if (s.length !== p.pick) throw new Error(p.pick === 1 ? 'Vælg et emne.' : `Vælg ${p.pick} emner.`);
       it.subjects = s;
     }
+    if (!(price(P, it) >= MIN_PRICE)) throw new Error('Prisen på en vare ser forkert ud. Skriv til os.');
     return it;
   });
 }
@@ -76,8 +79,9 @@ async function stripe(env, method, path, body) {
 
 async function createCheckout(req, env) {
   const { items: raw, checkout: c = {} } = await req.json();
-  const items = readItems(raw);
-  const goods = items.reduce((a, it) => a + price(it) * it.qty, 0);
+  const P = await catalog(env);
+  const items = readItems(P, raw);
+  const goods = items.reduce((a, it) => a + price(P, it) * it.qty, 0);
   const free = goods >= FREE, home = c.ship === 'home';
   const ship = home ? (free ? HOME_UPGRADE : SHIP_HOME) : (free ? 0 : SHIP_PS);
   const site = (env.SITE_URL || 'https://qalam.dk').replace(/\/$/, '');
@@ -89,14 +93,14 @@ async function createCheckout(req, env) {
 
   const line_items = items.map(it => ({
     quantity: it.qty,
-    price_data: { currency: 'dkk', unit_amount: price(it) * 100,
-      product_data: { name: title(it), description: describe(it).slice(0, 480) } },
+    price_data: { currency: 'dkk', unit_amount: price(P, it) * 100,
+      product_data: { name: title(P, it), description: describe(P, it).slice(0, 480) } },
   }));
   if (ship) line_items.push({ quantity: 1, price_data: { currency: 'dkk', unit_amount: ship * 100,
     product_data: { name: home ? 'Levering til døren (PostNord)' : 'Levering til PostNord pakkeshop' } } });
 
   const metadata = { ordre: order, levering: home ? 'Til døren' : 'Pakkeshop', telefon: phone, besked: clean(c.note, 480) };
-  items.forEach((it, i) => { metadata[`vare_${i + 1}`] = `${it.qty} × ${title(it)}: ${describe(it)}`.slice(0, 480); });
+  items.forEach((it, i) => { metadata[`vare_${i + 1}`] = `${it.qty} × ${title(P, it)}: ${describe(P, it)}`.slice(0, 480); });
 
   const session = await stripe(env, 'POST', 'checkout/sessions', {
     mode: 'payment', locale: 'da', client_reference_id: order,

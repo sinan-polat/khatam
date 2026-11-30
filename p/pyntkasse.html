@@ -649,43 +649,11 @@ const CHECKOUT_API = 'https://qalam-checkout.sinanp2020.workers.dev';
 const FREE = 349, SHIP_PS = 45, SHIP_HOME = 59, HOME_UPGRADE = 15;
 const RAMADAN_DEADLINE = new Date('2027-01-25T23:59:59+01:00');
 const SUBJECTS = [['quran','Quran','القرآن'],['tafsir','Tafsir','التفسير'],['hadith','Hadith','الحديث'],['aqidah','Aqidah','العقيدة'],['fiqh','Fiqh','الفقه'],['seerah','Seerah','السيرة'],['tazkiyah','Tazkiyah','التزكية'],['adab','Adab','الآداب'],['tarikh','Tarikh','التاريخ']];
-/* Products. Keep prices in step with stripe-worker/worker.js */
-const P = [
- {id:'hyldeskilt', name:'Hyldeskilt', ar:'', seo:'Hyldeskilt med arabisk kalligrafi – 69 kr', type:'Ét skilt til bogreolen', price:69, pick:1, imgs:['hyldeskilt-1','hyldeskilt-2','hyldeskilt-4'],
-  lead:'Et skilt med emnet i arabisk kalligrafi, så dine bøger om fx Fiqh eller Seerah altid er lige til at finde.',
-  details:'Printet i sort med guld skrift, dobbelt guldkant og en rosette i hver side. Står selv på hylden foran eller ved siden af bøgerne. Til brug inde.'},
- {id:'maktaba', name:'Maktaba', ar:'مكتبة', seo:'Maktaba – 4 hyldeskilte med arabisk kalligrafi', type:'Sæt med 4 hyldeskilte', price:249, compare:276, pick:4, imgs:['maktaba-1','maktaba-3','hyldeskilt-3'],
-  lead:'Fire hyldeskilte, du selv sammensætter. Vælg de fire emner, du har flest bøger om, og giv hver bog sin plads.',
-  details:'Fire skilte i sort med guld skrift og dobbelt guldkant. Står selv på hylden. Til brug inde.'},
- {id:'lanterne', name:'Lanterne', ar:'فانوس', seo:'Ramadan-lanterne med LED-lys – fra 99 kr', type:'Med LED-lys i 3 størrelser', price:99, imgs:['lanterne-1','lanterne-2'],
-  tag:'3 størrelser', defSize:'mellem',
-  sizes:[{id:'lille',label:'Lille',price:99,meta:'Inkl. LED-lys'},{id:'mellem',label:'Mellem',price:149,meta:'Inkl. LED-lys'},{id:'stor',label:'Stor',price:199,meta:'Inkl. LED-lys'},{id:'saet',label:'Sæt med alle 3',price:275,compare:447,meta:'Lille, mellem og stor · 3 LED-lys'}],
-  lead:'En lanterne med kuppel og stjernemønster i sort og guld. LED-lyset i bunden skinner gennem stjernerne. Til Ramadan, Eid eller hele året.',
-  details:'Sort med guldkant og stjernemønster. LED-lys med batteri følger med i bunden (sættet har 3 lys). Fås i lille, mellem og stor. Til brug inde.'},
- {id:'pyntkasse', name:'Ramadan-pyntkasse', ar:'رمضان كريم', seo:'Ramadan-pyntkasse: dørskilt og ophæng i sort og guld – 299 kr', type:'Dørskilt + 9 dele til ophæng', price:299, tag:'Ramadan', imgs:['pyntkasse-1','pyntkasse-2','pyntkasse-3'],
-  lead:'Alt til at pynte op til Ramadan i én kasse: et dørskilt med Ramadan Kareem og ni dele til ophæng – måner, stjerner og små lanterner.',
-  details:'Dørskilt med Ramadan Kareem på arabisk og dansk, 176 × 176 mm, med hul til ophæng. Ophæng: 2 måner, 5 stjerner og 2 mini-lanterner med huller til snor. Sort med hævet guld. Til brug inde.'},
- {id:'bordkasse', name:'Ramadan-bordpyntkasse', ar:'إفطار', seo:'Ramadan-bordpyntkasse til 6 personer – 349 kr', type:'Iftar-bordet til 6 personer', price:349, tag:'Til 6 personer', imgs:['bordkasse-1','bordkasse-2','bordkasse-3'],
-  lead:'Dæk iftar-bordet i samme stil: servietringe, daddelholdere og små kort med duaen til at bryde fasten – til 6 personer.',
-  details:'6 servietringe med stjernemønster, 6 daddelholdere og 6 duakort (A6) med holder. Duaen står på arabisk og dansk. Sort med guld. PLA er ikke godkendt til fødevarer, så læg et stykke papir under dadlen.'},
- {id:'qibla', name:'Qibla-markør', ar:'القبلة', seo:'Qibla-markør – pil med القبلة i sort/guld eller hvid – 79 kr', type:'Sort med guld eller hvid', price:79, tag:'2 farver', imgs:['qibla-1','qibla-2','qibla-3'],
-  colors:[{id:'sortguld',label:'Sort med guld'},{id:'hvid',label:'Hvid med sort'}], optLabel:'Antal', defSize:'1',
-  sizes:[{id:'1',label:'1 stk',price:79},{id:'4',label:'4 stk',price:249,compare:316}],
-  lead:'En pil med القبلة og Kaba, så det er nemt at finde retningen til bøn – hjemme, i gæsteværelset eller på kontoret.',
-  details:'133 × 70 mm og 5 mm tyk. Fås sort med guld skrift eller hvid med sort skrift. Til brug inde.'},
- {id:'bogmaerker', name:'Bogmærker', ar:'', seo:'Bogmærker med islamisk mønster i sort og guld – 25 kr', type:'6 designs i sort og guld', price:25, tag:'6 designs', optLabel:'Design', defSize:'saet', imgs:['bogmaerker-1','bogmaerker-3','bogmaerker-2'],
-  sizes:[{id:'saet',label:'Alle 6',price:129,compare:150},{id:'mihrab',label:'Mihrab',price:25},{id:'kuppel',label:'Kuppel',price:25},{id:'hilal',label:'Hilal',price:25},{id:'linje',label:'Linje',price:25},{id:'stjerne',label:'Stjerne',price:25},{id:'buer',label:'Buer',price:25}],
-  lead:'Tynde bogmærker med buer, stjernemønstre og halvmåne i sort og guld. Til Koranen, dine bøger eller som en lille gave.',
-  details:'Seks designs: Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer. Sort med guldkant. Køb ét eller alle seks for 129 kr.'},
-];
+/* Produkter og "Kommer snart" kommer fra data/products.json. Ret dem på qalam.dk/admin (eller i filen + kør node tools/seo.mjs). */
+/*DATA*/const P = [{"id":"pyntkasse","name":"Ramadan-pyntkasse","ar":"رمضان كريم","seo":"Ramadan-pyntkasse: dørskilt og ophæng i sort og guld – 299 kr","type":"Dørskilt + 9 dele til ophæng","price":299,"tag":"Ramadan","imgs":["pyntkasse-1","pyntkasse-2","pyntkasse-3"],"lead":"Alt til at pynte op til Ramadan i én kasse: et dørskilt med Ramadan Kareem og ni dele til ophæng – måner, stjerner og små lanterner.","details":"Dørskilt med Ramadan Kareem på arabisk og dansk, 176 × 176 mm, med hul til ophæng. Ophæng: 2 måner, 5 stjerner og 2 mini-lanterner med huller til snor. Sort med hævet guld. Til brug inde.","section":"ramadan"},{"id":"bordkasse","name":"Ramadan-bordpyntkasse","ar":"إفطار","seo":"Ramadan-bordpyntkasse til 6 personer – 349 kr","type":"Iftar-bordet til 6 personer","price":349,"tag":"Til 6 personer","imgs":["bordkasse-1","bordkasse-2","bordkasse-3"],"lead":"Dæk iftar-bordet i samme stil: servietringe, daddelholdere og små kort med duaen til at bryde fasten – til 6 personer.","details":"6 servietringe med stjernemønster, 6 daddelholdere og 6 duakort (A6) med holder. Duaen står på arabisk og dansk. Sort med guld. PLA er ikke godkendt til fødevarer, så læg et stykke papir under dadlen.","section":"ramadan"},{"id":"lanterne","name":"Lanterne","ar":"فانوس","seo":"Ramadan-lanterne med LED-lys – fra 99 kr","type":"Med LED-lys i 3 størrelser","price":99,"imgs":["lanterne-1","lanterne-2"],"tag":"3 størrelser","defSize":"mellem","sizes":[{"id":"lille","label":"Lille","price":99,"meta":"Inkl. LED-lys"},{"id":"mellem","label":"Mellem","price":149,"meta":"Inkl. LED-lys"},{"id":"stor","label":"Stor","price":199,"meta":"Inkl. LED-lys"},{"id":"saet","label":"Sæt med alle 3","price":275,"compare":447,"meta":"Lille, mellem og stor · 3 LED-lys"}],"lead":"En lanterne med kuppel og stjernemønster i sort og guld. LED-lyset i bunden skinner gennem stjernerne. Til Ramadan, Eid eller hele året.","details":"Sort med guldkant og stjernemønster. LED-lys med batteri følger med i bunden (sættet har 3 lys). Fås i lille, mellem og stor. Til brug inde.","section":"ramadan"},{"id":"hyldeskilt","name":"Hyldeskilt","ar":"","seo":"Hyldeskilt med arabisk kalligrafi – 69 kr","type":"Ét skilt til bogreolen","price":69,"pick":1,"imgs":["hyldeskilt-1","hyldeskilt-2","hyldeskilt-4"],"lead":"Et skilt med emnet i arabisk kalligrafi, så dine bøger om fx Fiqh eller Seerah altid er lige til at finde.","details":"Printet i sort med guld skrift, dobbelt guldkant og en rosette i hver side. Står selv på hylden foran eller ved siden af bøgerne. Til brug inde.","section":"hjem"},{"id":"maktaba","name":"Maktaba","ar":"مكتبة","seo":"Maktaba – 4 hyldeskilte med arabisk kalligrafi","type":"Sæt med 4 hyldeskilte","price":249,"compare":276,"pick":4,"imgs":["maktaba-1","maktaba-3","hyldeskilt-3"],"lead":"Fire hyldeskilte, du selv sammensætter. Vælg de fire emner, du har flest bøger om, og giv hver bog sin plads.","details":"Fire skilte i sort med guld skrift og dobbelt guldkant. Står selv på hylden. Til brug inde.","section":"hjem"},{"id":"qibla","name":"Qibla-markør","ar":"القبلة","seo":"Qibla-markør – pil med القبلة i sort/guld eller hvid – 79 kr","type":"Sort med guld eller hvid","price":79,"tag":"2 farver","imgs":["qibla-1","qibla-2","qibla-3"],"colors":[{"id":"sortguld","label":"Sort med guld"},{"id":"hvid","label":"Hvid med sort"}],"optLabel":"Antal","defSize":"1","sizes":[{"id":"1","label":"1 stk","price":79},{"id":"4","label":"4 stk","price":249,"compare":316}],"lead":"En pil med القبلة og Kaba, så det er nemt at finde retningen til bøn – hjemme, i gæsteværelset eller på kontoret.","details":"133 × 70 mm og 5 mm tyk. Fås sort med guld skrift eller hvid med sort skrift. Til brug inde.","section":"hjem"},{"id":"bogmaerker","name":"Bogmærker","ar":"","seo":"Bogmærker med islamisk mønster i sort og guld – 25 kr","type":"6 designs i sort og guld","price":25,"tag":"6 designs","optLabel":"Design","defSize":"saet","imgs":["bogmaerker-1","bogmaerker-3","bogmaerker-2"],"sizes":[{"id":"saet","label":"Alle 6","price":129,"compare":150},{"id":"mihrab","label":"Mihrab","price":25},{"id":"kuppel","label":"Kuppel","price":25},{"id":"hilal","label":"Hilal","price":25},{"id":"linje","label":"Linje","price":25},{"id":"stjerne","label":"Stjerne","price":25},{"id":"buer","label":"Buer","price":25}],"lead":"Tynde bogmærker med buer, stjernemønstre og halvmåne i sort og guld. Til Koranen, dine bøger eller som en lille gave.","details":"Seks designs: Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer. Sort med guldkant. Køb ét eller alle seks for 129 kr.","section":"hjem"}];
+const COMING = [{"t":"Dørskilt med familienavn","ar":"بيت","d":"Familiens navn på arabisk og dansk i sort og guld til hoveddøren."},{"t":"Eid Mubarak-bordskilt","ar":"عيد مبارك","d":"Et lille skilt til Eid-bordet, der passer til lanternerne."},{"t":"Flere emner til hyldeskilte","ar":"مكتبة","d":"Fx Lughah, Usul al-Fiqh og Du'a. Skriv, hvilket emne du mangler."}];/*/DATA*/
 const byId = id => P.find(p => p.id === id);
 const colorOf = (p,i) => p.colors && i.color ? (p.colors.find(c=>c.id===i.color)||{}).label : '';
-/* "Kommer snart" – edit or empty this list. Each gets a "Giv mig besked" mail link. */
-const COMING = [
-  {t:'Dørskilt med familienavn', ar:'بيت', d:'Familiens navn på arabisk og dansk i sort og guld til hoveddøren.'},
-  {t:'Eid Mubarak-bordskilt', ar:'عيد مبارك', d:'Et lille skilt til Eid-bordet, der passer til lanternerne.'},
-  {t:'Flere emner til hyldeskilte', ar:'مكتبة', d:'Fx Lughah, Usul al-Fiqh og Du\'a. Skriv, hvilket emne du mangler.'},
-];
 const SEAL = '<g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-width="2.42"><polygon points="81.11,81.11 18.89,81.11 18.89,18.89 81.11,18.89"/><polygon points="94.00,50.00 50.00,94.00 6.00,50.00 50.00,6.00"/><polygon points="76.76,76.76 23.24,76.76 23.24,23.24 76.76,23.24" stroke-width="1.09"/><polygon points="87.84,50.00 50.00,87.84 12.16,50.00 50.00,12.16" stroke-width="1.09"/><polygon points="69.11,57.91 57.91,69.11 42.09,69.11 30.89,57.91 30.89,42.09 42.09,30.89 57.91,30.89 69.11,42.09" stroke-width="1.45"/></g><polygon points="50.00,42.52 51.43,46.54 55.29,44.71 53.46,48.57 57.48,50.00 53.46,51.43 55.29,55.29 51.43,53.46 50.00,57.48 48.57,53.46 44.71,55.29 46.54,51.43 42.52,50.00 46.54,48.57 44.71,44.71 48.57,46.54" fill="currentColor"/>';
 
 /* ================= helpers ================= */
@@ -696,7 +664,7 @@ const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.pa
 const subj = k => SUBJECTS.find(s => s[0] === k);
 const fromPrice = p => p.sizes ? Math.min(...p.sizes.map(s=>s.price)) : p.price;
 const unit = i => { const p = byId(i.id); if(!p) return 0; if(p.sizes){ const s = p.sizes.find(x=>x.id===i.size); return s ? s.price : 0; } return p.price; };
-const img = (k, small) => `img/p/${k}${small?'-s':''}.webp`;
+const img = (k, small) => { const m=String(k).match(/^(.*)\.(jpe?g|png|webp)$/i); return m ? `img/p/${m[1]}${small?'-s':''}.${m[2]}` : `img/p/${k}${small?'-s':''}.webp`; };
 const ICON = {
   check:'<path d="m5 12 4 4 10-10"/>', truck:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/>',
   back:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-2"/>', dk:'<path d="M3 5h18v14H3z"/><path d="M9 5v14M3 12h18"/>',
@@ -850,7 +818,7 @@ const trustHtml = () => `<div class="trust">
 
 const ORN = `<div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 100 100">${SEAL}</svg><i></i></div>`;
 function viewHome(){
-  const ids = l => l.map(byId).filter(Boolean).map(card).join('');
+  const sec = k => P.filter(p=>(p.section||'hjem')===k).map(card).join('');
   return `<section class="hero">
     <picture><source media="(max-width:900px)" srcset="img/hero-1000.jpg"><img src="img/hero-wide-1200.jpg" srcset="img/hero-wide-1200.jpg 1200w, img/hero-wide.jpg 2400w" sizes="100vw" alt="Lanterne og hyldeskiltet Fiqh i sort og guld" fetchpriority="high"></picture>
     <div class="wrap">${ORN}
@@ -861,11 +829,11 @@ function viewHome(){
   <div class="wrap">${trustHtml()}</div>
   <section class="sec band" id="shop"><div class="wrap">
     <div class="sec-h cen">${ORN}<h2>Klar til Ramadan</h2><p>Pynt til døren, bordet og stuen i samme sort og guld. Bestil senest 25. januar, så når det frem i god tid.</p></div>
-    <div class="grid">${ids(['pyntkasse','bordkasse','lanterne'])}</div>
+    <div class="grid">${sec('ramadan')}</div>
   </div></section>
   <section class="sec" id="hjem"><div class="wrap">
     <div class="sec-h cen">${ORN}<h2>Til hjemmet og bøgerne</h2><p>Skilte til reolen, en pil mod Qibla og bogmærker – lavet, når du bestiller.</p></div>
-    <div class="grid g4">${ids(['hyldeskilt','maktaba','qibla','bogmaerker'])}</div>
+    <div class="grid ${P.filter(p=>(p.section||'hjem')==='hjem').length%4===0?'g4':''}">${sec('hjem')}</div>
   </div></section>
   <section class="sec bg-panel"><div class="wrap split">
     <img src="${img('maktaba-1')}" alt="Fire hyldeskilte: Fiqh, Adab, Seerah og Tazkiyah" loading="lazy">
@@ -1162,7 +1130,7 @@ function route(){
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]'); if(!a || e.metaKey || e.ctrlKey || a.target) return;
   const href = a.getAttribute('href'); let m; if(href.startsWith('#')||/\.html$/.test(href)) navFwd = true;
-  if((m = href.match(/^(?:\.\.\/)?p\/([a-z]+)\.html$/))){ e.preventDefault(); closeMenu(); location.hash = '#/p/'+m[1]; }
+  if((m = href.match(/^(?:\.\.\/)?p\/([a-z0-9]+)\.html$/))){ e.preventDefault(); closeMenu(); location.hash = '#/p/'+m[1]; }
   else if(/^(?:\.\.\/)?levering-og-faq\.html$/.test(href)){ e.preventDefault(); closeMenu(); location.hash = '#/info'; }
   else if(href==='#shop'){ e.preventDefault(); closeMenu(); $$('[data-tab]').forEach(t=>t.classList.toggle('on', t.dataset.tab==='shop'));
     if($('#shop')) goTo($('#shop .sec-h')); else { window._toShop = true; location.hash = '#/'; } }

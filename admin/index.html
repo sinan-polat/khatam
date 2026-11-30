@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>QALAM admin</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M19 19h62v62H19z"/><path d="M50 6l44 44-44 44L6 50z"/></g></svg><b>QALAM</b> <span>admin</span></div>
+  <nav id="topnav" hidden>
+    <button class="tab on" data-tab="products">Produkter</button>
+    <button class="tab" data-tab="coming">Kommer snart</button>
+    <a class="ghost" href="../" target="_blank" rel="noopener">Se siden ↗</a>
+    <button class="ghost" id="logout">Log ud</button>
+  </nav>
+</header>
+
+<main id="app">
+  <section id="login" class="card narrow" hidden>
+    <h1>Log ind</h1>
+    <p>Admin-siden gemmer direkte i dit GitHub-repository. Den kender hverken din Stripe-nøgle eller andre hemmeligheder.</p>
+    <label>GitHub-nøgle (fine-grained token)<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <label>Repository<input id="repo" value="sinan-polat/khatam" spellcheck="false"></label>
+    <label class="row"><input id="remember" type="checkbox"> Husk mig på denne enhed</label>
+    <label id="passWrap" hidden>Vælg en adgangskode til denne enhed <span class="hint">(mindst 8 tegn – nøglen gemmes krypteret)</span><input id="pass" type="password" autocomplete="new-password"></label>
+    <button class="btn" id="loginBtn">Log ind</button>
+    <p class="err" id="loginErr"></p>
+    <details class="help"><summary>Sådan laver du en nøgle (2 min)</summary>
+      <ol>
+        <li>Gå til github.com → dit profilbillede → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+        <li>Navn: <i>QALAM admin</i>. Udløb: 90 dage.</li>
+        <li><b>Repository access:</b> <i>Only select repositories</i> → vælg kun <i>khatam</i>.</li>
+        <li><b>Permissions → Repository permissions → Contents:</b> <i>Read and write</i>. Intet andet.</li>
+        <li>Tryk <b>Generate token</b>, kopiér nøglen og indsæt den her.</li>
+      </ol>
+      <p>Nøglen kan kun ændre filerne i hjemmesidens repository. Mister du telefonen, så slet nøglen på GitHub – så virker den ikke længere.</p>
+    </details>
+  </section>
+
+  <section id="unlock" class="card narrow" hidden>
+    <h1>Lås op</h1>
+    <p>Din GitHub-nøgle er gemt krypteret på denne enhed.</p>
+    <label>Adgangskode<input id="upass" type="password" autocomplete="current-password"></label>
+    <button class="btn" id="unlockBtn">Lås op</button>
+    <p class="err" id="unlockErr"></p>
+    <p><button class="ghostlink" id="forgetDev">Glem denne enhed og log ind på ny</button></p>
+  </section>
+
+  <section id="products" hidden>
+    <div class="bar"><h1>Produkter</h1><button class="btn sm" id="newProd">+ Nyt produkt</button></div>
+    <p class="muted">Rækkefølgen her er rækkefølgen på siden. Tryk på et produkt for at rette det.</p>
+    <div id="plist"></div>
+  </section>
+
+  <section id="coming" hidden>
+    <div class="bar"><h1>Kommer snart</h1><button class="btn sm" id="newComing">+ Tilføj</button></div>
+    <p class="muted">Vises nederst på forsiden med et "Giv mig besked"-link. Tom liste = sektionen skjules.</p>
+    <div id="clist"></div>
+  </section>
+
+  <section id="editor" hidden></section>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+  <span id="dirtyTxt">Ændringer er ikke udgivet</span>
+  <button class="ghost" id="discard">Fortryd alt</button>
+  <button class="btn" id="publish">Gem og udgiv</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

@@ -42,7 +42,7 @@ favicon.svg     ikon
 - **Billeder:** stemningsbillederne er visualiseringer. Udskift dem med rigtige fotos med samme filnavn.
 
 ## Redigering
-Produkter, priser og tekster står i `index.html` i listen `const P = [...]`.
+Produkter, priser og tekster står i `data/products.json` – ret dem på qalam.dk/admin.
 Fragtgrænse og fragtpriser: `const FREE = 349, SHIP_PS = 45, SHIP_HOME = 59, HOME_UPGRADE = 15`.
 
 ## Nye funktioner (salg og synlighed)
@@ -98,3 +98,18 @@ Cookie-banneret med Consent Mode v2 tænder selv, når `GOOGLE_TAG_ID` er udfyld
 3. Tilmeldingen dukker så op på forsiden, og privatlivspolitikken nævner Brevo automatisk.
 
 Kør `node tools/seo.mjs` efter hver ændring, og commit/push som altid.
+
+## Admin-side (qalam.dk/admin)
+
+Ret produkter, priser, tekster, billeder og "Kommer snart" uden at røre koden. "Gem og udgiv" laver ét commit på GitHub, og siden er opdateret efter ca. 1 minut.
+
+- **Data:** Alle produkter står i `data/products.json`. `index.html` og produktsiderne bygges ud fra den af `tools/build-core.mjs` (samme kode i admin og i `node tools/seo.mjs`).
+- **Login:** en fine-grained GitHub-nøgle med *kun* dette repository og *kun* "Contents: Read and write", gerne 90 dages udløb. Vejledning står på login-siden.
+- **Sikkerhed:**
+  - Der ligger ingen hemmeligheder i admin-siden eller i repositoryet. Stripe-nøglen findes kun i Cloudflare, og GitHub-nøglen kan ikke nå den.
+  - GitHub-nøglen gemmes aldrig i klartekst. Uden "Husk mig" er den kun i hukommelsen. Med "Husk mig" er den krypteret med din adgangskode.
+  - Admin-siden må kun tale med api.github.com (Content-Security-Policy) og er skjult for Google.
+  - Betalingsserveren henter priser fra `data/products.json` og afviser varer under 10 kr, så selv en fejl i filen ikke kan sælge varer for 1 kr.
+  - Mister du en enhed: slet nøglen på GitHub (Settings → Developer settings → Fine-grained tokens).
+- **Billeder:** uploades fra computer eller telefon og gemmes automatisk i 1600 og 800 px. Vælg "Foto" (udfylder billedet) eller "Produkt på beige baggrund".
+- **Ændrer du filerne direkte** (fx `data/products.json`), så kør `node tools/seo.mjs` før commit.
