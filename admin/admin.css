@@ -143,3 +143,10 @@ main{max-width:640px;margin:0 auto}
 
 .toast{position:fixed;left:50%;bottom:calc(90px + var(--safe-b));transform:translate(-50%,20px);background:rgba(28,27,25,.92);color:#fff;padding:11px 18px;border-radius:14px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;z-index:50;font-size:15px;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.vrow{gap:8px}.vrow .vl{flex:1;min-width:0;border:0;outline:0;font-size:17px;background:transparent}
+.vrow .vp{flex:0 0 100px}.vrow .vp input{width:100%;border:0;outline:0;font-size:17px;text-align:right;background:transparent}
+.vrow .x{width:32px;height:32px;border-radius:50%;background:var(--bg);color:var(--muted);flex:none}
+a.row{color:inherit;text-decoration:none}
+.tile[role=button]{cursor:pointer}
+.mvr button{width:44px;height:36px;border-radius:10px;background:var(--bg);font-size:18px}
+.ring span{font-size:12px}
