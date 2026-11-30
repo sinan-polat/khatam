@@ -1,7 +1,7 @@
 // Builds real, crawlable pages from index.html so Google can index each product and the FAQ:
 //   p/<id>.html                 one page per product (hyldeskilt, maktaba, lanterne)
 //   levering-og-faq.html        delivery, returns and FAQ
-// Each page is a full copy of the shop that opens directly on its own view (window.KHATAM_BOOT), with its own
+// Each page is a full copy of the shop that opens directly on its own view (window.QALAM_BOOT), with its own
 // title, description, canonical address, share image and structured data.
 // Old product and category addresses become small redirect pages, so old links and Google results still work.
 // Also writes sitemap.xml, robots.txt and products.xml (Google Merchant Center feed).
@@ -26,7 +26,7 @@ const x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>
 function page({ file, boot, title, desc, img, ld, depth, alt, type }) {
   const url = SITE + file;
   const head = `<!--seo-->
-${depth ? '<base href="../">\n' : ''}<script>window.KHATAM_BOOT = ${JSON.stringify(boot)};</script>
+${depth ? '<base href="../">\n' : ''}<script>window.QALAM_BOOT = ${JSON.stringify(boot)};</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
@@ -73,7 +73,7 @@ const urls = [SITE], feed = [];
 for (const p of P) {
   const file = `p/${p.id}.html`, url = SITE + file, name = `${p.name} – ${p.type}`, images = pics(p);
   let desc = `${p.lead} ${p.sizes ? 'Fra ' + Math.min(...p.sizes.map(s => s.price)) : p.price} kr. Gratis fragt over ${FREE} kr.`;
-  if (desc.length > 158) desc = `${p.name} i sort og guld. ${p.sizes ? 'Fra ' + Math.min(...p.sizes.map(s => s.price)) : p.price} kr. LED-lys med batteri følger med. Kontrolleret i hånden. Gratis fragt over ${FREE} kr.`.slice(0, 158);
+  if (desc.length > 158) desc = `${p.name} i sort og guld. ${p.sizes ? 'Fra ' + Math.min(...p.sizes.map(s => s.price)) : p.price} kr.${p.id === 'lanterne' ? ' LED-lys med batteri følger med.' : ''} Kontrolleret i hånden. Gratis fragt over ${FREE} kr.`.slice(0, 158);
   let ld;
   if (p.sizes) {
     ld = { '@context': 'https://schema.org', '@type': 'ProductGroup', name: `${p.name} ${p.ar}`.trim(), description: p.lead + ' ' + p.details, image: images,
@@ -112,7 +112,7 @@ writeFileSync(join(root, 'products.xml'), `<?xml version="1.0" encoding="UTF-8"?
 <channel>
 <title>QALAM</title>
 <link>${SITE}</link>
-<description>Hyldeskilte og lanterner med arabisk kalligrafi</description>
+<description>Arabisk kalligrafi og Ramadan-pynt i sort og guld</description>
 ${feed.map(f => `<item>
   <g:id>${f.id}</g:id>
   <g:title>${x(f.title)}</g:title>

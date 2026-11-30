@@ -14,21 +14,21 @@ favicon.svg     ikon
 ```
 
 ## Læg den på GitHub Pages
-1. Opret et nyt repository på github.com, fx `khatam-site` (Public).
+1. Opret et nyt repository på github.com, fx `qalam` (Public).
 2. Upload alt indholdet af denne mappe (ikke selve zip-filen) med **Add file → Upload files**, eller:
    ```
    git init
    git add .
-   git commit -m "KHATAM webshop"
+   git commit -m "QALAM webshop"
    git branch -M main
-   git remote add origin https://github.com/<dit-brugernavn>/khatam-site.git
+   git remote add origin https://github.com/<dit-brugernavn>/qalam.git
    git push -u origin main
    ```
 3. Gå til **Settings → Pages**. Vælg **Deploy from a branch**, branch `main`, mappe `/ (root)`, og gem.
-4. Efter et minut ligger siden på `https://<dit-brugernavn>.github.io/khatam-site/`.
+4. Efter et minut ligger siden på `https://<dit-brugernavn>.github.io/qalam/`.
 
-### Eget domæne (fx khatam.dk)
-- I **Settings → Pages → Custom domain** skriver du `khatam.dk`. GitHub laver en `CNAME`-fil.
+### Eget domæne (qalam.dk)
+- I **Settings → Pages → Custom domain** skriver du `qalam.dk`. GitHub laver en `CNAME`-fil.
 - Hos din domæneudbyder sættes DNS: fire A-records for `@` til GitHub Pages' IP-adresser
   (se GitHub-dokumentationen "Managing a custom domain") og en CNAME for `www` til `<dit-brugernavn>.github.io`.
 - Slå **Enforce HTTPS** til, når certifikatet er klar.
@@ -71,3 +71,30 @@ Alt står i `index.html`:
 - På telefoner og tablets vises den lette 2D-forhåndsvisning. 3D-modellen hentes først, når kunden trykker "Se i 3D", og den lukkes igen, når man forlader produktet. Tidligere brugte 3D-visningen 4K-teksturer, som fik Safari på iPhone til at løbe tør for hukommelse og genindlæse siden.
 - Kan 3D ikke indlæses, eller mister telefonen grafikforbindelsen, skifter siden selv tilbage til 2D.
 - Inputfelter er 16 px på mobil, så iPhone ikke zoomer ind, når man skriver.
+
+## Opdatering 30. november 2026
+
+**Nye produkter:** Ramadan-pyntkasse (299 kr), Ramadan-bordpyntkasse (349 kr), Qibla-markør (79 kr / 4 stk 249 kr, sort med guld eller hvid med sort) og bogmærker (25 kr / alle 6 for 129 kr). De står i `const P` i `index.html` **og** i `PRODUCTS` i `stripe-worker/worker.js`. Priserne skal være ens begge steder.
+
+**Vigtigt:** Workeren skal deployes igen (`npx wrangler deploy` i `stripe-worker/`, eller indsæt den nye `worker.js` i Cloudflare-dashboardet). Ellers kan de nye varer ikke betales.
+
+**Produktbilleder:** De nye billeder i `img/p/` er renderet direkte fra 3MF-filerne. Udskift dem med rigtige fotos med samme filnavn, når du har dem.
+
+**Design:** Marokkansk stjernemønster (`--pat` i CSS), Italiana som overskriftsskrift og en guldornament (`ORN`) over sektionerne.
+
+### Statistik og annoncer (Google)
+Alt er klar i koden. Du skal kun oprette konti og indsætte id'erne øverst i `index.html`:
+1. **Google Analytics 4:** analytics.google.com → Opret property "QALAM" → Web-stream for `https://qalam.dk` → kopiér målings-id'et (`G-XXXXXXX`) til `GOOGLE_TAG_ID`.
+2. **Google Ads:** ads.google.com → Mål → Konverteringer → Ny → Websted → "Køb". Kopiér `AW-XXXXXXX/abcDEF` til `GOOGLE_ADS_PURCHASE`, og tilføj `AW-XXXXXXX` i `GOOGLE_TAG_ID` med komma: `'G-XXXXXXX, AW-XXXXXXX'`.
+3. **Search Console:** search.google.com/search-console → Domæne `qalam.dk` → bekræft med DNS (TXT-record hos din domæneudbyder) → indsend `https://qalam.dk/sitemap.xml`.
+4. **Merchant Center (Google Shopping):** merchants.google.com → Produkter → Feeds → planlagt hentning af `https://qalam.dk/products.xml`.
+5. Kobl GA4, Ads og Merchant Center sammen under "Links" i hver konto.
+
+Cookie-banneret med Consent Mode v2 tænder selv, når `GOOGLE_TAG_ID` er udfyldt. Bounce rate hedder "Engagement rate" i GA4 (Rapporter → Engagement).
+
+### Nyhedsbrev (Brevo)
+1. Opret en gratis konto på brevo.com → Contacts → Forms → Create a subscription form (dobbelt opt-in).
+2. Under "Share" → "Embed" findes `action="https://…sibforms.com/serve/…"`. Kopiér adressen til `NEWSLETTER_URL`.
+3. Tilmeldingen dukker så op på forsiden, og privatlivspolitikken nævner Brevo automatisk.
+
+Kør `node tools/seo.mjs` efter hver ændring, og commit/push som altid.

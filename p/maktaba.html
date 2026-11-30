@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!--seo-->
 <base href="../">
-<script>window.KHATAM_BOOT = "/p/maktaba";</script>
+<script>window.QALAM_BOOT = "/p/maktaba";</script>
 <title>Maktaba – 4 hyldeskilte med arabisk kalligrafi | QALAM</title>
 <meta name="description" content="Fire hyldeskilte, du selv sammensætter. Vælg de fire emner, du har flest bøger om, og giv hver bog sin plads. 249 kr. Gratis fragt over 349 kr.">
 <link rel="canonical" href="https://qalam.dk/p/maktaba.html">
@@ -519,6 +519,57 @@ footer .secure{color:#C9C2B3;margin:0}footer .secure svg{color:#9fd0b2}
   .contact{flex-direction:column;align-items:flex-start}.contact .btn{width:100%}
 }
 .drawer{visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}.drawer.on{visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+
+/* ===================== QALAM look: zellige pattern, serif display, gold ornaments ===================== */
+:root{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23D2A64E' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M22 22h28v28H22z'/%3E%3Cpath d='M36 16l20 20-20 20-20-20z'/%3E%3Cpath d='M36 0v16M36 56v16M0 36h16M56 36h16'/%3E%3Cpath d='M0 0l22 22M72 0L50 22M0 72l22-22M72 72L50 50'/%3E%3C/g%3E%3C/svg%3E");--pat-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23D2A64E' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M22 22h28v28H22z'/%3E%3Cpath d='M36 16l20 20-20 20-20-20z'/%3E%3Cpath d='M36 0v16M36 56v16M0 36h16M56 36h16'/%3E%3Cpath d='M0 0l22 22M72 0L50 22M0 72l22-22M72 72L50 50'/%3E%3C/g%3E%3C/svg%3E");--pat-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23B8913F' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M22 22h28v28H22z'/%3E%3Cpath d='M36 16l20 20-20 20-20-20z'/%3E%3Cpath d='M36 0v16M36 56v16M0 36h16M56 36h16'/%3E%3Cpath d='M0 0l22 22M72 0L50 22M0 72l22-22M72 72L50 50'/%3E%3C/g%3E%3C/svg%3E");--serif:Italiana,"Cormorant Garamond",Georgia,serif}
+.announce{background:var(--green) var(--pat-soft);background-size:48px}
+.hero{border-bottom:3px solid var(--gold)}
+.hero::before{content:"";position:absolute;inset:16px;border:1px solid rgba(210,166,78,.55);border-radius:4px;z-index:1;pointer-events:none}
+.hero h1,.sec-h h2,.split h2,.dsp{font-family:var(--serif);font-weight:400;letter-spacing:.005em;line-height:1.08}
+.hero h1{font-size:clamp(44px,6vw,78px);max-width:13ch}
+.sec-h h2{font-size:clamp(32px,3.6vw,46px)}
+.split h2{font-size:clamp(32px,3.6vw,46px)}
+.orn{display:flex;align-items:center;gap:12px;color:var(--gold-l);margin-bottom:18px}
+.orn svg{width:22px;height:22px;flex:none}
+.orn i{display:block;height:1px;width:56px;background:currentColor;opacity:.75}
+.sec-h .orn,.cen .orn{color:var(--gold)}
+.cen{text-align:center;justify-content:center;flex-direction:column;align-items:center}
+.cen .orn{justify-content:center}
+.cen p{margin:8px auto 0}
+/* green pattern band */
+.band{background:var(--green) var(--pat);background-size:72px;color:#EFE7D6;position:relative}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent)}
+.band::before{top:0}.band::after{bottom:0}
+.band .sec-h h2,.band h3{color:#fff}
+.band .sec-h p,.band .card .ty{color:#CFC6B4}
+.band .card h3 .ar{color:var(--gold-l)}
+.band .price{color:#fff}.band .price s{color:#A9A190}
+.band .btn-outline{border-color:rgba(255,255,255,.7);color:#fff}.band .btn-outline:hover{background:rgba(255,255,255,.1)}
+.band .card .ph{box-shadow:0 0 0 1px rgba(210,166,78,.35)}
+.grid.g4{grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:1100px){.grid.g4{grid-template-columns:repeat(2,1fr)}}
+.card .ph{box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.card h3{font-weight:600}
+footer{background:var(--green) var(--pat-soft);background-size:72px;border-top:3px solid var(--gold);margin-top:0}
+.bg-panel{background:var(--panel) var(--pat-light);background-size:72px}
+.btn-light{background:#F6EEDC}.btn-light:hover{background:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nl-f{display:flex;gap:10px;max-width:520px;margin:0 auto}
+.nl-f input{flex:1;min-height:50px;border-radius:999px;border:1px solid rgba(210,166,78,.55);background:rgba(255,255,255,.08);color:#fff;padding:0 20px;font-size:16px}
+.nl-f input::placeholder{color:#CFC6B4}.nl-f input.err{border-color:#E6907A}
+.nl-n{text-align:center;font-size:13px;color:#CFC6B4;margin-top:12px}.nl-n .link{color:#fff}
+.nl-ok{text-align:center;color:#fff;font-size:16px;width:100%}
+@media (max-width:900px){.nl-f{flex-direction:column}}
+@media (max-width:900px){
+  .hero{background:var(--green) var(--pat);background-size:64px;border-bottom:0}
+  .hero::before{display:none}
+  .hero .wrap{border-top:3px solid var(--gold)}
+  .hero h1{font-size:38px}
+  .orn{margin-bottom:10px}
+  .sec-h h2,.split h2{font-size:30px}
+  .grid.g4{grid-template-columns:1fr}
+  .band .card{background:rgba(255,255,255,.06);border-color:rgba(210,166,78,.3)}
+}
 </style>
 </head>
 <body>
@@ -528,16 +579,18 @@ footer .secure{color:#C9C2B3;margin:0}footer .secure svg{color:#9fd0b2}
   <button class="icon burger" id="burger" aria-label="Menu"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h18M2 11h18M2 16h18"/></svg></button>
   <a href="#/" class="logo" aria-label="QALAM forside"><svg viewBox="0 0 100 100" class="seal-svg"></svg><span>QALAM</span></a>
   <nav class="nav" aria-label="Hovedmenu">
-    <a href="p/hyldeskilt.html" data-nav="hyldeskilt">Hyldeskilte</a>
-    <a href="p/maktaba.html" data-nav="maktaba">Sæt med 4</a>
+    <a href="p/pyntkasse.html" data-nav="pyntkasse">Ramadan-pynt</a>
     <a href="p/lanterne.html" data-nav="lanterne">Lanterner</a>
+    <a href="p/hyldeskilt.html" data-nav="hyldeskilt">Hyldeskilte</a>
+    <a href="p/qibla.html" data-nav="qibla">Qibla</a>
+    <a href="p/bogmaerker.html" data-nav="bogmaerker">Bogmærker</a>
     <a href="levering-og-faq.html" data-nav="info">Levering &amp; FAQ</a>
   </nav>
   <div class="hd-r"><button class="icon" id="cartBtn" aria-label="Åbn kurv"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6.5h14l-1.1 11H4.1L3 6.5Z"/><path d="M7 6.5V5a3 3 0 0 1 6 0v1.5"/></svg><span class="count" id="cartCount" data-n="0" aria-live="polite">0</span></button></div>
 </div></header>
 <div class="mnav" id="mnav" aria-hidden="true"><div class="mnav-in" role="dialog" aria-label="Menu">
   <button class="icon x" data-close-menu aria-label="Luk menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
-  <a href="p/hyldeskilt.html">Hyldeskilte</a><a href="p/maktaba.html">Sæt med 4 skilte</a><a href="p/lanterne.html">Lanterner</a><a href="levering-og-faq.html">Levering &amp; FAQ</a><a href="#/info#kontakt">Kontakt</a>
+  <a href="p/pyntkasse.html">Ramadan-pyntkasse</a><a href="p/bordkasse.html">Ramadan-bordpynt</a><a href="p/lanterne.html">Lanterner</a><a href="p/hyldeskilt.html">Hyldeskilte</a><a href="p/maktaba.html">Sæt med 4 skilte</a><a href="p/qibla.html">Qibla-markør</a><a href="p/bogmaerker.html">Bogmærker</a><a href="levering-og-faq.html">Levering &amp; FAQ</a><a href="#/info#kontakt">Kontakt</a>
 </div></div>
 
 <main id="app" tabindex="-1"></main>
@@ -545,8 +598,8 @@ footer .secure{color:#C9C2B3;margin:0}footer .secure svg{color:#9fd0b2}
 <footer><div class="wrap">
   <div class="cols">
     <div><a href="#/" class="logo"><svg viewBox="0 0 100 100" class="seal-svg"></svg><span>QALAM</span></a>
-      <p class="about">Qalam betyder pen. Arabisk kalligrafi i sort og guld, printet efter bestilling i Danmark.</p></div>
-    <div><h4>Shop</h4><a href="p/hyldeskilt.html">Hyldeskilte</a><a href="p/maktaba.html">Sæt med 4 skilte</a><a href="p/lanterne.html">Lanterner</a></div>
+      <p class="about">Qalam betyder pen. Arabisk kalligrafi og Ramadan-pynt i sort og guld, printet efter bestilling i Danmark.</p></div>
+    <div><h4>Shop</h4><a href="p/pyntkasse.html">Ramadan-pynt</a><a href="p/bordkasse.html">Bordpynt</a><a href="p/lanterne.html">Lanterner</a><a href="p/hyldeskilt.html">Hyldeskilte</a><a href="p/qibla.html">Qibla-markør</a><a href="p/bogmaerker.html">Bogmærker</a></div>
     <div><h4>Hjælp</h4><a href="levering-og-faq.html">Levering &amp; FAQ</a><a href="#/info#retur">Returret</a><a href="#/info#kontakt">Kontakt</a></div>
     <div><h4>Info</h4><a href="#/info#handel">Handelsbetingelser</a><a href="#/info#privat">Privatlivspolitik</a><a href="#" id="cookieLink">Cookie-indstillinger</a></div>
   </div>
@@ -570,6 +623,9 @@ footer .secure{color:#C9C2B3;margin:0}footer .secure svg{color:#9fd0b2}
 /* ================= data ================= */
 const SITE_URL = 'https://qalam.dk/';
 const CONTACT_EMAIL = 'hej@qalam.dk';
+/* Nyhedsbrev (Brevo): indsæt formularens adresse fra Brevo → Contacts → Forms → Share → "Embed" (action="https://…sibforms.com/serve/…").
+   Tom = tilmeldingen vises ikke. */
+const NEWSLETTER_URL = '';
 const BUSINESS = {name:'QALAM', cvr:'43925474', city:'Egedalsvænge, 2980 Kokkedal'};
 /* Stripe checkout backend (Cloudflare Worker). Empty = a test dialog instead of real payment. */
 const CHECKOUT_API = 'https://qalam-checkout.sinanp2020.workers.dev';
@@ -585,11 +641,28 @@ const P = [
   lead:'Fire hyldeskilte, du selv sammensætter. Vælg de fire emner, du har flest bøger om, og giv hver bog sin plads.',
   details:'Fire skilte i sort med guld skrift og dobbelt guldkant. Står selv på hylden. Til brug inde.'},
  {id:'lanterne', name:'Lanterne', ar:'فانوس', seo:'Ramadan-lanterne med LED-lys – fra 99 kr', type:'Med LED-lys i 3 størrelser', price:99, imgs:['lanterne-1','lanterne-2'],
-  sizes:[{id:'lille',label:'Lille',price:99},{id:'mellem',label:'Mellem',price:149},{id:'stor',label:'Stor',price:199},{id:'saet',label:'Sæt med alle 3',price:275,compare:447}],
+  tag:'3 størrelser', defSize:'mellem',
+  sizes:[{id:'lille',label:'Lille',price:99,meta:'Inkl. LED-lys'},{id:'mellem',label:'Mellem',price:149,meta:'Inkl. LED-lys'},{id:'stor',label:'Stor',price:199,meta:'Inkl. LED-lys'},{id:'saet',label:'Sæt med alle 3',price:275,compare:447,meta:'Lille, mellem og stor · 3 LED-lys'}],
   lead:'En lanterne med kuppel og stjernemønster i sort og guld. LED-lyset i bunden skinner gennem stjernerne. Til Ramadan, Eid eller hele året.',
   details:'Sort med guldkant og stjernemønster. LED-lys med batteri følger med i bunden (sættet har 3 lys). Fås i lille, mellem og stor. Til brug inde.'},
+ {id:'pyntkasse', name:'Ramadan-pyntkasse', ar:'رمضان كريم', seo:'Ramadan-pyntkasse: dørskilt og ophæng i sort og guld – 299 kr', type:'Dørskilt + 9 dele til ophæng', price:299, tag:'Ramadan', imgs:['pyntkasse-1','pyntkasse-2','pyntkasse-3'],
+  lead:'Alt til at pynte op til Ramadan i én kasse: et dørskilt med Ramadan Kareem og ni dele til ophæng – måner, stjerner og små lanterner.',
+  details:'Dørskilt med Ramadan Kareem på arabisk og dansk, 176 × 176 mm, med hul til ophæng. Ophæng: 2 måner, 5 stjerner og 2 mini-lanterner med huller til snor. Sort med hævet guld. Til brug inde.'},
+ {id:'bordkasse', name:'Ramadan-bordpyntkasse', ar:'إفطار', seo:'Ramadan-bordpyntkasse til 6 personer – 349 kr', type:'Iftar-bordet til 6 personer', price:349, tag:'Til 6 personer', imgs:['bordkasse-1','bordkasse-2','bordkasse-3'],
+  lead:'Dæk iftar-bordet i samme stil: servietringe, daddelholdere og små kort med duaen til at bryde fasten – til 6 personer.',
+  details:'6 servietringe med stjernemønster, 6 daddelholdere og 6 duakort (A6) med holder. Duaen står på arabisk og dansk. Sort med guld. PLA er ikke godkendt til fødevarer, så læg et stykke papir under dadlen.'},
+ {id:'qibla', name:'Qibla-markør', ar:'القبلة', seo:'Qibla-markør – pil med القبلة i sort/guld eller hvid – 79 kr', type:'Sort med guld eller hvid', price:79, tag:'2 farver', imgs:['qibla-1','qibla-2','qibla-3'],
+  colors:[{id:'sortguld',label:'Sort med guld'},{id:'hvid',label:'Hvid med sort'}], optLabel:'Antal', defSize:'1',
+  sizes:[{id:'1',label:'1 stk',price:79},{id:'4',label:'4 stk',price:249,compare:316}],
+  lead:'En pil med القبلة og Kaba, så det er nemt at finde retningen til bøn – hjemme, i gæsteværelset eller på kontoret.',
+  details:'133 × 70 mm og 5 mm tyk. Fås sort med guld skrift eller hvid med sort skrift. Til brug inde.'},
+ {id:'bogmaerker', name:'Bogmærker', ar:'', seo:'Bogmærker med islamisk mønster i sort og guld – 25 kr', type:'6 designs i sort og guld', price:25, tag:'6 designs', optLabel:'Design', defSize:'saet', imgs:['bogmaerker-1','bogmaerker-3','bogmaerker-2'],
+  sizes:[{id:'saet',label:'Alle 6',price:129,compare:150},{id:'mihrab',label:'Mihrab',price:25},{id:'kuppel',label:'Kuppel',price:25},{id:'hilal',label:'Hilal',price:25},{id:'linje',label:'Linje',price:25},{id:'stjerne',label:'Stjerne',price:25},{id:'buer',label:'Buer',price:25}],
+  lead:'Tynde bogmærker med buer, stjernemønstre og halvmåne i sort og guld. Til Koranen, dine bøger eller som en lille gave.',
+  details:'Seks designs: Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer. Sort med guldkant. Køb ét eller alle seks for 129 kr.'},
 ];
 const byId = id => P.find(p => p.id === id);
+const colorOf = (p,i) => p.colors && i.color ? (p.colors.find(c=>c.id===i.color)||{}).label : '';
 /* "Kommer snart" – edit or empty this list. Each gets a "Giv mig besked" mail link. */
 const COMING = [
   {t:'Dørskilt med familienavn', ar:'بيت', d:'Familiens navn på arabisk og dansk i sort og guld til hoveddøren.'},
@@ -666,20 +739,20 @@ if(ANALYTICS_DOMAIN){ const sc=document.createElement('script'); sc.defer=true; 
   window.plausible = window.plausible || function(){ (window.plausible.q = window.plausible.q || []).push(arguments); }; }
 
 /* ================= cart ================= */
-let cart = store.get('qalam_cart_v2', []).filter(i => byId(i.id) && unit(i) > 0);
+let cart = store.get('qalam_cart_v2', []).filter(i => byId(i.id) && unit(i) > 0 && (!byId(i.id).colors || byId(i.id).colors.some(c=>c.id===i.color)));
 let checkout = store.get('qalam_co_v2', {email:'',phone:'',name:'',addr:'',zip:'',city:'',ship:'pakkeshop',note:''});
 const save = () => { store.set('qalam_cart_v2', cart); store.set('qalam_co_v2', checkout); };
-const keyOf = i => [i.id, i.size||'', (i.subjects||[]).join(',')].join('|');
+const keyOf = i => [i.id, i.size||'', i.color||'', (i.subjects||[]).join(',')].join('|');
 function totals(){
   const goods = cart.reduce((a,i)=>a+unit(i)*i.qty, 0), free = goods >= FREE;
   const ship = !cart.length ? 0 : checkout.ship==='home' ? (free?HOME_UPGRADE:SHIP_HOME) : (free?0:SHIP_PS);
   return {goods, free, ship, total:goods+ship, count:cart.reduce((a,i)=>a+i.qty,0), missing:Math.max(0,FREE-goods)};
 }
-function itemTitle(i){ const p=byId(i.id); return p.sizes ? `${p.name} – ${p.sizes.find(s=>s.id===i.size).label.toLowerCase()}` : p.name; }
+function itemTitle(i){ const p=byId(i.id); if(p.id==='bogmaerker' && i.size!=='saet') return 'Bogmærke – '+p.sizes.find(s=>s.id===i.size).label; return p.sizes ? `${p.name} – ${p.sizes.find(s=>s.id===i.size).label.toLowerCase()}` : p.name; }
+function sizeMeta(i){ const p=byId(i.id), s=p.sizes&&p.sizes.find(x=>x.id===i.size); return s&&s.meta||''; }
 function itemMeta(i){ const p=byId(i.id);
   if(i.subjects) return i.subjects.map(k=>{ const s=subj(k); return s?`${s[1]} <span class="ar" lang="ar">${s[2]}</span>`:''; }).join(', ');
-  if(p.sizes) return i.size==='saet' ? 'Lille, mellem og stor · 3 LED-lys' : 'Inkl. LED-lys';
-  return ''; }
+  return [colorOf(p,i), sizeMeta(i)].filter(Boolean).join(' · '); }
 function addItem(item){
   item.key = keyOf(item); const same = cart.find(i=>i.key===item.key);
   if(same) same.qty += item.qty; else cart.push(item);
@@ -690,6 +763,10 @@ function badge(bump){ const n=totals().count; $$('.count').forEach(c=>{ c.textCo
 function upsell(){
   const singles = cart.filter(i=>i.id==='hyldeskilt').reduce((a,i)=>a+i.qty,0);
   if(singles >= 2 && singles < 4) return {img:'maktaba-1', title:'4 skilte for 249 kr', text:`Du har ${singles} enkelte skilte. Som sæt får du 4 for 249 kr.`, href:'p/maktaba.html', cta:'Se sættet'};
+  const qib = cart.filter(i=>i.id==='qibla' && i.size==='1').reduce((a,i)=>a+i.qty,0);
+  if(qib >= 2 && qib < 4) return {img:'qibla-2', title:'4 Qibla-markører for 249 kr', text:`Du har ${qib} enkelte. 4 stk koster 249 kr.`, href:'p/qibla.html', cta:'Se 4 stk'};
+  const bog = cart.filter(i=>i.id==='bogmaerker' && i.size!=='saet').reduce((a,i)=>a+i.qty,0);
+  if(bog >= 4 && bog < 6) return {img:'bogmaerker-1', title:'Alle 6 bogmærker for 129 kr', text:`Du har ${bog} bogmærker. Alle 6 koster 129 kr.`, href:'p/bogmaerker.html', cta:'Se sættet'};
   const sizes = new Set(cart.filter(i=>i.id==='lanterne' && i.size!=='saet').map(i=>i.size));
   if(sizes.size >= 2) return {img:'lanterne-1', title:'Alle 3 lanterner for 275 kr', text:'Sættet med lille, mellem og stor er billigere end at købe dem hver for sig.', href:'p/lanterne.html', cta:'Se sættet'};
   if(cart.length && !cart.some(i=>i.id==='lanterne')) return {img:'lanterne-2', title:'Lanterne fra 99 kr', text:'Passer til skiltene på hylden. LED-lys følger med.', href:'p/lanterne.html', cta:'Se lanterner'};
@@ -731,7 +808,7 @@ addEventListener('keydown', e => { if(e.key==='Escape'){ if($('#drawer').classLi
 
 /* ================= views ================= */
 function card(p){
-  const tag = p.compare ? `<span class="tag gold">Spar ${kr(p.compare-p.price)}</span>` : p.sizes ? '<span class="tag">3 størrelser</span>' : '';
+  const tag = p.compare ? `<span class="tag gold">Spar ${kr(p.compare-p.price)}</span>` : p.tag ? `<span class="tag">${p.tag}</span>` : '';
   return `<a class="card" href="p/${p.id}.html">
     <div class="ph">${tag}<img src="${img(p.imgs[0],1)}" srcset="${img(p.imgs[0],1)} 800w, ${img(p.imgs[0])} 1600w" sizes="(max-width:900px) 100vw, 33vw" alt="${esc(p.name+' – '+p.type)}" loading="lazy"></div>
     <div><h3>${p.name}${p.ar?` <span class="ar" lang="ar">${p.ar}</span>`:''}</h3></div><div class="ty">${p.type}</div>
@@ -754,40 +831,49 @@ const trustHtml = () => `<div class="trust">
   <div>${ico('back')}<div><b>14 dages returret</b><span>Fejl laver vi om</span></div></div>
   <div>${ico('lock')}<div><b>Sikker betaling</b><span>MobilePay, kort, Apple Pay og Google Pay</span></div></div></div>`;
 
+const ORN = `<div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 100 100">${SEAL}</svg><i></i></div>`;
 function viewHome(){
+  const ids = l => l.map(byId).filter(Boolean).map(card).join('');
   return `<section class="hero">
     <picture><source media="(max-width:900px)" srcset="img/hero-1000.jpg"><img src="img/hero-wide-1200.jpg" srcset="img/hero-wide-1200.jpg 1200w, img/hero-wide.jpg 2400w" sizes="100vw" alt="Lanterne og hyldeskiltet Fiqh i sort og guld" fetchpriority="high"></picture>
-    <div class="wrap"><p class="eye">Sort &amp; guld · lavet i Danmark</p>
-      <h1>Arabisk kalligrafi til hjemmet</h1>
-      <p>Hyldeskilte til dine bøger og lanterner til Ramadan. Printet efter bestilling, tjekket i hånden og sendt inden for 3–5 hverdage.</p>
-      <div class="ctas"><a href="#shop" class="btn btn-light">Se produkterne</a><a href="p/maktaba.html" class="btn btn-ghost">Sæt med 4 skilte</a></div></div>
+    <div class="wrap">${ORN}
+      <h1>Kalligrafi og Ramadan-pynt til hjemmet</h1>
+      <p>Lanterner, pynt og hyldeskilte i sort og guld. Printet efter bestilling, tjekket i hånden og sendt inden for 3–5 hverdage.</p>
+      <div class="ctas"><a href="#shop" class="btn btn-light">Se Ramadan-pynt</a><a href="#hjem" class="btn btn-ghost">Til hjemmet</a></div></div>
   </section>
   <div class="wrap">${trustHtml()}</div>
-  <section class="sec" id="shop"><div class="wrap">
-    <div class="sec-h"><h2>Produkter</h2><p>Alt er printet i sort med guld og laves, når du bestiller.</p></div>
-    <div class="grid">${P.map(card).join('')}</div>
+  <section class="sec band" id="shop"><div class="wrap">
+    <div class="sec-h cen">${ORN}<h2>Klar til Ramadan</h2><p>Pynt til døren, bordet og stuen i samme sort og guld. Bestil senest 25. januar, så når det frem i god tid.</p></div>
+    <div class="grid">${ids(['pyntkasse','bordkasse','lanterne'])}</div>
+  </div></section>
+  <section class="sec" id="hjem"><div class="wrap">
+    <div class="sec-h cen">${ORN}<h2>Til hjemmet og bøgerne</h2><p>Skilte til reolen, en pil mod Qibla og bogmærker – lavet, når du bestiller.</p></div>
+    <div class="grid g4">${ids(['hyldeskilt','maktaba','qibla','bogmaerker'])}</div>
   </div></section>
   <section class="sec bg-panel"><div class="wrap split">
     <img src="${img('maktaba-1')}" alt="Fire hyldeskilte: Fiqh, Adab, Seerah og Tazkiyah" loading="lazy">
-    <div><h2>Giv hver bog sin plads</h2>
+    <div>${ORN}<h2>Giv hver bog sin plads</h2>
       <p>Vælg emnerne på dine hylder, og sæt skiltene foran bøgerne. Så er tafsir, hadith og fiqh altid lige til at finde – og reolen ser rolig og samlet ud.</p>
       <div class="chips-ro">${SUBJECTS.map(([k,l,a])=>`<a href="#/p/hyldeskilt?emne=${k}" aria-label="Hyldeskilt: ${l}">${l}<b class="ar" lang="ar">${a}</b></a>`).join('')}</div>
       <p class="muted" style="font-size:13px;margin:-10px 0 18px">Tryk på et emne for at se det som hyldeskilt.</p>
       <a href="p/maktaba.html" class="btn btn-dark">Vælg dine 4 skilte · 249 kr</a></div>
   </div></section>
   <section class="sec"><div class="wrap split rev">
-    <img src="${img('lanterne-2')}" alt="Lanterne i sort og guld med stjernemønster" loading="lazy">
-    <div><h2>Lanterner til Ramadan</h2>
-      <p>Kuppel, stjernemønster og en guldkant. LED-lyset i bunden følger med, så den er klar til at tænde, når den kommer.</p>
-      <p class="muted">Lille 99 kr · Mellem 149 kr · Stor 199 kr · Alle 3 for 275 kr</p>
-      <a href="p/lanterne.html" class="btn btn-dark">Se lanternerne</a></div>
+    <img src="${img('pyntkasse-1')}" alt="Dørskilt med Ramadan Kareem, måner, stjerner og små lanterner i sort og guld" loading="lazy">
+    <div>${ORN}<h2>Ramadan begynder ved døren</h2>
+      <p>Dørskiltet med رمضان كريم byder gæster velkommen, og måner, stjerner og små lanterner hænger i vinduet eller over bordet.</p>
+      <p class="muted">Dørskilt + 9 dele til ophæng · 299 kr</p>
+      <a href="p/pyntkasse.html" class="btn btn-dark">Se Ramadan-pyntkassen</a></div>
   </div></section>
   ${COMING.length?`<section class="sec bg-panel" id="snart"><div class="wrap">
-    <div class="sec-h"><h2>Kommer snart</h2><p>Vi arbejder på flere ting i samme stil. Skriv til os, så giver vi besked, når de er klar.</p></div>
+    <div class="sec-h cen">${ORN}<h2>Kommer snart</h2><p>Vi arbejder på flere ting i samme stil. Skriv til os, så giver vi besked, når de er klar.</p></div>
     <div class="soon">${COMING.map(c=>`<div><span class="pill">Kommer snart</span><h3>${c.t} <span class="ar" lang="ar">${c.ar}</span></h3><p>${c.d}</p>
       <a class="link" href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Giv mig besked: '+c.t)}">Giv mig besked</a></div>`).join('')}</div>
   </div></section>`:''}
-  <section class="sec"><div class="wrap"><div class="sec-h" style="justify-content:center;text-align:center"><h2>Spørgsmål og svar</h2></div><div class="faq">${faqHtml()}</div></div></section>`;
+  ${NEWSLETTER_URL?`<section class="sec band nl"><div class="wrap"><div class="sec-h cen">${ORN}<h2>Hør først om nyt</h2><p>Nye designs, Ramadan-frister og tilbud – højst et par mails om måneden.</p></div>
+    <form id="nlForm" class="nl-f" novalidate><label class="sr" for="nlMail">E-mail</label><input id="nlMail" type="email" autocomplete="email" placeholder="Din e-mail" required><button class="btn btn-light" type="submit">Tilmeld</button></form>
+    <p class="nl-n" id="nlMsg">Du kan altid afmelde dig. Se <a class="link" href="#/info#privat">privatlivspolitik</a>.</p></div></section>`:''}
+  <section class="sec"><div class="wrap"><div class="sec-h cen">${ORN}<h2>Spørgsmål og svar</h2></div><div class="faq">${faqHtml()}</div></div></section>`;
 }
 
 let pv = {};
@@ -797,15 +883,22 @@ function signsHtml(list, n){
 }
 function viewProduct(id, params){
   const p = byId(id); if(!p) return viewHome();
-  const pre = params?.get('emne'); pv = {id, qty:1, subjects: p.pick===1 ? [subj(pre)?pre:'fiqh'] : p.pick ? [] : undefined, size: p.sizes ? 'mellem' : undefined};
+  const pre = params?.get('emne'); pv = {id, qty:1, subjects: p.pick===1 ? [subj(pre)?pre:'fiqh'] : p.pick ? [] : undefined, size: p.sizes ? (p.defSize||p.sizes[0].id) : undefined, color: p.colors ? p.colors[0].id : undefined};
+  const startPrice = p.sizes ? p.sizes.find(s=>s.id===pv.size).price : p.price;
   const others = P.filter(x=>x.id!==id);
   let opts = '';
   if(p.pick) opts += `<div class="opt"><div class="opt-h">${p.pick===1?'Vælg emne':'Vælg 4 emner'}<span id="pickCount">${p.pick===1?'':'0 af 4 valgt'}</span></div>
     <div class="chips subj" id="subjChips">${SUBJECTS.map(([k,l,a])=>`<button class="chip" data-subj="${k}" aria-pressed="false">${l} <span class="ar" lang="ar">${a}</span></button>`).join('')}</div>
     <p class="opt-err" id="pickErr">Vælg 4 emner, før du lægger sættet i kurven.</p>
     <div class="prev"><div id="signPrev"></div><small id="prevTxt">Sådan ser ${p.pick===1?'dit skilt':'dine skilte'} ud</small></div></div>`;
-  if(p.sizes) opts += `<div class="opt"><div class="opt-h">Størrelse</div><div class="chips">${p.sizes.map(s=>`<button class="chip size" data-size="${s.id}" aria-pressed="false"><b>${s.label}</b><span class="cp">${kr(s.price)}${s.compare?` · spar ${kr(s.compare-s.price)}`:''}</span></button>`).join('')}</div></div>`;
-  const nudge = id==='hyldeskilt' ? {img:'maktaba-1', t:'Skal du bruge flere?', d:'Sættet med 4 valgfrie skilte koster 249 kr – du sparer 27 kr.', href:'p/maktaba.html', cta:'Se sættet'}
+  if(p.colors) opts += `<div class="opt"><div class="opt-h">Farve</div><div class="chips">${p.colors.map(c=>`<button class="chip size" data-color="${c.id}" aria-pressed="false"><b>${c.label}</b></button>`).join('')}</div></div>`;
+  if(p.sizes) opts += `<div class="opt"><div class="opt-h">${p.optLabel||'Størrelse'}</div><div class="chips">${p.sizes.map(s=>`<button class="chip size" data-size="${s.id}" aria-pressed="false"><b>${s.label}</b><span class="cp">${kr(s.price)}${s.compare?` · spar ${kr(s.compare-s.price)}`:''}</span></button>`).join('')}</div></div>`;
+  const NUDGE = {
+    pyntkasse:{img:'bordkasse-1', t:'Ramadan-bordpyntkasse', d:'Servietringe, daddelholdere og duakort til 6 personer.', href:'p/bordkasse.html', cta:'Se kassen'},
+    bordkasse:{img:'pyntkasse-1', t:'Ramadan-pyntkasse', d:'Dørskilt og ophæng i samme sort og guld.', href:'p/pyntkasse.html', cta:'Se kassen'},
+    qibla:{img:'pyntkasse-1', t:'Klar til Ramadan?', d:'Dørskilt og ophæng i samme stil – 299 kr.', href:'p/pyntkasse.html', cta:'Se kassen'},
+    bogmaerker:{img:'maktaba-1', t:'Hyldeskilte til reolen', d:'4 valgfrie emner for 249 kr.', href:'p/maktaba.html', cta:'Se sættet'}};
+  const nudge = NUDGE[id] ? NUDGE[id] : id==='hyldeskilt' ? {img:'maktaba-1', t:'Skal du bruge flere?', d:'Sættet med 4 valgfrie skilte koster 249 kr – du sparer 27 kr.', href:'p/maktaba.html', cta:'Se sættet'}
     : id==='maktaba' ? {img:'lanterne-1', t:'Lanterne fra 99 kr', d:'Samme sort og guld. Står fint ved siden af skiltene.', href:'p/lanterne.html', cta:'Se lanterner'}
     : {img:'hyldeskilt-4', t:'Hyldeskilt fra 69 kr', d:'Sæt et skilt ved lanternen på hylden.', href:'p/hyldeskilt.html', cta:'Se skilte'};
   const deadline = RAMADAN_DEADLINE - Date.now() > 0 ? `<div>${ico('clock')}<span>Bestil senest <b>25. januar</b>, så når det frem før Ramadan.</span></div>` : '';
@@ -818,7 +911,7 @@ function viewProduct(id, params){
       <div class="conf">
         <h1>${p.name}${p.ar?` <span class="ar" lang="ar">${p.ar}</span>`:''}</h1>
         <p class="ty">${p.type}</p>
-        <div class="pprice"><span id="pPrice">${kr(p.sizes?149:p.price)}</span>${p.compare?`<s>${kr(p.compare)}</s> <span class="save">Spar ${kr(p.compare-p.price)}</span>`:''}<span id="pSave"></span></div>
+        <div class="pprice"><span id="pPrice">${kr(startPrice)}</span>${p.compare?`<s>${kr(p.compare)}</s> <span class="save">Spar ${kr(p.compare-p.price)}</span>`:''}<span id="pSave"></span></div>
         <p class="lead">${p.lead}</p>
         ${opts}
         <div class="buy"><div class="qty"><button data-q="-1" aria-label="Færre">−</button><span id="qv">1</span><button data-q="1" aria-label="Flere">+</button></div>
@@ -841,7 +934,7 @@ function viewProduct(id, params){
     </div>
   </div>
   <section class="sec bg-panel related"><div class="wrap"><div class="sec-h"><h2>Se også</h2></div><div class="grid">${others.map(card).join('')}</div></div></section>
-  <div class="bbar" id="bbar" aria-hidden="true"><div><span>${p.name}</span><b id="bbPrice">${kr(p.sizes?149:p.price)}</b></div><button class="btn btn-dark" id="bbBtn" tabindex="-1">Læg i kurven</button></div>`;
+  <div class="bbar" id="bbar" aria-hidden="true"><div><span>${p.name}</span><b id="bbPrice">${kr(startPrice)}</b></div><button class="btn btn-dark" id="bbBtn" tabindex="-1">Læg i kurven</button></div>`;
 }
 function bindProduct(){
   const p = byId(pv.id); if(!p) return;
@@ -850,6 +943,7 @@ function bindProduct(){
     $('#pPrice').textContent = kr(price*pv.qty); $('#bbPrice').textContent = kr(price*pv.qty); $('#qv').textContent = pv.qty;
     if(p.sizes){ const s=p.sizes.find(x=>x.id===pv.size); $('#pSave').innerHTML = s.compare ? ` <s>${kr(s.compare*pv.qty)}</s> <span class="save">Spar ${kr((s.compare-s.price)*pv.qty)}</span>` : '';
       $$('[data-size]').forEach(b=>{ const on=b.dataset.size===pv.size; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
+    if(p.colors) $$('[data-color]').forEach(b=>{ const on=b.dataset.color===pv.color; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
     if(p.pick){ $$('[data-subj]').forEach(b=>{ const n=pv.subjects.indexOf(b.dataset.subj), on=n>-1; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
         b.querySelector('.n')?.remove(); if(on && p.pick>1) b.insertAdjacentHTML('afterbegin', `<span class="n">${n+1}</span>`); });
       if(p.pick>1) $('#pickCount').textContent = `${pv.subjects.length} af 4 valgt`;
@@ -858,7 +952,7 @@ function bindProduct(){
   };
   const add = () => {
     if(p.pick && pv.subjects.length !== p.pick){ $('#pickErr').classList.add('on'); goTo($('#subjChips').closest('.opt')); return; }
-    addItem({id:p.id, qty:pv.qty, size:pv.size, subjects:p.pick?[...pv.subjects]:undefined});
+    addItem({id:p.id, qty:pv.qty, size:pv.size, color:pv.color, subjects:p.pick?[...pv.subjects]:undefined});
   };
   $('#app').onclick = e => {
     const s = e.target.closest('[data-subj]');
@@ -869,6 +963,8 @@ function bindProduct(){
       if(pv.subjects.length===p.pick && (p.pick===1 || before<p.pick)) setTimeout(()=>reveal($('.prev')), 60);
       return; }
     const z = e.target.closest('[data-size]'); if(z){ pv.size=z.dataset.size; render(); return; }
+    const cl = e.target.closest('[data-color]'); if(cl){ pv.color=cl.dataset.color; render();
+      const n = p.colors.findIndex(c=>c.id===pv.color), m=$('#galMain'); if(p.id==='qibla' && m){ const gi=[0,2][n]; m.scrollTo({left:m.clientWidth*gi, behavior:'smooth'}); } return; }
     const q = e.target.closest('[data-q]'); if(q){ pv.qty=Math.max(1,Math.min(20,pv.qty + +q.dataset.q)); render(); return; }
     if(e.target.closest('#addBtn,#bbBtn')){ add(); return; }
     const g = e.target.closest('[data-g]'); if(g){ const m=$('#galMain'); m.scrollTo({left:m.clientWidth * +g.dataset.g, behavior:'smooth'}); }
@@ -1013,6 +1109,7 @@ function viewInfo(){
     <p><b>Dataansvarlig:</b> ${BUSINESS.name}, CVR ${BUSINESS.cvr}, ${BUSINESS.city}, ${CONTACT_EMAIL}.</p>
     <p><b>Når du handler</b> bruger vi dit navn, din adresse, e-mail og telefonnummer til at levere din ordre og svare på spørgsmål. Grundlaget er aftalen med dig. Regnskabsoplysninger gemmer vi i 5 år, som bogføringsloven kræver.</p>
     <p><b>Hvem ser dine data:</b> Kun dem, der skal bruge dem for at levere: Stripe (betaling), PostNord (fragt) og Cloudflare (sender din bestilling videre til Stripe). Siden ligger hos GitHub Pages, som ligesom andre webhoteller registrerer tekniske oplysninger som IP-adresse. Vi sælger aldrig dine oplysninger.</p>
+    ${NEWSLETTER_URL?`<p><b>Nyhedsbrev:</b> Tilmelder du dig, gemmer vi din e-mail hos Brevo, som sender nyhedsbrevet. Grundlaget er dit samtykke. Du kan altid afmelde dig via linket i bunden af hver mail.</p>`:''}
     <p><b>Cookies:</b> Din kurv gemmes kun i din egen browser. Vi bruger kun cookies til statistik og annoncer, hvis du siger ja til det i cookie-banneret. Du kan altid ændre dit valg via "Cookie-indstillinger" nederst på siden.</p>
     <p><b>Dine rettigheder:</b> Du kan få indsigt i, rettet eller slettet dine oplysninger ved at skrive til os. Du kan klage til Datatilsynet (datatilsynet.dk).</p>
             </div></details>
@@ -1024,11 +1121,11 @@ function viewInfo(){
 function openAnchor(id){ const el=document.getElementById(id); if(!el) return; if(el.tagName==='DETAILS') el.open=true; goTo(el); }
 
 /* ================= router ================= */
-function setMeta(title){ if(window.KHATAM_BOOT && !location.hash) return; document.title = title; }
+function setMeta(title){ if(window.QALAM_BOOT && !location.hash) return; document.title = title; }
 const scrollMem = {}; let lastPath = null, navFwd = true;
 function route(){
   window._io?.disconnect(); document.body.classList.remove('has-bbar');
-  const h = location.hash.slice(1) || window.KHATAM_BOOT || '/';
+  const h = location.hash.slice(1) || window.QALAM_BOOT || '/';
   if(lastPath!==null) scrollMem[lastPath] = scrollY;
   const back = !navFwd && scrollMem[h.split('#')[0]] != null; navFwd = false; lastPath = h.split('#')[0];
   const top = () => back ? scrollTo(0, scrollMem[lastPath]) : scrollTo(0,0);
@@ -1039,7 +1136,7 @@ function route(){
   else if(path==='/kasse'){ track('Til kassen'); app.innerHTML = viewCheckout(); bindCheckout(); setMeta('Kassen | QALAM'); top(); }
   else if(path==='/tak'){ scrollTo(0,0); if(params.get('session_id') && CHECKOUT_API) confirmPayment(params.get('session_id')); else app.innerHTML = viewThanks(); }
   else if(path.startsWith('/info')){ app.innerHTML = viewInfo(); const a=h.split('#')[1]; setTimeout(()=>a&&!back?openAnchor(a):top(), 30); setMeta('Levering, retur og spørgsmål | QALAM'); }
-  else { app.innerHTML = viewHome(); setMeta('QALAM – hyldeskilte og lanterner med arabisk kalligrafi'); if(window._toShop){ window._toShop=false; scrollTo(0,0); setTimeout(()=>goTo($('#shop .sec-h')),40); } else top(); }
+  else { app.innerHTML = viewHome(); setMeta('QALAM – kalligrafi og Ramadan-pynt i sort og guld'); if(window._toShop){ window._toShop=false; scrollTo(0,0); setTimeout(()=>goTo($('#shop .sec-h')),40); } else top(); }
   const tab = path.startsWith('/info') ? 'info' : (path==='/' && location.hash.includes('shop')) ? 'shop' : path==='/' ? 'home' : '';
   $$('[data-tab]').forEach(a=>a.classList.toggle('on', a.dataset.tab===tab));
   $$('.nav a').forEach(a=>a.classList.toggle('on', path==='/p/'+a.dataset.nav || (a.dataset.nav==='info' && path.startsWith('/info'))));
@@ -1052,9 +1149,20 @@ document.addEventListener('click', e => {
   else if(/^(?:\.\.\/)?levering-og-faq\.html$/.test(href)){ e.preventDefault(); closeMenu(); location.hash = '#/info'; }
   else if(href==='#shop'){ e.preventDefault(); closeMenu(); $$('[data-tab]').forEach(t=>t.classList.toggle('on', t.dataset.tab==='shop'));
     if($('#shop')) goTo($('#shop .sec-h')); else { window._toShop = true; location.hash = '#/'; } }
-  else if(href==='#/' && (location.hash==='' || location.hash==='#/') && !window.KHATAM_BOOT){ e.preventDefault(); closeMenu(); scrollTo({top:0,behavior:'smooth'}); $$('[data-tab]').forEach(t=>t.classList.toggle('on', t.dataset.tab==='home')); }
+  else if(href==='#hjem' && $('#hjem')){ e.preventDefault(); goTo($('#hjem .sec-h')); }
+  else if(href==='#/' && (location.hash==='' || location.hash==='#/') && !window.QALAM_BOOT){ e.preventDefault(); closeMenu(); scrollTo({top:0,behavior:'smooth'}); $$('[data-tab]').forEach(t=>t.classList.toggle('on', t.dataset.tab==='home')); }
   else if(href.startsWith('#/info#') && location.hash.startsWith('#/info')){ e.preventDefault(); closeMenu(); history.replaceState(null,'',href); openAnchor(href.split('#')[2]); }
   else if(href.startsWith('#/')) closeMenu();
+});
+/* newsletter → Brevo (form post, no cookies) */
+document.addEventListener('submit', async e => {
+  if(e.target.id!=='nlForm') return; e.preventDefault();
+  const m=$('#nlMail'), msg=$('#nlMsg'), v=m.value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(v)){ m.classList.add('err'); msg.textContent='Skriv en gyldig e-mail.'; return; }
+  const fd=new FormData(); fd.append('EMAIL',v); fd.append('email_address_check',''); fd.append('locale','da');
+  try{ await fetch(NEWSLETTER_URL,{method:'POST',body:fd,mode:'no-cors'}); e.target.innerHTML='<p class="nl-ok">Tak! Tjek din indbakke og bekræft tilmeldingen.</p>'; msg.textContent='';
+    try{ if(GTAGS.length) gtag('event','sign_up',{method:'nyhedsbrev'}); if(window.plausible) plausible('Nyhedsbrev'); }catch(err){} }
+  catch(err){ msg.textContent='Det virkede ikke. Prøv igen om lidt.'; }
 });
 /* an opened FAQ answer is pulled into view if it ends below the screen */
 document.addEventListener('click', e => { const s=e.target.closest('.faq summary, .acc summary'); if(!s) return; const d=s.parentElement; setTimeout(()=>{ if(!d.open) return; const r=d.getBoundingClientRect(); if(r.bottom > innerHeight-(innerWidth<=900?84:0)) reveal(d); }, 40); });

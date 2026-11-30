@@ -3,7 +3,7 @@
 <channel>
 <title>QALAM</title>
 <link>https://qalam.dk/</link>
-<description>Hyldeskilte og lanterner med arabisk kalligrafi</description>
+<description>Arabisk kalligrafi og Ramadan-pynt i sort og guld</description>
 <item>
   <g:id>hyldeskilt</g:id>
   <g:title>Hyldeskilt – Ét skilt til bogreolen</g:title>
@@ -102,6 +102,200 @@
   <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>
   <g:item_group_id>lanterne</g:item_group_id>
   <g:size>Sæt med alle 3</g:size>
+  <g:shipping><g:country>DK</g:country><g:service>PostNord pakkeshop</g:service><g:price>45.00 DKK</g:price></g:shipping>
+</item>
+<item>
+  <g:id>pyntkasse</g:id>
+  <g:title>Ramadan-pyntkasse – Dørskilt + 9 dele til ophæng</g:title>
+  <g:description>Alt til at pynte op til Ramadan i én kasse: et dørskilt med Ramadan Kareem og ni dele til ophæng – måner, stjerner og små lanterner. Dørskilt med Ramadan Kareem på arabisk og dansk, 176 × 176 mm, med hul til ophæng. Ophæng: 2 måner, 5 stjerner og 2 mini-lanterner med huller til snor. Sort med hævet guld. Til brug inde.</g:description>
+  <g:link>https://qalam.dk/p/pyntkasse.html</g:link>
+  <g:image_link>https://qalam.dk/img/p/pyntkasse-1.webp</g:image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/pyntkasse-2.webp</g:additional_image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/pyntkasse-3.webp</g:additional_image_link>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:price>299.00 DKK</g:price>
+  <g:brand>QALAM</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>
+  <g:shipping><g:country>DK</g:country><g:service>PostNord pakkeshop</g:service><g:price>45.00 DKK</g:price></g:shipping>
+</item>
+<item>
+  <g:id>bordkasse</g:id>
+  <g:title>Ramadan-bordpyntkasse – Iftar-bordet til 6 personer</g:title>
+  <g:description>Dæk iftar-bordet i samme stil: servietringe, daddelholdere og små kort med duaen til at bryde fasten – til 6 personer. 6 servietringe med stjernemønster, 6 daddelholdere og 6 duakort (A6) med holder. Duaen står på arabisk og dansk. Sort med guld. PLA er ikke godkendt til fødevarer, så læg et stykke papir under dadlen.</g:description>
+  <g:link>https://qalam.dk/p/bordkasse.html</g:link>
+  <g:image_link>https://qalam.dk/img/p/bordkasse-1.webp</g:image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bordkasse-2.webp</g:additional_image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bordkasse-3.webp</g:additional_image_link>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:price>349.00 DKK</g:price>
+  <g:brand>QALAM</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>
+  <g:shipping><g:country>DK</g:country><g:service>PostNord pakkeshop</g:service><g:price>0.00 DKK</g:price></g:shipping>
+</item>
+<item>
+  <g:id>qibla-1</g:id>
+  <g:title>Qibla-markør – 1 stk</g:title>
+  <g:description>En pil med القبلة og Kaba, så det er nemt at finde retningen til bøn – hjemme, i gæsteværelset eller på kontoret. 133 × 70 mm og 5 mm tyk. Fås sort med guld skrift eller hvid med sort skrift. Til brug inde.</g:description>
+  <g:link>https://qalam.dk/p/qibla.html</g:link>
+  <g:image_link>https://qalam.dk/img/p/qibla-1.webp</g:image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/qibla-2.webp</g:additional_image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/qibla-3.webp</g:additional_image_link>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:price>79.00 DKK</g:price>
+  <g:brand>QALAM</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>
+  <g:item_group_id>qibla</g:item_group_id>
+  <g:size>1 stk</g:size>
+  <g:shipping><g:country>DK</g:country><g:service>PostNord pakkeshop</g:service><g:price>45.00 DKK</g:price></g:shipping>
+</item>
+<item>
+  <g:id>qibla-4</g:id>
+  <g:title>Qibla-markør – 4 stk</g:title>
+  <g:description>En pil med القبلة og Kaba, så det er nemt at finde retningen til bøn – hjemme, i gæsteværelset eller på kontoret. 133 × 70 mm og 5 mm tyk. Fås sort med guld skrift eller hvid med sort skrift. Til brug inde.</g:description>
+  <g:link>https://qalam.dk/p/qibla.html</g:link>
+  <g:image_link>https://qalam.dk/img/p/qibla-1.webp</g:image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/qibla-2.webp</g:additional_image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/qibla-3.webp</g:additional_image_link>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:price>249.00 DKK</g:price>
+  <g:brand>QALAM</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>
+  <g:item_group_id>qibla</g:item_group_id>
+  <g:size>4 stk</g:size>
+  <g:shipping><g:country>DK</g:country><g:service>PostNord pakkeshop</g:service><g:price>45.00 DKK</g:price></g:shipping>
+</item>
+<item>
+  <g:id>bogmaerker-saet</g:id>
+  <g:title>Bogmærker – alle 6</g:title>
+  <g:description>Tynde bogmærker med buer, stjernemønstre og halvmåne i sort og guld. Til Koranen, dine bøger eller som en lille gave. Seks designs: Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer. Sort med guldkant. Køb ét eller alle seks for 129 kr.</g:description>
+  <g:link>https://qalam.dk/p/bogmaerker.html</g:link>
+  <g:image_link>https://qalam.dk/img/p/bogmaerker-1.webp</g:image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-3.webp</g:additional_image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-2.webp</g:additional_image_link>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:price>129.00 DKK</g:price>
+  <g:brand>QALAM</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>
+  <g:item_group_id>bogmaerker</g:item_group_id>
+  <g:size>Alle 6</g:size>
+  <g:shipping><g:country>DK</g:country><g:service>PostNord pakkeshop</g:service><g:price>45.00 DKK</g:price></g:shipping>
+</item>
+<item>
+  <g:id>bogmaerker-mihrab</g:id>
+  <g:title>Bogmærker – mihrab</g:title>
+  <g:description>Tynde bogmærker med buer, stjernemønstre og halvmåne i sort og guld. Til Koranen, dine bøger eller som en lille gave. Seks designs: Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer. Sort med guldkant. Køb ét eller alle seks for 129 kr.</g:description>
+  <g:link>https://qalam.dk/p/bogmaerker.html</g:link>
+  <g:image_link>https://qalam.dk/img/p/bogmaerker-1.webp</g:image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-3.webp</g:additional_image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-2.webp</g:additional_image_link>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:price>25.00 DKK</g:price>
+  <g:brand>QALAM</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>
+  <g:item_group_id>bogmaerker</g:item_group_id>
+  <g:size>Mihrab</g:size>
+  <g:shipping><g:country>DK</g:country><g:service>PostNord pakkeshop</g:service><g:price>45.00 DKK</g:price></g:shipping>
+</item>
+<item>
+  <g:id>bogmaerker-kuppel</g:id>
+  <g:title>Bogmærker – kuppel</g:title>
+  <g:description>Tynde bogmærker med buer, stjernemønstre og halvmåne i sort og guld. Til Koranen, dine bøger eller som en lille gave. Seks designs: Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer. Sort med guldkant. Køb ét eller alle seks for 129 kr.</g:description>
+  <g:link>https://qalam.dk/p/bogmaerker.html</g:link>
+  <g:image_link>https://qalam.dk/img/p/bogmaerker-1.webp</g:image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-3.webp</g:additional_image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-2.webp</g:additional_image_link>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:price>25.00 DKK</g:price>
+  <g:brand>QALAM</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>
+  <g:item_group_id>bogmaerker</g:item_group_id>
+  <g:size>Kuppel</g:size>
+  <g:shipping><g:country>DK</g:country><g:service>PostNord pakkeshop</g:service><g:price>45.00 DKK</g:price></g:shipping>
+</item>
+<item>
+  <g:id>bogmaerker-hilal</g:id>
+  <g:title>Bogmærker – hilal</g:title>
+  <g:description>Tynde bogmærker med buer, stjernemønstre og halvmåne i sort og guld. Til Koranen, dine bøger eller som en lille gave. Seks designs: Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer. Sort med guldkant. Køb ét eller alle seks for 129 kr.</g:description>
+  <g:link>https://qalam.dk/p/bogmaerker.html</g:link>
+  <g:image_link>https://qalam.dk/img/p/bogmaerker-1.webp</g:image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-3.webp</g:additional_image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-2.webp</g:additional_image_link>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:price>25.00 DKK</g:price>
+  <g:brand>QALAM</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>
+  <g:item_group_id>bogmaerker</g:item_group_id>
+  <g:size>Hilal</g:size>
+  <g:shipping><g:country>DK</g:country><g:service>PostNord pakkeshop</g:service><g:price>45.00 DKK</g:price></g:shipping>
+</item>
+<item>
+  <g:id>bogmaerker-linje</g:id>
+  <g:title>Bogmærker – linje</g:title>
+  <g:description>Tynde bogmærker med buer, stjernemønstre og halvmåne i sort og guld. Til Koranen, dine bøger eller som en lille gave. Seks designs: Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer. Sort med guldkant. Køb ét eller alle seks for 129 kr.</g:description>
+  <g:link>https://qalam.dk/p/bogmaerker.html</g:link>
+  <g:image_link>https://qalam.dk/img/p/bogmaerker-1.webp</g:image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-3.webp</g:additional_image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-2.webp</g:additional_image_link>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:price>25.00 DKK</g:price>
+  <g:brand>QALAM</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>
+  <g:item_group_id>bogmaerker</g:item_group_id>
+  <g:size>Linje</g:size>
+  <g:shipping><g:country>DK</g:country><g:service>PostNord pakkeshop</g:service><g:price>45.00 DKK</g:price></g:shipping>
+</item>
+<item>
+  <g:id>bogmaerker-stjerne</g:id>
+  <g:title>Bogmærker – stjerne</g:title>
+  <g:description>Tynde bogmærker med buer, stjernemønstre og halvmåne i sort og guld. Til Koranen, dine bøger eller som en lille gave. Seks designs: Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer. Sort med guldkant. Køb ét eller alle seks for 129 kr.</g:description>
+  <g:link>https://qalam.dk/p/bogmaerker.html</g:link>
+  <g:image_link>https://qalam.dk/img/p/bogmaerker-1.webp</g:image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-3.webp</g:additional_image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-2.webp</g:additional_image_link>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:price>25.00 DKK</g:price>
+  <g:brand>QALAM</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>
+  <g:item_group_id>bogmaerker</g:item_group_id>
+  <g:size>Stjerne</g:size>
+  <g:shipping><g:country>DK</g:country><g:service>PostNord pakkeshop</g:service><g:price>45.00 DKK</g:price></g:shipping>
+</item>
+<item>
+  <g:id>bogmaerker-buer</g:id>
+  <g:title>Bogmærker – buer</g:title>
+  <g:description>Tynde bogmærker med buer, stjernemønstre og halvmåne i sort og guld. Til Koranen, dine bøger eller som en lille gave. Seks designs: Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer. Sort med guldkant. Køb ét eller alle seks for 129 kr.</g:description>
+  <g:link>https://qalam.dk/p/bogmaerker.html</g:link>
+  <g:image_link>https://qalam.dk/img/p/bogmaerker-1.webp</g:image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-3.webp</g:additional_image_link>
+  <g:additional_image_link>https://qalam.dk/img/p/bogmaerker-2.webp</g:additional_image_link>
+  <g:availability>in_stock</g:availability>
+  <g:condition>new</g:condition>
+  <g:price>25.00 DKK</g:price>
+  <g:brand>QALAM</g:brand>
+  <g:identifier_exists>no</g:identifier_exists>
+  <g:google_product_category>Home &amp; Garden &gt; Decor</g:google_product_category>
+  <g:item_group_id>bogmaerker</g:item_group_id>
+  <g:size>Buer</g:size>
   <g:shipping><g:country>DK</g:country><g:service>PostNord pakkeshop</g:service><g:price>45.00 DKK</g:price></g:shipping>
 </item>
 </channel>

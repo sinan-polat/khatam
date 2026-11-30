@@ -1,4 +1,4 @@
-name = "khatam-checkout"
+name = "qalam-checkout"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 

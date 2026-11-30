@@ -1,4 +1,4 @@
-"""Photoreal product shots for KHATAM with Blender Cycles.
+"""Photoreal product shots for QALAM with Blender Cycles.
 
 1. Export the live 3D models as GLB (see export.py: it mounts each product in the shop's three.js viewer
    and saves glb/<id>.glb with the gold layer as a texture).

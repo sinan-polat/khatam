@@ -17,6 +17,12 @@ const PRODUCTS = {
   maktaba:    { name: 'Maktaba',    type: 'Sæt med 4 hyldeskilte',  price: 249, pick: 4 },
   lanterne:   { name: 'Lanterne',   type: 'Lanterne med LED-lys',
                 sizes: { lille: ['Lille', 99], mellem: ['Mellem', 149], stor: ['Stor', 199], saet: ['Sæt med alle 3', 275] } },
+  pyntkasse:  { name: 'Ramadan-pyntkasse', type: 'Dørskilt + 9 dele til ophæng', price: 299 },
+  bordkasse:  { name: 'Ramadan-bordpyntkasse', type: 'Til 6 personer', price: 349 },
+  qibla:      { name: 'Qibla-markør', type: 'Pil', colors: { sortguld: 'Sort med guld', hvid: 'Hvid med sort' },
+                sizes: { 1: ['1 stk', 79], 4: ['4 stk', 249] } },
+  bogmaerker: { name: 'Bogmærker', type: 'Bogmærke',
+                sizes: { saet: ['Alle 6', 129], mihrab: ['Mihrab', 25], kuppel: ['Kuppel', 25], hilal: ['Hilal', 25], linje: ['Linje', 25], stjerne: ['Stjerne', 25], buer: ['Buer', 25] } },
 };
 const FREE = 349, SHIP_PS = 45, SHIP_HOME = 59, HOME_UPGRADE = 15;
 const SUBJECTS = { quran: 'Quran', tafsir: 'Tafsir', hadith: 'Hadith', aqidah: 'Aqidah', fiqh: 'Fiqh', seerah: 'Seerah', tazkiyah: 'Tazkiyah', adab: 'Adab', tarikh: 'Tarikh' };
@@ -24,10 +30,13 @@ const ALLOWED_ORIGINS = ['https://qalam.dk', 'https://www.qalam.dk', 'https://si
 
 const clean = (s, n = 40) => String(s ?? '').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, n);
 const price = it => { const p = PRODUCTS[it.id]; return p.sizes ? p.sizes[it.size][1] : p.price; };
-const title = it => { const p = PRODUCTS[it.id]; return p.sizes ? `${p.name} – ${p.sizes[it.size][0].toLowerCase()}` : `${p.name} – ${p.type}`; };
+const title = it => { const p = PRODUCTS[it.id]; if (it.id === 'bogmaerker' && it.size !== 'saet') return 'Bogmærke – ' + p.sizes[it.size][0]; return p.sizes ? `${p.name} – ${p.sizes[it.size][0].toLowerCase()}` : `${p.name} – ${p.type}`; };
 function describe(it) {
   if (it.subjects) return 'Emner: ' + it.subjects.map(k => SUBJECTS[k]).join(', ');
-  return it.size === 'saet' ? 'Lille, mellem og stor · 3 LED-lys med batteri' : 'Inkl. LED-lys med batteri';
+  if (it.color) return 'Farve: ' + PRODUCTS[it.id].colors[it.color];
+  if (it.id === 'lanterne') return it.size === 'saet' ? 'Lille, mellem og stor · 3 LED-lys med batteri' : 'Inkl. LED-lys med batteri';
+  if (it.id === 'bogmaerker') return it.size === 'saet' ? 'Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer' : 'Design: ' + PRODUCTS.bogmaerker.sizes[it.size][0];
+  return PRODUCTS[it.id].type;
 }
 
 function readItems(raw) {
@@ -36,6 +45,7 @@ function readItems(raw) {
     const p = PRODUCTS[r.id]; if (!p) throw new Error('Varen findes ikke længere. Tøm kurven og prøv igen.');
     const it = { id: r.id, qty: Math.max(1, Math.min(20, parseInt(r.qty, 10) || 1)) };
     if (p.sizes) { if (!p.sizes[r.size]) throw new Error('Vælg en størrelse.'); it.size = r.size; }
+    if (p.colors) { if (!p.colors[r.color]) throw new Error('Vælg en farve.'); it.color = r.color; }
     if (p.pick) {
       const s = Array.isArray(r.subjects) ? r.subjects.filter(k => SUBJECTS[k]) : [];
       if (s.length !== p.pick) throw new Error(p.pick === 1 ? 'Vælg et emne.' : 'Vælg 4 emner.');

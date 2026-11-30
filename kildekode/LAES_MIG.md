@@ -1,4 +1,4 @@
-# Kildekode til KHATAM-produkterne
+# Kildekode til QALAM-produkterne
 
 Python-scripts, der genererer printfilerne (STL) og produktbillederne. Kræver Python 3 med numpy, scipy og Pillow.
 
@@ -15,4 +15,4 @@ Python-scripts, der genererer printfilerne (STL) og produktbillederne. Kræver P
 | logos.py | Logo-SVG'er |
 
 Navne ændres i bunden af hver fil (fx `NAMES` i usra.py eller `zawj(...)` i entre.py).
-Selve webshoppen ligger i `../khatam-site/` (åbn `index.html`).
+Selve webshoppen ligger i roden af dette repository (åbn `index.html`).

@@ -31,7 +31,7 @@ def zawj(name_ar, name_lat, tag):
     lm = latin_mask(name_lat, S*0.42, 2.2, px, tracking=0.3); front |= cv.place(lm, 0, -6.4)
     front &= body
     back = np.zeros_like(sq)
-    km = latin_mask('KHATAM', S*0.4, 2.0, px, tracking=0.5); back |= cv.place(km, 0, -12)[:, ::-1] & body
+    km = latin_mask('QALAM', S*0.4, 2.0, px, tracking=0.5); back |= cv.place(km, 0, -12)[:, ::-1] & body
     mag = cv.arr(cv.circle(0, 0, MAG_D/2))
     z0m = (ZT-MAG_H)/2; z1m = z0m+MAG_H
     plate = np.concatenate([cv.boxes(body & ~back, 0, INL), cv.boxes(body, INL, z0m), cv.boxes(body & ~mag, z0m, z1m),

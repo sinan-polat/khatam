@@ -20,10 +20,10 @@ def token(D, name_ar, name_lat, tag):
     front = coin & (d >= 0.9) & (d <= 1.45)
     tm, _ = text_mask(name_ar, D*0.66, D*0.36, px); front |= cv.place(tm, 0, -0.6) & coin
     front |= cv.arr(cv.poly(star8_pts(0, R-2.9, 1.25, 0.62))) & coin
-    # back (bed) gold: ring + latin name + KHATAM, mirrored so it reads correctly from behind
+    # back (bed) gold: ring + latin name + QALAM, mirrored so it reads correctly from behind
     back = coin & (d >= 0.9) & (d <= 1.45)
     lm = latin_mask(name_lat, D*0.62, D*0.13, px, tracking=0.22)
-    km = latin_mask('KHATAM', D*0.34, D*0.055, px, tracking=0.5)
+    km = latin_mask('QALAM', D*0.34, D*0.055, px, tracking=0.5)
     b2 = cv.place(lm, 0, 0.8) | cv.place(km, 0, -D*0.22)
     back |= b2[:, ::-1] & coin
     plate = np.concatenate([cv.boxes(body & ~back, 0, INL), cv.boxes(body, INL, T-INL), cv.boxes(body & ~front, T-INL, T)])

@@ -1,4 +1,4 @@
-"""KHATAM brand – logo SVGs (text embedded via @font-face so they render anywhere a browser renders SVG)."""
+"""QALAM brand – logo SVGs (text embedded via @font-face so they render anywhere a browser renders SVG)."""
 import base64, math, os
 B = '/home/claude/brand'
 OUT = f'{B}/out/01_Logo'
@@ -29,7 +29,7 @@ def svg(w, h, body, bg=None):
 def primary(fg, accent, bg=None):
     W, H = 900, 240
     body = seal(120, 120, 92, accent)
-    body += f'<text x="262" y="138" font-family="Italiana" font-size="118" letter-spacing="30" fill="{fg}">KHATAM</text>'
+    body += f'<text x="262" y="138" font-family="Italiana" font-size="118" letter-spacing="30" fill="{fg}">QALAM</text>'
     body += f'<line x1="268" y1="168" x2="874" y2="168" stroke="{accent}" stroke-width="1.6"/>'
     body += f'<text x="268" y="206" font-family="InstrumentSans" font-weight="600" font-size="22" letter-spacing="9.5" fill="{accent}">ISLAMISK DESIGN · DANMARK</text>'
     return svg(W, H, body, bg)
@@ -37,7 +37,7 @@ def primary(fg, accent, bg=None):
 def stacked(fg, accent, bg=None):
     W, H = 620, 640
     body = seal(310, 170, 130, accent)
-    body += f'<text x="310" y="430" font-family="Italiana" font-size="112" letter-spacing="26" fill="{fg}" text-anchor="middle">KHATAM</text>'
+    body += f'<text x="310" y="430" font-family="Italiana" font-size="112" letter-spacing="26" fill="{fg}" text-anchor="middle">QALAM</text>'
     body += f'<text x="310" y="506" font-family="Cairo" font-weight="800" font-size="40" fill="{accent}" text-anchor="middle" direction="rtl">خاتم</text>'
     body += f'<line x1="150" y1="540" x2="470" y2="540" stroke="{accent}" stroke-width="1.5"/>'
     body += f'<text x="310" y="584" font-family="InstrumentSans" font-weight="600" font-size="20" letter-spacing="8" fill="{fg}" text-anchor="middle">ISLAMISK DESIGN · DANMARK</text>'
@@ -58,20 +58,20 @@ def profile(bg, col):
     return svg(S, S, ring + seal(540, 540, 330, col), bg)
 
 FILES = {
-    'khatam_logo_primaer_moerk': primary(C['onyx'], C['gold']),
-    'khatam_logo_primaer_lys': primary(C['ivory'], C['gold']),
-    'khatam_logo_primaer_paa_onyx': primary(C['ivory'], C['gold'], C['onyx']),
-    'khatam_logo_primaer_paa_smaragd': primary(C['ivory'], C['gold'], C['emerald']),
-    'khatam_logo_stablet_moerk': stacked(C['onyx'], C['gold']),
-    'khatam_logo_stablet_lys': stacked(C['ivory'], C['gold']),
-    'khatam_logo_stablet_paa_onyx': stacked(C['ivory'], C['gold'], C['onyx']),
-    'khatam_logo_stablet_paa_sand': stacked(C['onyx'], C['gold'], C['sand']),
-    'khatam_segl_guld': seal_only(C['gold']),
-    'khatam_segl_onyx': seal_only(C['onyx']),
-    'khatam_segl_hvid': seal_only(C['ivory']),
-    'khatam_arabisk_moerk': arabic(C['onyx'], C['gold']),
-    'khatam_arabisk_lys': arabic(C['ivory'], C['gold']),
-    'khatam_profilbillede_instagram': profile(C['onyx'], C['gold']),
+    'qalam_logo_primaer_moerk': primary(C['onyx'], C['gold']),
+    'qalam_logo_primaer_lys': primary(C['ivory'], C['gold']),
+    'qalam_logo_primaer_paa_onyx': primary(C['ivory'], C['gold'], C['onyx']),
+    'qalam_logo_primaer_paa_smaragd': primary(C['ivory'], C['gold'], C['emerald']),
+    'qalam_logo_stablet_moerk': stacked(C['onyx'], C['gold']),
+    'qalam_logo_stablet_lys': stacked(C['ivory'], C['gold']),
+    'qalam_logo_stablet_paa_onyx': stacked(C['ivory'], C['gold'], C['onyx']),
+    'qalam_logo_stablet_paa_sand': stacked(C['onyx'], C['gold'], C['sand']),
+    'qalam_segl_guld': seal_only(C['gold']),
+    'qalam_segl_onyx': seal_only(C['onyx']),
+    'qalam_segl_hvid': seal_only(C['ivory']),
+    'qalam_arabisk_moerk': arabic(C['onyx'], C['gold']),
+    'qalam_arabisk_lys': arabic(C['ivory'], C['gold']),
+    'qalam_profilbillede_instagram': profile(C['onyx'], C['gold']),
 }
 if __name__ == '__main__':
     os.makedirs(f'{OUT}/svg', exist_ok=True)
