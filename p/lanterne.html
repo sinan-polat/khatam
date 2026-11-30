@@ -581,6 +581,8 @@ footer{background:var(--green) var(--pat-soft);background-size:72px;border-top:3
   .bbar div span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .nudge{display:grid;grid-template-columns:56px 1fr;gap:4px 12px;align-items:center}
   .nudge .btn{grid-column:1/-1;width:100%;margin-top:8px}
+  .up{display:grid!important;grid-template-columns:56px 1fr;gap:4px 12px;align-items:center}.up img{width:56px!important;height:56px!important;object-fit:cover}
+  .up .btn{grid-column:1/-1;width:100%;margin-top:8px}
   .sec-h.cen p{max-width:34ch}
   .hero .ctas .btn{flex:1}
   footer .cols a{min-height:44px}
@@ -784,7 +786,7 @@ function upsell(){
   if(bog >= 4 && bog < 6) return {img:'bogmaerker-1', title:'Alle 6 bogmærker for 129 kr', text:`Du har ${bog} bogmærker. Alle 6 koster 129 kr.`, href:'p/bogmaerker.html', cta:'Se sættet'};
   const sizes = new Set(cart.filter(i=>i.id==='lanterne' && i.size!=='saet').map(i=>i.size));
   if(sizes.size >= 2) return {img:'lanterne-1', title:'Alle 3 lanterner for 275 kr', text:'Sættet med lille, mellem og stor er billigere end at købe dem hver for sig.', href:'p/lanterne.html', cta:'Se sættet'};
-  if(cart.length && !cart.some(i=>i.id==='lanterne')) return {img:'lanterne-2', title:'Lanterne fra 99 kr', text:'Passer til skiltene på hylden. LED-lys følger med.', href:'p/lanterne.html', cta:'Se lanterner'};
+  if(cart.length && !cart.some(i=>i.id==='lanterne')) return {img:'lanterne-2', title:'Lanterne fra 99 kr', text:'Samme sort og guld. LED-lys følger med.', href:'p/lanterne.html', cta:'Se lanterner'};
   if(cart.length && !cart.some(i=>i.id!=='lanterne')) return {img:'hyldeskilt-4', title:'Hyldeskilt fra 69 kr', text:'Samme sort og guld som lanternen.', href:'p/hyldeskilt.html', cta:'Se skilte'};
   return null;
 }
