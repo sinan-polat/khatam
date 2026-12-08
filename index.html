@@ -598,6 +598,9 @@ footer{background:var(--green) var(--pat-soft);background-size:72px;border-top:3
 }
 
 /* === UX-fix dec 2026 === */
+html,body{max-width:100%;overflow-x:clip}
+html{background:var(--green)}body{background:#fff}
+img,svg,video{max-width:100%}
 .hero-prices{font-size:14px!important;color:var(--muted);margin:14px 0 0!important;letter-spacing:.01em}
 .secure{flex-direction:column;gap:8px}
 .sec-t{display:inline-flex;align-items:center;gap:7px}
@@ -625,8 +628,39 @@ footer .pay{border-color:transparent}
   #shop{padding-top:28px}
   #shop .sec-h{margin-bottom:16px}
   #shop .sec-h .orn{display:none}
-  .card .row .btn{min-height:40px;padding:0 14px;font-size:13.5px;white-space:nowrap}
-  .card .row .price{white-space:nowrap}
+  /* produktgitter: 2 kolonner som de store webshops */
+  .grid,.grid.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 12px!important}
+  .card{display:flex!important;flex-direction:column;gap:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;min-width:0}
+  .band .card{background:none!important}
+  .card .ph{aspect-ratio:1!important;border-radius:12px!important;margin-bottom:10px;grid-row:auto!important}
+  .card .tag{left:8px;top:8px}
+  .card>div:nth-child(2){min-width:0}
+  .card h3{display:block!important;font-size:14.5px!important;line-height:1.3!important;margin:0!important}
+  .card h3 .ar{display:block;font-size:13px!important;margin-top:1px}
+  .card .ty{font-size:12.5px!important;margin:3px 0 0!important;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .card .row{display:flex!important;flex-direction:column;align-items:stretch!important;gap:8px!important;margin:8px 0 0!important;flex:1;justify-content:flex-end}
+  .card .row .price{font-size:15px;white-space:nowrap}
+  .card .row .btn{width:100%;min-height:40px!important;padding:0 8px!important;font-size:13px!important;white-space:nowrap;margin:0}
+  .related .card{flex:0 0 46%!important}
+  .card{align-items:stretch!important}.card .row{width:100%}
+  .card .row .price{text-align:left;align-self:flex-start}
+  .card .row .btn{width:100%!important;display:flex!important;justify-content:center}
+  /* tillid: 4 korte punkter i et roligt 2x2-gitter i stedet for en afskåret swipe-række */
+  .trust{display:grid!important;grid-template-columns:1fr 1fr;gap:10px 14px!important;overflow:visible!important;margin:0!important;padding:16px 0 6px!important}
+  .trust>div{background:none!important;padding:0!important;border-radius:0!important;font-size:12.5px!important;gap:8px!important}
+  .trust>div:nth-child(3){display:none!important}
+  .trust b{font-weight:600}
+  /* ingen hvid stribe under footeren */
+  body{padding-bottom:0!important}
+  footer{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  body.has-bbar footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .pays{flex-wrap:nowrap!important;gap:4px!important}.pay{font-size:10px!important;padding:5px 6px!important}
+  /* større trykflader (min. 44 px) */
+  a.back,summary.link{display:inline-flex;align-items:center;min-height:44px}
+  .conf{padding-top:6px}
+  /* swipe-rækker: første kort skal starte ved margenen, ikke ved skærmkanten */
+  .trust,.soon,.related .grid,.chips-ro{scroll-padding-inline:18px}
+  .trust::after,.soon::after,.related .grid::after{content:"";flex:0 0 6px}
   .pays{gap:4px}.pay{font-size:10.5px;padding:5px 7px}
 }
 </style>
