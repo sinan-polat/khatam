@@ -663,6 +663,495 @@ footer .pay{border-color:transparent}
   .trust::after,.soon::after,.related .grid::after{content:"";flex:0 0 6px}
   .pays{gap:4px}.pay{font-size:10.5px;padding:5px 7px}
 }
+
+/* =====================================================================
+   QALAM DESIGN SYSTEM v1 – skandinavisk luksus (dec 2026)
+   Kilde: QALAM – Brandmanual. Ret værdier her, ikke længere oppe.
+   ===================================================================== */
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/CormorantGaramond-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/CormorantGaramond-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-600.woff2) format("woff2");font-weight:600 800;font-display:swap}
+:root{
+  /* farver */
+  --q-sort:#141414;--q-kul:#2B2926;--q-elfenben:#F7F4EE;--q-hvid:#FFFFFF;--q-sand:#EDE7DC;--q-sten:#DAD3C6;
+  --q-graa:#6E675F;--q-guld:#B08D4A;--q-guldtekst:#8A6A2F;--q-lysguld:#D4B77A;
+  /* typografi */
+  --q-serif:"Cormorant Garamond",Georgia,serif;--q-sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --q-display:40px;--q-h1:32px;--q-h2:28px;--q-h3:15px;--q-body:16px;--q-small:14px;--q-label:12px;
+  /* 8-punkts-grid */
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;
+  --q-radius:2px;--q-gutter:20px;
+  /* gamle navne peger på de nye værdier */
+  --ink:var(--q-sort);--soft:var(--q-kul);--muted:var(--q-graa);--line:var(--q-sten);--panel:var(--q-sand);--warm:var(--q-sand);--sand:var(--q-sand);
+  --green:var(--q-sort);--green-2:var(--q-kul);--gold:var(--q-guld);--gold-l:var(--q-lysguld);--gold-t:var(--q-guldtekst);
+  --sans:var(--q-sans);--serif:var(--q-serif);--r:var(--q-radius);--pat:none;--pat-soft:none;--pat-light:none}
+@media (min-width:901px){:root{--q-display:64px;--q-h1:44px;--q-h2:40px;--q-h3:16px;--q-gutter:32px}}
+
+/* grundlag */
+html{background:var(--q-sort)!important}
+body{background:var(--q-elfenben)!important;color:var(--q-sort);font-family:var(--q-sans)!important;font-size:var(--q-body);line-height:1.6;font-weight:400}
+button,input,select,textarea{font-family:var(--q-sans)}
+.wrap{padding-left:var(--q-gutter)!important;padding-right:var(--q-gutter)!important}
+h1,h2,h3{letter-spacing:0}
+.ar{font-weight:600;color:var(--q-guldtekst)}
+.muted{color:var(--q-graa)}
+::selection{background:var(--q-lysguld);color:var(--q-sort)}
+
+/* overskrifter */
+.hero h1,.sec-h h2,.split h2,.dsp,.conf h1{font-family:var(--q-serif)!important;font-weight:500!important;letter-spacing:-.005em!important;text-transform:none}
+.hero h1{font-size:var(--q-display)!important;line-height:1.05!important;max-width:14ch!important;margin:0 0 var(--s3)!important}
+.sec-h h2,.split h2{font-size:var(--q-h2)!important;line-height:1.15!important}
+.conf h1{font-size:var(--q-h1)!important;line-height:1.1!important;display:block}
+.conf h1 .ar{display:block;font-size:.55em;margin-top:var(--s2);font-family:var(--ar)}
+
+/* label / overlinje */
+.q-label,.hero .eye{display:block!important;font-family:var(--q-sans);font-size:var(--q-label)!important;font-weight:500;letter-spacing:.16em!important;text-transform:uppercase;color:var(--q-guldtekst)!important;margin:0 0 var(--s3)!important}
+
+/* ornament = én tynd guldstreg */
+.orn{display:block!important;width:32px;height:1px;background:var(--q-guld);margin:0 0 var(--s4)!important;color:transparent!important}
+.orn>*{display:none!important}
+.cen .orn{margin-left:auto!important;margin-right:auto!important}
+
+/* knapper */
+.btn{border-radius:var(--q-radius)!important;min-height:48px!important;padding:0 var(--s4)!important;font-family:var(--q-sans);font-size:13px!important;font-weight:500!important;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.btn:active{transform:none}
+.btn-dark{background:var(--q-sort)!important;color:var(--q-elfenben)!important;border:1px solid var(--q-sort)}
+.btn-dark:hover{background:var(--q-kul)!important}
+.btn-light{background:var(--q-elfenben)!important;color:var(--q-sort)!important}
+.btn-outline{border:1px solid var(--q-sort)!important;background:transparent;color:var(--q-sort)}
+.btn-outline:hover{background:var(--q-sort)!important;color:var(--q-elfenben)!important}
+.btn-ghost{border:1px solid var(--q-sort)!important;color:var(--q-sort)!important;background:transparent}
+.link{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;display:inline}
+.soon .link{display:inline-block!important;width:auto!important;align-self:flex-start;min-height:0!important;margin-top:var(--s2)}
+
+/* topbjælke + header */
+.announce{background:var(--q-sort)!important;color:var(--q-elfenben)!important;font-size:11px!important;letter-spacing:.14em;text-transform:uppercase;padding:var(--s2) var(--s3)!important}
+.announce b{font-weight:500!important;color:var(--q-lysguld)!important}
+.header{background:rgba(247,244,238,.94)!important;border-bottom:1px solid var(--q-sten)!important}
+.nav{font-size:12px!important;letter-spacing:.14em;text-transform:uppercase;gap:var(--s5)!important}
+.nav a{border-bottom-width:1px!important}
+.logo svg{color:var(--q-guld)!important}
+.icon:hover{background:transparent!important;opacity:.6}
+.icon svg,.tabbar svg{stroke-width:1.3}
+.count{background:var(--q-sort)!important;color:var(--q-elfenben)!important;font-weight:500!important}
+
+/* hero: lys, rolig, billedet bærer */
+.hero{background:var(--q-elfenben)!important;color:var(--q-sort)!important;border:0!important;min-height:0!important}
+.hero::before,.hero::after{display:none!important}
+.hero .wrap{border:0!important}
+.hero p{color:var(--q-graa)!important;max-width:38ch!important}
+.hero .ctas{gap:var(--s3)!important;align-items:center}
+.hero .btn-light{background:var(--q-sort)!important;color:var(--q-elfenben)!important}
+.hero-prices{color:var(--q-graa)!important;font-size:var(--q-small)!important;text-align:left!important;margin-top:var(--s3)!important}
+@media (min-width:901px){
+  .hero{display:grid!important;grid-template-columns:1fr 1fr;align-items:center;min-height:min(82vh,760px)!important}
+  .hero picture{position:relative!important;grid-column:2;grid-row:1;height:100%;background:var(--q-sand)}
+  .hero img{position:relative!important;height:100%!important;min-height:560px;object-fit:cover;object-position:68% 50%!important}
+  .hero .wrap{grid-column:1;grid-row:1;padding:var(--s7) var(--s6) var(--s7) max(var(--q-gutter),calc((100vw - var(--max))/2 + var(--q-gutter)))!important;max-width:none!important;margin:0!important}
+  .hero .btn-ghost{display:inline-flex!important}}
+@media (max-width:900px){
+  .hero picture,.hero img{aspect-ratio:4/3!important;max-height:none!important;background:var(--q-sand)}
+  .hero .wrap{padding-top:var(--s5)!important;padding-bottom:var(--s5)!important}
+  .hero .eye{display:block!important}
+  .hero p:not(.hero-prices){display:block!important;font-size:15px!important;margin-bottom:var(--s4)!important}
+  .hero .ctas .btn{flex:1 1 100%}
+  .hero .btn-ghost{display:none!important}
+  .hero-prices{text-align:left!important}}
+
+/* tillidsrække */
+.trust{border-top:1px solid var(--q-sten)!important;border-bottom:1px solid var(--q-sten)!important}
+.trust>div{background:none!important;font-size:13px!important}
+.trust b{font-weight:500!important}
+.trust svg{color:var(--q-sort)!important;width:20px!important;height:20px!important;stroke-width:1.2}
+.trust span{color:var(--q-graa)!important}
+@media (min-width:901px){.trust{padding:var(--s4) 0!important}}
+
+/* sektioner */
+.sec{padding:var(--s8) 0!important}
+@media (max-width:900px){.sec{padding:var(--s7) 0!important}}
+.sec-h{margin-bottom:var(--s6)!important}
+.sec-h p{color:var(--q-graa)!important;font-size:15px}
+.bg-panel{background:var(--q-sand)!important}
+.band{background:var(--q-sort)!important;color:var(--q-elfenben)!important}
+.band::before,.band::after{display:none!important}
+.band .sec-h h2,.band h3{color:var(--q-elfenben)!important}
+.band .sec-h p,.band .card .ty{color:#A8A096!important}
+.band .card h3 .ar{color:var(--q-lysguld)!important}
+.band .price{color:var(--q-elfenben)!important}
+.band .orn{background:var(--q-lysguld)}
+.band .btn-outline{border-color:rgba(247,244,238,.6)!important;color:var(--q-elfenben)!important}
+.band .btn-outline:hover{background:var(--q-elfenben)!important;color:var(--q-sort)!important}
+.band .card .btn-quick{background:var(--q-lysguld)!important;color:var(--q-sort)!important;border-color:var(--q-lysguld)!important}
+
+/* produktkort */
+.card{gap:0!important}
+.card .ph{border-radius:var(--q-radius)!important;background:var(--q-sand)!important;box-shadow:none!important;aspect-ratio:4/5!important;margin-bottom:var(--s3)}
+.band .card .ph{box-shadow:none!important}
+.card:hover .ph img{transform:scale(1.02)}
+.card .tag{border-radius:var(--q-radius)!important;background:var(--q-elfenben)!important;color:var(--q-sort)!important;font-size:10px!important;font-weight:500!important;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px!important}
+.card .tag.gold{background:var(--q-sort)!important;color:var(--q-lysguld)!important}
+.card h3{font-family:var(--q-sans);font-weight:500!important;font-size:var(--q-h3)!important;line-height:1.35!important}
+.card h3 .ar{font-size:13px!important}
+.card .ty{color:var(--q-graa)!important;font-size:13px!important;margin-top:var(--s1)!important}
+.card .row{margin-top:var(--s3)!important}
+.price{font-weight:500!important;font-variant-numeric:tabular-nums}
+.price s{color:var(--q-graa)!important;font-weight:400;margin-left:var(--s2)}
+@media (min-width:901px){.grid{gap:var(--s6) var(--s4)!important}.card .row{flex-direction:column;align-items:flex-start!important;gap:var(--s3)}.card .row .btn{width:100%}}
+@media (max-width:900px){.grid,.grid.g4{gap:var(--s5) var(--s3)!important}.card .ph{margin-bottom:var(--s3)!important}.card .row .btn{min-height:44px!important}}
+
+/* fortællende blokke */
+.split img{border-radius:var(--q-radius)!important;background:var(--q-sand)}
+.split p{color:var(--q-graa)}
+.chips-ro a{border-radius:var(--q-radius)!important;border:1px solid var(--q-sten)!important;background:var(--q-hvid)!important;font-size:13px}
+.soon>div{border-radius:var(--q-radius)!important;border:1px solid var(--q-sten)!important;background:var(--q-hvid)!important;box-shadow:none!important}
+.pill{border-radius:var(--q-radius)!important;background:var(--q-sand)!important;color:var(--q-sort)!important;font-size:10px!important;font-weight:500!important;letter-spacing:.12em}
+.soon h3{font-family:var(--q-sans);font-weight:500!important}
+
+/* FAQ */
+.faq details{border-color:var(--q-sten)!important}
+.faq summary{font-weight:500!important;font-size:15px!important}
+.faq p{color:var(--q-graa)}
+
+/* produktside */
+.pdp .gal-main img,.gal-th img{background:var(--q-sand);border-radius:var(--q-radius)}
+.conf .ty{color:var(--q-graa)!important}
+.conf .pprice{font-size:20px!important;font-weight:500!important;margin-top:var(--s3)!important}
+.save{border-radius:var(--q-radius)!important;background:var(--q-sand)!important;color:var(--q-sort)!important;font-weight:500!important;font-size:11px!important;letter-spacing:.08em;text-transform:uppercase}
+.conf .lead{color:var(--q-kul)!important;font-size:15px!important;line-height:1.65}
+.opt-h{font-size:var(--q-label)!important;font-weight:500!important;letter-spacing:.14em;text-transform:uppercase}
+.chip{border-radius:var(--q-radius)!important;border:1px solid var(--q-sten)!important;background:var(--q-hvid)!important}
+.chip.on,.chip[aria-pressed="true"],.chip[aria-checked="true"]{border-color:var(--q-sort)!important;box-shadow:inset 0 0 0 1px var(--q-sort)!important;background:var(--q-hvid)!important}
+.chip .ar{color:var(--q-guldtekst)!important}
+.prev{background:var(--q-sand)!important;border-radius:var(--q-radius)!important}
+.qty{border-radius:var(--q-radius)!important;border:1px solid var(--q-sten)!important;background:var(--q-hvid)}
+.meta svg{color:var(--q-sort)!important;stroke-width:1.2}
+.meta{color:var(--q-kul)}
+.nudge,.up{border-radius:var(--q-radius)!important;border:1px solid var(--q-sten)!important;background:var(--q-hvid)!important}
+.acc summary,.acc details{border-color:var(--q-sten)!important}
+.bbar{background:rgba(247,244,238,.97)!important;border-top:1px solid var(--q-sten)}
+.gal-dots i.on{background:var(--q-sort)!important}.gal-dots i{background:rgba(20,20,20,.25)!important}
+.crumbs{font-size:var(--q-label);letter-spacing:.12em;text-transform:uppercase;color:var(--q-graa)}
+
+/* sikker betaling */
+.secure{color:var(--q-graa)!important}
+.secure svg{color:var(--q-sort)!important}
+.pay{background:var(--q-hvid)!important;color:var(--q-kul)!important;border:1px solid var(--q-sten)!important;font-weight:500!important;border-radius:var(--q-radius)!important;letter-spacing:.02em}
+
+@media (max-width:359px){.pays{flex-wrap:wrap!important;justify-content:center}}
+/* kurv */
+.drawer{background:var(--q-elfenben)!important}
+@media (max-width:900px){.drawer{border-radius:8px 8px 0 0!important}}
+.fs .bar{background:var(--q-sten)!important;border-radius:0!important;height:2px!important}.fs .bar i{background:var(--q-sort)!important;border-radius:0!important}
+.li img{border-radius:var(--q-radius)!important;background:var(--q-sand)}
+
+/* kasse */
+input,textarea,select{border-radius:var(--q-radius)!important}
+input:focus,textarea:focus,select:focus{border-color:var(--q-sort)!important;outline:none;box-shadow:0 0 0 1px var(--q-sort)}
+
+/* footer */
+footer{background:var(--q-sort)!important;border-top:0!important;color:#A8A096}
+footer .cols a{color:#CFC8BC!important;font-size:13px!important;letter-spacing:.04em}
+footer .cols a:hover{color:var(--q-elfenben)!important}
+footer h4{font-size:var(--q-label)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--q-lysguld)!important;font-weight:500!important}
+footer .pay{background:transparent!important;color:#CFC8BC!important;border-color:rgba(247,244,238,.22)!important}
+footer .secure,footer .secure svg{color:#A8A096!important}
+
+/* fanebjælke */
+.tabbar{background:rgba(247,244,238,.97)!important;border-top:1px solid var(--q-sten)!important}
+.tabbar a,.tabbar button{font-size:10px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--q-graa)!important}
+.tabbar .on{color:var(--q-sort)!important;font-weight:500!important}
+
+/* menu */
+.mnav-in{background:var(--q-elfenben)!important}
+.mnav-in a{font-family:var(--q-serif);font-size:24px!important;font-weight:500;border-color:var(--q-sten)!important}
+
+
+/* kasse + info */
+.co h1,.thanks h1,.info h1,.info h2{font-family:var(--q-serif)!important;font-weight:500!important}
+.co h1{font-size:var(--q-h1)!important}
+.box{border-radius:var(--q-radius)!important;border-color:var(--q-sten)!important;background:var(--q-hvid)}
+.box h2,.sum h2{font-size:var(--q-label)!important;font-weight:500!important;letter-spacing:.14em;text-transform:uppercase}
+.input{border:1px solid var(--q-sten)!important;border-radius:var(--q-radius)!important}
+.radio{border:1px solid var(--q-sten)!important;border-radius:var(--q-radius)!important;background:var(--q-hvid)}
+.radio.on{border-color:var(--q-sort)!important;box-shadow:inset 0 0 0 1px var(--q-sort);background:var(--q-hvid)!important}
+.radio .rp{font-weight:500!important}
+.sum,.sum-m{background:var(--q-sand)!important;border-radius:var(--q-radius)!important}
+.contact{background:var(--q-sort)!important;border-radius:var(--q-radius)!important}
+.cookiebar{border-radius:var(--q-radius)!important;background:var(--q-elfenben)!important}
+.thanks svg{color:var(--q-guld)!important}
+.info h2{font-size:var(--q-h2)!important}
+.jump{background:var(--q-elfenben)!important;border-color:var(--q-sten)!important}
+.jump a{border-radius:var(--q-radius)!important;border-color:var(--q-sten)!important;background:var(--q-hvid)!important;font-size:12px!important;letter-spacing:.1em;text-transform:uppercase}
+.shipc,.steps li,.icard{border-radius:var(--q-radius)!important;border:1px solid var(--q-sten)!important;background:var(--q-hvid)!important}
+.shipc .sh svg,.icard svg{color:var(--q-sort)!important;stroke-width:1.2}
+.shipc .pr span{font-weight:500!important}
+.shipc .pr em{color:var(--q-sort)!important;background:var(--q-sand)!important;border-radius:var(--q-radius)!important;font-weight:500!important;letter-spacing:.04em}
+.steps i{background:var(--q-sort)!important;color:var(--q-lysguld)!important;font-weight:500!important;font-family:var(--q-serif);font-size:16px!important}
+
+/* =====================================================================
+   QALAM v2 – varm nordisk-islamisk luksus (dec 2026)
+   Varmere flader, smaragd-accent, tone-i-tone mønster, buer, papir, ro.
+   ===================================================================== */
+:root{
+  --q-smaragd:#1F4A3D;--q-smaragd-2:#183B31;--q-koks:#34302B;--q-tekst:#2B2926;
+  --q-ease:cubic-bezier(.22,.61,.36,1);--q-ease-slow:cubic-bezier(.16,1,.3,1);
+  --q-pat-guld:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23B08D4A' stroke-width='.6' stroke-opacity='.16'%3E%3Cpath d='M26 26h36v36H26z'/%3E%3Cpath d='M44 18.5 69.5 44 44 69.5 18.5 44z'/%3E%3Ccircle cx='44' cy='44' r='9'/%3E%3Cpath d='M44 0v18.5M44 69.5V88M0 44h18.5M69.5 44H88M0 0l26 26M88 0 62 26M0 88l26-26M88 88 62 62'/%3E%3C/g%3E%3C/svg%3E");
+  --q-pat-lys:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23D4B77A' stroke-width='.6' stroke-opacity='.13'%3E%3Cpath d='M26 26h36v36H26z'/%3E%3Cpath d='M44 18.5 69.5 44 44 69.5 18.5 44z'/%3E%3Ccircle cx='44' cy='44' r='9'/%3E%3Cpath d='M44 0v18.5M44 69.5V88M0 44h18.5M69.5 44H88M0 0l26 26M88 0 62 26M0 88l26-26M88 88 62 62'/%3E%3C/g%3E%3C/svg%3E");
+  --q-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .27  0 0 0 0 .2  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html{background:var(--q-koks)!important}
+body{color:var(--q-tekst)!important}
+/* papir: ultrafin kornet tekstur over hele siden */
+body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;background-image:var(--q-grain);background-size:220px;opacity:.07;mix-blend-mode:multiply}
+
+/* kontrastflader: smaragd og varm koks i stedet for ren sort */
+.announce{background:var(--q-smaragd)!important}
+.announce b{color:var(--q-lysguld)!important}
+.band{background:var(--q-smaragd) var(--q-pat-lys)!important;background-size:88px!important}
+.band .sec-h p,.band .card .ty{color:#B9C4B8!important}
+.band .price s{color:#93A096!important}
+footer{background:var(--q-koks) var(--q-pat-lys)!important;background-size:88px!important;color:#B3ABA0}
+footer .cols a{color:#D8D1C5!important}
+footer .secure,footer .secure svg{color:#B3ABA0!important}
+.bg-panel{background:var(--q-sand) var(--q-pat-guld)!important;background-size:88px!important}
+.hero{background:var(--q-elfenben) var(--q-pat-guld)!important;background-size:88px!important}
+.btn-dark{background:var(--q-koks)!important;border-color:var(--q-koks)!important}
+.btn-dark:hover{background:var(--q-smaragd)!important;border-color:var(--q-smaragd)!important}
+.hero .btn-light{background:var(--q-koks)!important}
+.hero .btn-light:hover{background:var(--q-smaragd)!important}
+.count{background:var(--q-smaragd)!important}
+.orn{background:var(--q-guld)!important}
+.band .orn{background:var(--q-lysguld)!important}
+.contact{background:var(--q-smaragd)!important}
+.steps i{background:var(--q-smaragd)!important}
+.sum,.sum-m{background:var(--q-sand)!important}
+
+/* arkitektoniske buer på udvalgte billeder */
+.arch,.band .card .ph,.split img,.story-fig{border-radius:50% 50% var(--q-radius) var(--q-radius)/40% 40% var(--q-radius) var(--q-radius)!important;overflow:hidden}
+.band .card .tag{top:auto!important;bottom:10px;left:50%!important;transform:translateX(-50%);white-space:nowrap}
+.split img{aspect-ratio:4/5!important;object-fit:cover;max-height:none!important}
+@media (min-width:901px){.split{grid-template-columns:5fr 6fr!important;align-items:center;gap:var(--s7)!important}.split.rev{grid-template-columns:6fr 5fr!important}.split img{max-width:460px;justify-self:center}}
+@media (max-width:900px){.split img{max-width:78%;margin:0 auto}}
+
+/* rolige mikro-interaktioner */
+a,.btn,.chip,.card,.nav a,.tabbar a,.icon,.link,summary{transition:color .45s var(--q-ease),background-color .45s var(--q-ease),border-color .45s var(--q-ease),opacity .45s var(--q-ease),box-shadow .45s var(--q-ease)!important}
+.card .ph img,.split img,.story-fig img{transition:transform 1.6s var(--q-ease-slow)!important}
+@media (hover:hover){.card:hover .ph img{transform:scale(1.045)!important}.story-fig:hover img{transform:scale(1.03)!important}
+  .link:hover{opacity:.6}.nav a:hover{border-color:var(--q-guld)!important}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1.1s var(--q-ease-slow),transform 1.1s var(--q-ease-slow)!important}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition-duration:.01s!important;animation-duration:.01s!important}}
+
+/* slide-out kurv fra højre – også på mobil */
+.drawer{top:0!important;bottom:0!important;left:auto!important;right:0!important;height:100%!important;width:min(92vw,420px)!important;border-radius:0!important;transform:translateX(100%)!important;transition:transform .6s var(--q-ease-slow),visibility 0s .6s!important;box-shadow:-24px 0 60px rgba(52,48,43,.18)}
+.drawer.on{transform:none!important;transition:transform .6s var(--q-ease-slow)!important}
+.dr-h::before{display:none!important}
+.scrim{background:rgba(52,48,43,.35)!important;backdrop-filter:blur(2px);transition:opacity .6s var(--q-ease)!important}
+.fs{font-size:13px;color:var(--q-tekst);padding:var(--s3) 0}
+.fs .bar{height:2px!important;margin-top:var(--s2);background:var(--q-sten)!important}
+.fs .bar i{background:var(--q-smaragd)!important;transition:width .8s var(--q-ease-slow)}
+.cart-empty{text-align:center;padding:var(--s7) var(--s3)}
+.cart-empty p{font-family:var(--q-serif);font-size:24px;line-height:1.2;color:var(--q-tekst);margin-bottom:var(--s2)}
+.cart-empty small{display:block;color:var(--q-graa);font-size:14px;margin-bottom:var(--s4)}
+
+/* produktgalleri og placeholders i faste formater */
+.gal-main img{aspect-ratio:4/5!important;max-height:none!important;object-fit:cover}
+@media (min-width:901px){.gal-main img{max-height:78vh!important}}
+.hero picture,.hero img{aspect-ratio:1/1!important}
+@media (min-width:901px){.hero img{min-height:0!important;height:auto!important;width:100%}.hero picture{height:auto!important;align-self:center;padding:var(--s6) var(--s6) var(--s6) 0;background:transparent!important}}
+img[src^="data:image/svg+xml"]{background:#E9E1D3}
+
+/* editorial: historien bag Qalam */
+.story{background:var(--q-elfenben)}
+.story-in{display:grid;gap:var(--s6);align-items:center}
+@media (min-width:901px){.story-in{grid-template-columns:5fr 6fr;gap:var(--s8)}}
+.story-fig{margin:0;max-width:440px;width:100%;justify-self:center;aspect-ratio:4/5;background:var(--q-sand)}
+.story-fig img{width:100%;height:100%;object-fit:cover}
+.story .ayah{font-family:var(--ar);font-size:26px;color:var(--q-guldtekst);line-height:1.6;margin:0 0 var(--s1)}
+.story .ayah-da{font-family:var(--q-serif);font-style:italic;font-size:19px;color:var(--q-tekst);margin:0 0 var(--s1)}
+.story .ref{font-size:var(--q-label);letter-spacing:.14em;text-transform:uppercase;color:var(--q-graa);margin-bottom:var(--s5)}
+.story p.body{color:var(--q-graa);max-width:52ch;margin-bottom:var(--s3)}
+.story h2{font-family:var(--q-serif);font-weight:500;font-size:var(--q-h2);line-height:1.15;margin-bottom:var(--s4)}
+.craft{display:grid;gap:var(--s5);margin-top:var(--s7);padding-top:var(--s6);border-top:1px solid var(--q-sten)}
+@media (min-width:901px){.craft{grid-template-columns:repeat(3,1fr);gap:var(--s6)}}
+.craft div{display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3)}
+.craft i{grid-row:span 2;font-style:normal;font-family:var(--q-serif);font-size:30px;line-height:1;color:var(--q-guld)}
+.craft b{font-weight:500;font-size:15px}
+.craft span{color:var(--q-graa);font-size:14px}
+
+/* anmeldelser – klar til de første kunder */
+.reviews .rv-grid{display:grid;gap:var(--s4)}
+@media (min-width:901px){.reviews .rv-grid{grid-template-columns:repeat(3,1fr)}}
+.rv{background:var(--q-hvid);border:1px solid var(--q-sten);border-radius:var(--q-radius);padding:var(--s5)}
+.rv .stars{color:var(--q-guld);letter-spacing:.2em;font-size:13px;margin-bottom:var(--s3)}
+.rv q{display:block;font-family:var(--q-serif);font-size:21px;line-height:1.35;color:var(--q-tekst);quotes:"“" "”";margin-bottom:var(--s3)}
+.rv small{color:var(--q-graa);font-size:13px;letter-spacing:.04em}
+.rv-empty{max-width:560px;margin:0 auto;text-align:center;border:1px solid var(--q-sten);border-radius:var(--q-radius);padding:var(--s6) var(--s5);background:rgba(255,255,255,.5)}
+.rv-empty p{font-family:var(--q-serif);font-size:22px;line-height:1.3;color:var(--q-tekst);margin-bottom:var(--s3)}
+.rv-empty small{color:var(--q-graa);font-size:14px}
+.ship-line{display:flex;align-items:center;justify-content:center;gap:var(--s2);font-size:13px;color:var(--q-tekst);margin-top:var(--s3)}
+.ship-line i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--q-smaragd)}
+
+.dr-h h3{font-family:var(--q-serif);font-weight:500;font-size:24px}
+
+/* =====================================================================
+   QALAM v3 – præcision (typeskala + 8-punkts-grid) og bevægelse
+   ===================================================================== */
+:root{--q-body:15px;--q-caption:13px}
+@media (min-width:901px){:root{--q-body:16px}}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* ---- typeskala: kun 11 / 12 / 13 / 15–16 / 16 + overskrifter ---- */
+body{font-size:var(--q-body)!important}
+b,strong{font-weight:500!important}
+.split p,.soon p,.faq p,.info p,.story p.body,.acc .body,.acc p,.acc li,.conf .lead,.hero p:not(.hero-prices){font-size:var(--q-body)!important;line-height:1.65!important}
+.sec-h p{font-size:var(--q-body)!important}
+.hero-prices,.meta,.meta span,.ship-line,.fs,.chips-ro a,.card .ty,.trust>div,.split .muted,.terms,.rv small,.rv-empty small,.cart-empty small,footer .cols a,footer .bottom,footer .bottom a,.secure,.secure span,.info .sub,.shipc small,.steps span,.li small,.nudge,.up{font-size:var(--q-caption)!important}
+.price,.card .row .price,.tot{font-size:15px!important}
+@media (min-width:901px){.price,.card .row .price{font-size:16px!important}}
+.card h3,.soon h3,.craft b,.faq summary,.acc summary,.shipc .sh b{font-size:15px!important;font-weight:500!important}
+@media (min-width:901px){.card h3{font-size:16px!important}}
+.card .tag,.pill,.save,.pay,.band .card .tag{font-size:11px!important}
+.q-label,.hero .eye,.opt-h,.box h2,.sum h2,footer h4,.story .ref,.announce,.nav,.jump a,.crumbs{font-size:12px!important}
+.link{font-size:inherit}
+
+/* ---- 8-punkts-grid: margener, polstring og mellemrum ---- */
+.chips-ro,.soon,.related .grid{margin-left:calc(-1*var(--q-gutter))!important;margin-right:calc(-1*var(--q-gutter))!important;padding-left:var(--q-gutter)!important;padding-right:var(--q-gutter)!important;scroll-padding-inline:var(--q-gutter)!important}
+@media (min-width:901px){.chips-ro,.soon,.related .grid{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}}
+.logo{gap:var(--s2)!important}.hd-r{gap:var(--s1)!important}
+.trust{gap:var(--s3)!important}.trust>div{gap:var(--s2)!important}
+.sec-t{gap:var(--s2)!important}.pays{gap:var(--s1)!important}
+.pay{padding:4px 8px!important}.pill,.save,.card .tag{padding:4px 8px!important}
+.shipc .pr em{padding:4px 8px!important}
+.split h2{margin-bottom:var(--s3)!important}
+.split p{margin-bottom:var(--s3)!important}
+.split .chips-ro{margin-top:var(--s4)!important;margin-bottom:var(--s3)!important}
+.split p.muted{margin:0 0 var(--s4)!important}
+.split .btn{margin-top:0}
+.sec-h p{margin-top:var(--s2)!important}
+.faq summary{padding:var(--s3) var(--s5) var(--s3) 0!important}
+.faq p{padding-bottom:var(--s4)!important}
+.soon>div{padding:var(--s4)!important;gap:var(--s2)}
+.pdp{gap:var(--s4)!important}
+.conf{padding-top:var(--s2)!important}
+.conf .ty{margin-top:var(--s1)!important}
+.conf .pprice{gap:var(--s2)!important;margin:var(--s3) 0 0!important}
+.conf .lead{margin:var(--s3) 0 var(--s4)!important}
+.opt{margin-bottom:var(--s4)!important}.opt-h{margin-bottom:var(--s2)!important}
+.chips:not(.subj),.chips.subj{gap:var(--s2)!important}
+.prev{padding:var(--s3)!important;margin-top:var(--s2)!important}
+.buy{margin-top:var(--s2)!important}
+.secure{margin-top:var(--s3)!important}
+.meta{margin-top:var(--s4)!important;gap:var(--s2)!important;display:grid}
+.meta>div{gap:var(--s2)!important}
+.nudge,.up{padding:var(--s3)!important;gap:var(--s3)!important;margin-top:var(--s4)!important}
+.acc{margin-top:var(--s5)!important}
+.info h1{margin-bottom:var(--s3)!important}.info .sub{margin:0 0 var(--s4)!important}
+.info h2{margin:var(--s6) 0 var(--s3)!important}
+.jump{padding:var(--s2) 0!important;gap:var(--s2)!important;margin-bottom:var(--s2)!important}
+.jump a{padding:0 var(--s3)!important}
+.shipc,.steps li{padding:var(--s3)!important;gap:var(--s2)!important}
+.ship,.steps{gap:var(--s2)!important}
+.contact{padding:var(--s4)!important;margin-top:var(--s5)!important}
+footer .cols{gap:var(--s1) var(--s3)!important}
+footer .bottom{padding:var(--s3) 0 var(--s4)!important;gap:var(--s2)!important}
+.craft i{width:40px;flex:none}
+.craft div{grid-template-columns:40px 1fr!important}
+.story .ayah{margin-bottom:var(--s2)!important}
+.box{padding:var(--s4)!important;margin-top:var(--s3)!important}
+.field{margin-bottom:var(--s3)!important;gap:var(--s1)!important}
+.radio{padding:var(--s3)!important;gap:var(--s2)!important;margin-bottom:var(--s2)!important}
+.li{gap:var(--s3)!important;padding:var(--s3) 0!important}
+.dr-h{padding:var(--s3) var(--s4)!important}.dr-body{padding:0 var(--s4) var(--s3)!important}
+.dr-f{padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom))!important}
+.hero .wrap .eye{margin-bottom:var(--s3)!important}
+.hero .ctas{margin-top:0}
+.cen p{max-width:44ch}
+
+/* ---- JavaScript-bevægelse ---- */
+/* topbjælke som rolig ticker */
+.announce{overflow:hidden;white-space:nowrap;padding-left:0!important;padding-right:0!important}
+.tick{display:inline-flex;gap:var(--s6);padding-left:var(--s6);animation:tick 38s linear infinite;will-change:transform}
+.tick span{display:inline-flex;align-items:center;gap:var(--s6)}
+.tick span::after{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--q-lysguld);opacity:.7}
+.announce:hover .tick{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* header der viger og vender tilbage */
+.header{transition:transform .6s var(--q-ease-slow),box-shadow .6s var(--q-ease)!important}
+.header.hide{transform:translateY(-100%)}
+.header.scrolled{box-shadow:0 1px 0 var(--q-sten),0 12px 32px -18px rgba(52,48,43,.25)}
+
+/* overskrift der stiger op linje for linje */
+.split-words .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split-words .w>i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform 1.2s var(--q-ease-slow)}
+.split-words.go .w>i{transform:none}
+.hero .eye,.hero p,.hero .ctas,.hero .hero-prices{opacity:0;transform:translateY(12px);transition:opacity 1s var(--q-ease-slow),transform 1s var(--q-ease-slow)}
+.hero.go .eye,.hero.go p,.hero.go .ctas,.hero.go .hero-prices{opacity:1;transform:none}
+.hero.go .eye{transition-delay:.05s}.hero.go p:not(.hero-prices){transition-delay:.55s}.hero.go .ctas{transition-delay:.7s}.hero.go .hero-prices{transition-delay:.85s}
+
+/* billeder der afdækkes som et tæppe */
+.wipe{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--q-ease-slow)!important}
+.wipe img{transform:scale(1.12);transition:transform 1.8s var(--q-ease-slow)!important}
+.wipe.in{clip-path:inset(0 0 0 0)}
+.wipe.in img{transform:scale(1)}
+.wipe.in:hover img{transform:scale(1.045)}
+
+/* parallax-lag */
+[data-par]{will-change:transform}
+
+/* andet billede ved hover på produktkort */
+.card .ph .alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--q-ease)!important}
+@media (hover:hover){.card:hover .ph .alt{opacity:1}}
+
+/* sideskift */
+#app.page-in{animation:pagein .8s var(--q-ease-slow)}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* bekræftelse på knappen */
+.btn.added{background:var(--q-smaragd)!important;border-color:var(--q-smaragd)!important;color:var(--q-elfenben)!important}
+.btn .chk{display:inline-block;width:12px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg) translateY(-2px);margin-right:var(--s2)}
+
+/* links med tegnende understregning */
+.nav a{border-bottom:0!important;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .6s var(--q-ease-slow)!important}
+.nav a:hover,.nav a.on{background-size:100% 1px}
+footer .cols a{background:linear-gradient(currentColor,currentColor) left 85%/0 1px no-repeat;transition:background-size .6s var(--q-ease-slow),color .45s var(--q-ease)!important}
+footer .cols a:hover{background-size:100% 1px}
+
+@media (prefers-reduced-motion:reduce){.tick{animation:none}.split-words .w>i,.hero .eye,.hero p,.hero .ctas,.hero .hero-prices{transform:none!important;opacity:1!important}.wipe{clip-path:none!important}.wipe img{transform:none!important}#app.page-in{animation:none}}
+
+@media (min-width:901px){.hero picture{padding:var(--s7) max(var(--q-gutter),calc((100vw - var(--max))/2 + var(--q-gutter))) var(--s7) var(--s5)!important;overflow:hidden}.hero picture img{border-radius:var(--q-radius)}}
+.announce{contain:paint;max-width:100vw}
+.pays{flex-wrap:wrap!important;justify-content:center!important;row-gap:var(--s1)!important}
+@media (max-width:900px){.gal{margin-left:calc(-1*var(--q-gutter))!important;margin-right:calc(-1*var(--q-gutter))!important}}
+@media (max-width:900px){.paybar{margin-left:calc(-1*var(--q-gutter))!important;margin-right:calc(-1*var(--q-gutter))!important;padding-left:var(--q-gutter)!important;padding-right:var(--q-gutter)!important;background:var(--q-elfenben)!important}
+.jump{margin-left:calc(-1*var(--q-gutter))!important;margin-right:calc(-1*var(--q-gutter))!important;padding-left:var(--q-gutter)!important;padding-right:var(--q-gutter)!important}}
+.chip b,.chip.size b,.steps b,.icard b{font-size:15px!important;font-weight:500!important}
+.chip span:not(.ar),.chip small,.cp,.icard span,.steps span,.prev small,.soon .link,footer .about,.nudge b,.up b,.price s,.conf .pprice s{font-size:var(--q-caption)!important}
+.conf .ty{font-size:var(--q-body)!important}
+.shipc .pr em{font-size:11px!important}
+.shipc .pr span{font-size:20px!important}
+.tabbar a,.tabbar button{font-size:11px!important}
+.facts{gap:var(--s2)!important;margin-top:var(--s3)!important}
+.facts div{border-radius:var(--q-radius)!important;border-color:var(--q-sten)!important;background:var(--q-hvid);padding:var(--s3)!important}
+.facts b{font-family:var(--q-serif);font-weight:500!important;font-size:28px!important;color:var(--q-smaragd)!important;line-height:1.1}
+.facts span{font-size:12px!important;letter-spacing:.04em}
+.craft span,.nudge div,.up div,.chips.subj .chip{font-size:var(--q-caption)!important}
+.acc summary,.faq summary,.sum-m summary{padding:var(--s3) var(--s5) var(--s3) 0!important}
+.bbar{padding:var(--s2) var(--q-gutter) calc(var(--s2) + env(safe-area-inset-bottom))!important}
+.chip{padding:var(--s2) var(--s3)!important}
+footer .about{margin-top:var(--s3)!important}
+.fine{margin:var(--s2) 0!important}
+.shipc .sh,.shipc .pr{gap:var(--s2)!important}
+.trust{padding-bottom:var(--s2)}
+.mnav-in a{padding:var(--s3) 0!important}
+.acc ul{padding-left:var(--s4)!important}
+.crumbs{padding:var(--s3) 0!important}
+.facts b,.craft i,.steps i,.hero h1,.sec-h h2,.split h2,.story h2,.conf h1{font-variant-numeric:lining-nums}
 </style>
 </head>
 <body>
@@ -712,10 +1201,14 @@ footer .pay{border-color:transparent}
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="js/lenis.min.js"></script>
 <script>
 /* ================= data ================= */
 const SITE_URL = 'https://qalam.dk/';
 const CONTACT_EMAIL = 'hej@qalam.dk';
+/* Kundeanmeldelser: tilføj rigtige anmeldelser her, så vises de på forsiden.
+   Eksempel: {navn:'Amina', by:'Aarhus', produkt:'Maktaba', stjerner:5, tekst:'…'}  – brug kun rigtige kunder med deres tilladelse. */
+const REVIEWS = [];
 /* Nyhedsbrev (Brevo): indsæt formularens adresse fra Brevo → Contacts → Forms → Share → "Embed" (action="https://…sibforms.com/serve/…").
    Tom = tilmeldingen vises ikke. */
 const NEWSLETTER_URL = '';
@@ -740,7 +1233,15 @@ const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.pa
 const subj = k => SUBJECTS.find(s => s[0] === k);
 const fromPrice = p => p.sizes ? Math.min(...p.sizes.map(s=>s.price)) : p.price;
 const unit = i => { const p = byId(i.id); if(!p) return 0; if(p.sizes){ const s = p.sizes.find(x=>x.id===i.size); return s ? s.price : 0; } return p.price; };
-const img = (k, small) => { const m=String(k).match(/^(.*)\.(jpe?g|png|webp)$/i); return m ? `img/p/${m[1]}${small?'-s':''}.${m[2]}` : `img/p/${k}${small?'-s':''}.webp`; };
+/* Billed-placeholders: sæt PHOTO_PLACEHOLDERS = false, når de rigtige fotos ligger i img/p (samme filnavne). */
+const PHOTO_PLACEHOLDERS = true;
+function phSrc(title, ratio, size, file){
+  const [rw,rh] = ratio.split(':').map(Number), W = 400, H = Math.round(W*rh/rw), cx = W/2, cy = H/2;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}'><rect width='${W}' height='${H}' fill='#E9E1D3'/><g transform='translate(${cx} ${cy-58})' fill='none' stroke='#B08D4A' stroke-width='1.2'><rect x='-13' y='-13' width='26' height='26'/><rect x='-13' y='-13' width='26' height='26' transform='rotate(45)'/></g><g font-family='Helvetica,Arial,sans-serif' text-anchor='middle' fill='#6E675F'><text x='${cx}' y='${cy-8}' font-size='11' letter-spacing='2.5'>${title.toUpperCase()}</text><text x='${cx}' y='${cy+20}' font-size='20' fill='#2B2926'>${ratio}  ·  ${size}</text><text x='${cx}' y='${cy+44}' font-size='10.5'>${file}</text></g></svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+const phProduct = k => phSrc('Produktfoto', '4:5', '1600 × 2000 px', 'img/p/' + String(k).replace(/\.(jpe?g|png|webp)$/i,'') + '.webp');
+const img = (k, small) => { if(PHOTO_PLACEHOLDERS) return phProduct(k); const m=String(k).match(/^(.*)\.(jpe?g|png|webp)$/i); return m ? `img/p/${m[1]}${small?'-s':''}.${m[2]}` : `img/p/${k}${small?'-s':''}.webp`; };
 const ICON = {
   check:'<path d="m5 12 4 4 10-10"/>', truck:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/>',
   back:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-2"/>', dk:'<path d="M3 5h18v14H3z"/><path d="M9 5v14M3 12h18"/>',
@@ -838,10 +1339,10 @@ function upsell(){
 }
 function renderDrawer(){
   const t = totals(), el = $('#drIn');
-  if(!cart.length){ el.innerHTML = `<div class="dr-body"><div class="cart-empty"><p>Din kurv er tom.</p><a class="btn btn-dark" href="#shop" data-close>Se produkterne</a></div></div>`; return; }
+  if(!cart.length){ el.innerHTML = `<div class="dr-body"><div class="cart-empty"><p>Din kurv er stadig tom</p><small>Find et stykke, der giver hjemmet ro – til reolen, døren eller Ramadan-bordet.</small><a class="btn btn-dark" href="#shop" data-close>Se kollektionen</a></div></div>`; return; }
   const u = upsell();
   el.innerHTML = `<div class="dr-body">
-    <div class="fs">${t.free?'<b>Du har gratis fragt</b> til pakkeshop.':`Køb for <b>${kr(t.missing)}</b> mere, så får du gratis fragt.`}<div class="bar"><i style="width:${Math.min(100,t.goods/FREE*100)}%"></i></div></div>
+    <div class="fs">${t.free?'Fri fragt til pakkeshop er inkluderet.':`Du mangler <b>${kr(t.missing)}</b> til fri fragt.`}<div class="bar"><i style="width:${Math.min(100,t.goods/FREE*100)}%"></i></div></div>
     ${cart.map((i,n)=>`<div class="li"><img src="${img(byId(i.id).imgs[0],1)}" alt=""><div class="t"><b>${esc(itemTitle(i))}</b><small>${itemMeta(i)}</small>
       <div class="ctl"><div class="qty"><button data-dq="${n}" data-d="-1" aria-label="Færre">−</button><span>${i.qty}</span><button data-dq="${n}" data-d="1" aria-label="Flere">+</button></div><button class="rm" data-rm="${n}">Fjern</button></div></div>
       <div class="p">${kr(unit(i)*i.qty)}</div></div>`).join('')}
@@ -880,7 +1381,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-quic
 function card(p){
   const tag = p.compare ? `<span class="tag gold">Spar ${kr(p.compare-p.price)}</span>` : p.tag ? `<span class="tag">${p.tag}</span>` : '';
   return `<a class="card" href="p/${p.id}.html">
-    <div class="ph">${tag}<img src="${img(p.imgs[0],1)}" srcset="${img(p.imgs[0],1)} 800w, ${img(p.imgs[0])} 1600w" sizes="(max-width:900px) 100vw, 33vw" alt="${esc(p.name+' – '+p.type)}" loading="lazy"></div>
+    <div class="ph">${tag}<img src="${img(p.imgs[0],1)}" ${PHOTO_PLACEHOLDERS?'':`srcset="${img(p.imgs[0],1)} 800w, ${img(p.imgs[0])} 1600w" sizes="(max-width:900px) 100vw, 33vw"`} alt="${esc(p.name+' – '+p.type)}" loading="lazy">${p.imgs[1]?`<img class="alt" src="${img(p.imgs[1],1)}" alt="" loading="lazy" aria-hidden="true">`:''}</div>
     <div><h3>${p.name}${p.ar?` <span class="ar" lang="ar">${p.ar}</span>`:''}</h3></div><div class="ty">${p.type}</div>
     <div class="row"><span class="price">${p.sizes?'Fra ':''}${kr(fromPrice(p))}${p.compare?`<s>${kr(p.compare)}</s>`:''}</span>${cardCta(p)}</div></a>`;
 }
@@ -895,21 +1396,22 @@ const FAQ = [
 ];
 const faqHtml = () => FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 const trustHtml = () => `<div class="trust">
-  <div>${ico('dk')}<div><b>Lavet i Danmark</b><span>Printet efter bestilling</span></div></div>
-  <div>${ico('truck')}<div><b>Gratis fragt over ${FREE} kr</b><span>Sendes inden for 3–5 hverdage</span></div></div>
+  <div>${ico('dk')}<div><b>Printet på bestilling i Danmark</b><span>Designet og printet her</span></div></div>
+  <div>${ico('truck')}<div><b>Fri fragt over ${FREE} kr</b><span>Afsendes inden for 3–5 hverdage</span></div></div>
   <div>${ico('shield')}<div><b>Kontrolleret før afsendelse</b><span>Hver vare tjekkes i hånden</span></div></div>
-  <div>${ico('back')}<div><b>14 dages returret</b><span>Fejl laver vi om</span></div></div>
+  <div>${ico('back')}<div><b>14 dages returret</b><span>Er noget galt, laver vi det om</span></div></div>
   <div>${ico('lock')}<div><b>Sikker betaling</b><span>MobilePay, kort, Apple Pay og Google Pay</span></div></div></div>`;
 
 const ORN = `<div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 100 100">${SEAL}</svg><i></i></div>`;
 function viewHome(){
   const sec = k => P.filter(p=>(p.section||'hjem')===k).map(card).join('');
   return `<section class="hero">
-    <picture><source media="(max-width:900px)" srcset="img/hero-1000.jpg"><img src="img/hero-wide-1200.jpg" srcset="img/hero-wide-1200.jpg 1200w, img/hero-wide.jpg 3840w" sizes="100vw" alt="Lanterner og hyldeskilte med arabisk kalligrafi i sort og guld" fetchpriority="high"></picture>
-    <div class="wrap">${ORN}
+    ${PHOTO_PLACEHOLDERS?`<picture><img src="${phSrc('Stemningsfoto – forside','1:1','2000 × 2000 px','img/hero.jpg')}" alt="Plads til forsidefoto" fetchpriority="high"></picture>`:`<picture><img src="img/hero.jpg" alt="Lanterner og hyldeskilte med arabisk kalligrafi i sort og guld" fetchpriority="high"></picture>`}
+    <div class="wrap">
+      <p class="eye">Ramadan 2027</p>
       <h1>Kalligrafi og Ramadan-pynt til hjemmet</h1>
-      <p>Lanterner, pynt og hyldeskilte i sort og guld. Printet efter bestilling, tjekket i hånden og sendt inden for 3–5 hverdage.</p>
-      <div class="ctas"><a href="#shop" class="btn btn-light">Se Ramadan-pynt</a><a href="#hjem" class="btn btn-ghost">Til hjemmet</a></div>
+      <p>Lanterner, pynt og hyldeskilte i sort og guld. Printet på bestilling i Danmark og tjekket i hånden, før de sendes.</p>
+      <div class="ctas"><a href="#shop" class="btn btn-light">Se Ramadan-pynt</a><a href="#hjem" class="btn btn-outline btn-ghost">Til hjemmet</a></div>
       <p class="hero-prices">Lanterner fra 99 kr · Hyldeskilte fra 69 kr · Pyntkasse 299 kr</p></div>
   </section>
   <div class="wrap">${trustHtml()}</div>
@@ -921,8 +1423,27 @@ function viewHome(){
     <div class="sec-h cen">${ORN}<h2>Til hjemmet og bøgerne</h2><p>Skilte til reolen, en pil mod Qibla og bogmærker – lavet, når du bestiller.</p></div>
     <div class="grid ${P.filter(p=>(p.section||'hjem')==='hjem').length%4===0?'g4':''}">${sec('hjem')}</div>
   </div></section>
+  <section class="sec story" id="historien"><div class="wrap">
+    <div class="story-in">
+      <figure class="story-fig"><img src="${PHOTO_PLACEHOLDERS?phSrc('Stemningsfoto – håndværk','4:5','1600 × 2000 px','img/story.jpg'):'img/story.jpg'}" alt="Kalligrafi i sort og guld under arbejde" loading="lazy"></figure>
+      <div>
+        <p class="q-label">Historien bag</p>
+        <h2>Qalam betyder pen</h2>
+        <p class="ayah" lang="ar" dir="rtl">نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ</p>
+        <p class="ayah-da">Nūn. Ved pennen og det, de skriver.</p>
+        <p class="ref">Sūrat al-Qalam 68:1</p>
+        <p class="body">Kalligrafien begynder med pennen. Derfor hedder vi Qalam. Vi tager den arabiske skrift og de geometriske mønstre og giver dem en stille, nordisk form – sort, guld og masser af luft – så de passer ind i et dansk hjem.</p>
+        <p class="body">Hvert stykke tegnes til sit format, printes først når du bestiller og tjekkes i hånden, før det forlader os.</p>
+      </div>
+    </div>
+    <div class="craft">
+      <div><i>01</i><b>Designet i Danmark</b><span>Hvert motiv tegnes til netop sit format og sin skrift.</span></div>
+      <div><i>02</i><b>Printet på bestilling</b><span>Lag for lag i mat sort med hævet guld – intet ligger på lager.</span></div>
+      <div><i>03</i><b>Tjekket i hånden</b><span>Skrift, kanter og lys kontrolleres, før pakken sendes.</span></div>
+    </div>
+  </div></section>
   <section class="sec bg-panel"><div class="wrap split">
-    <img src="${img('maktaba-1')}" alt="Fire hyldeskilte: Fiqh, Adab, Seerah og Tazkiyah" loading="lazy">
+    <img src="${PHOTO_PLACEHOLDERS?phSrc('Stemningsfoto – reol','4:5','1600 × 2000 px','img/stemning-reol.jpg'):img('maktaba-1')}" alt="Fire hyldeskilte: Fiqh, Adab, Seerah og Tazkiyah" loading="lazy">
     <div>${ORN}<h2>Giv hver bog sin plads</h2>
       <p>Vælg emnerne på dine hylder, og sæt skiltene foran bøgerne. Så er tafsir, hadith og fiqh altid lige til at finde – og reolen ser rolig og samlet ud.</p>
       <div class="chips-ro">${SUBJECTS.map(([k,l,a])=>`<a href="#/p/hyldeskilt?emne=${k}" aria-label="Hyldeskilt: ${l}">${l}<b class="ar" lang="ar">${a}</b></a>`).join('')}</div>
@@ -930,11 +1451,16 @@ function viewHome(){
       <a href="p/maktaba.html" class="btn btn-dark">Vælg dine 4 skilte · 249 kr</a></div>
   </div></section>
   <section class="sec"><div class="wrap split rev">
-    <img src="${img('pyntkasse-1')}" alt="Dørskilt med Ramadan Kareem, måner, stjerner og små lanterner i sort og guld" loading="lazy">
+    <img src="${PHOTO_PLACEHOLDERS?phSrc('Stemningsfoto – dør','4:5','1600 × 2000 px','img/stemning-doer.jpg'):img('pyntkasse-1')}" alt="Dørskilt med Ramadan Kareem, måner, stjerner og små lanterner i sort og guld" loading="lazy">
     <div>${ORN}<h2>Ramadan begynder ved døren</h2>
       <p>Dørskiltet med رمضان كريم byder gæster velkommen, og måner, stjerner og små lanterner hænger i vinduet eller over bordet.</p>
       <p class="muted">Dørskilt + 9 dele til ophæng · 299 kr</p>
       <a href="p/pyntkasse.html" class="btn btn-dark">Se Ramadan-pyntkassen</a></div>
+  </div></section>
+  <section class="sec reviews" id="anmeldelser"><div class="wrap">
+    <div class="sec-h cen">${ORN}<h2>Fra vores kunder</h2></div>
+    ${REVIEWS.length?`<div class="rv-grid">${REVIEWS.map(r=>`<figure class="rv"><div class="stars" aria-label="${r.stjerner} af 5 stjerner">${'★'.repeat(r.stjerner)}</div><q>${esc(r.tekst)}</q><small>${esc(r.navn)}${r.by?', '+esc(r.by):''} · ${esc(r.produkt)}</small></figure>`).join('')}</div>`
+      :`<div class="rv-empty"><p>De første anmeldelser kommer her, når Ramadan-ordrerne er fremme.</p><small>Har du allerede købt hos os? Vi vil gerne høre, hvordan det gik – skriv til <a class="link" href="mailto:${CONTACT_EMAIL}?subject=Min%20oplevelse%20med%20Qalam">${CONTACT_EMAIL}</a>.</small></div>`}
   </div></section>
   ${COMING.length?`<section class="sec bg-panel" id="snart"><div class="wrap">
     <div class="sec-h cen">${ORN}<h2>Kommer snart</h2><p>Vi arbejder på flere ting i samme stil. Skriv til os, så giver vi besked, når de er klar.</p></div>
@@ -987,12 +1513,13 @@ function viewProduct(id, params){
         ${opts}
         <div class="buy"><div class="qty"><button data-q="-1" aria-label="Færre">−</button><span id="qv">1</span><button data-q="1" aria-label="Flere">+</button></div>
           <button class="btn btn-dark" id="addBtn">Læg i kurven</button></div>
+        <p class="ship-line"><i></i>Fri fragt til pakkeshop over ${FREE} kr</p>
         <div class="secure">${secureLine()}</div>
         <div class="meta">
-          <div>${ico('truck')}<span>Forventet levering <b>${eta()}</b> · gratis fragt over ${FREE} kr</span></div>
+          <div>${ico('truck')}<span>Printet på bestilling i Danmark · afsendes inden for 3–5 hverdage. Forventet hos dig <b>${eta()}</b></span></div>
           ${deadline}
-          <div>${ico('shield')}<span>Hver ordre bliver <b>kontrolleret i hånden</b>, før den sendes.</span></div>
-          <div>${ico('back')}<span>14 dages returret. Fejl laver vi om.</span></div>
+          <div>${ico('shield')}<span>Hvert stykke tjekkes i hånden – skrift, kanter og lys – før det pakkes.</span></div>
+          <div>${ico('back')}<span>14 dages returret. Er noget ikke, som det skal være, laver vi det om.</span></div>
         </div>
         <div class="nudge"><img src="${img(nudge.img,1)}" alt=""><div><b>${nudge.t}</b>${nudge.d}</div><a class="btn btn-outline" href="${nudge.href}">${nudge.cta}</a></div>
         <div class="acc">
@@ -1194,6 +1721,13 @@ function openAnchor(id){ const el=document.getElementById(id); if(!el) return; i
 /* ================= router ================= */
 function setMeta(title){ if(window.QALAM_BOOT && !location.hash) return; document.title = title; }
 const scrollMem = {}; let lastPath = null, navFwd = true;
+/* rolig fade-in af sektioner ved scroll */
+const revealIO = ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); revealIO.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px', threshold:.08}) : null;
+function armReveal(){ if(!revealIO) return;
+  document.querySelectorAll('#app .sec-h, #app .grid > .card, #app .split > *, #app .story-in > *, #app .craft > div, #app .rv-empty, #app .rv, #app .soon > div, #app .faq')
+    .forEach(el => { if(el.dataset.rv) return; el.dataset.rv = 1; const r = el.getBoundingClientRect(); if(r.top < innerHeight*0.92) return; el.classList.add('reveal'); revealIO.observe(el); }); }
+new MutationObserver(() => requestAnimationFrame(armReveal)).observe(document.getElementById('app'), {childList:true});
 function route(){
   window._io?.disconnect(); document.body.classList.remove('has-bbar');
   const h = location.hash.slice(1) || window.QALAM_BOOT || '/';
@@ -1248,6 +1782,94 @@ $('#cookieLink').addEventListener('click', e => { e.preventDefault(); consentBan
 setTimeout(()=>consentBanner(false), 800);
 addEventListener('hashchange', route);
 badge(); route();
+/* ================= QALAM v3: bevægelse ================= */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* 1. Blød scroll på computer (Lenis). Telefoner beholder deres egen scroll. */
+  if(!reduce && finePointer && window.Lenis){
+    const lenis = new Lenis({lerp:.09, wheelMultiplier:.9, anchors:false});
+    window.__lenis = lenis;
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+    addEventListener('hashchange', () => lenis.resize());
+  }
+  const lenisStop = () => window.__lenis && window.__lenis.stop();
+  const lenisStart = () => window.__lenis && window.__lenis.start();
+  ['openDrawer','openMenu'].forEach(n => { const f = window[n]; if(typeof f==='function') window[n] = function(){ lenisStop(); return f.apply(this, arguments); }; });
+  ['closeDrawer','closeMenu'].forEach(n => { const f = window[n]; if(typeof f==='function') window[n] = function(){ const r = f.apply(this, arguments); lenisStart(); return r; }; });
+  new MutationObserver(() => { const open = document.querySelector('#drawer.on, #mnav.on'); open ? lenisStop() : lenisStart(); })
+    .observe(document.body, {subtree:true, attributes:true, attributeFilter:['class']});
+  document.getElementById('drawer')?.setAttribute('data-lenis-prevent','');
+  document.getElementById('mnav')?.setAttribute('data-lenis-prevent','');
+
+  /* 2. Topbjælken som rolig ticker */
+  const ann = document.getElementById('announce');
+  if(ann && !reduce){
+    const parts = [ann.querySelector('b')?.textContent.trim() + ' · ' + [...ann.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' '),
+      'Printet på bestilling i Danmark', 'Fri fragt over 349 kr', '14 dages returret'].filter(s => s && s.replace(/[·\s]/g,''));
+    const row = parts.map(t => `<span>${t}</span>`).join('');
+    ann.innerHTML = `<div class="tick" aria-hidden="true">${row}${row}</div><span class="sr">${parts.join('. ')}</span>`;
+  }
+
+  /* 3. Header viger ved scroll ned og kommer igen ved scroll op */
+  const hd = document.querySelector('.header'); let lastY = scrollY, ticking = false;
+  const onScroll = () => {
+    const y = scrollY;
+    if(hd){ hd.classList.toggle('scrolled', y > 8);
+      if(y < 160 || y < lastY - 4) hd.classList.remove('hide');
+      else if(y > lastY + 4 && !document.querySelector('#drawer.on, #mnav.on')) hd.classList.add('hide'); }
+    lastY = y; parallax(); ticking = false;
+  };
+  addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+
+  /* 4. Parallax på store billeder (kun computer) */
+  let parEls = [];
+  function parallax(){
+    if(reduce || !finePointer) return;
+    const vh = innerHeight;
+    for(const el of parEls){ const r = el.parentElement.getBoundingClientRect(); if(r.bottom < 0 || r.top > vh) continue;
+      const p = (r.top + r.height/2 - vh/2) / vh; el.style.transform = `translate3d(0, ${(-p * (+el.dataset.par || 30)).toFixed(1)}px, 0) scale(1.08)`; }
+  }
+
+  /* 5. Hver gang en side tegnes: overskrift, billed-tæppe, parallax, sideskift */
+  /* Chrome ser et helt klippet element som usynligt, så vi holder øje med forælderen */
+  const wipeMap = new Map();
+  const io = (!reduce && 'IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ (wipeMap.get(e.target) || []).forEach(el => el.classList.add('in')); wipeMap.delete(e.target); io.unobserve(e.target); } }), {rootMargin:'0px 0px -10% 0px', threshold:0}) : null;
+  function splitWords(h){ if(h.dataset.split) return; h.dataset.split = 1;
+    const words = h.textContent.trim().split(/\s+/);
+    h.innerHTML = words.map((w,i) => `<span class="w"><i style="transition-delay:${(.12 + i*.07).toFixed(2)}s">${w}</i></span>`).join(' ');
+    h.classList.add('split-words'); }
+  function enhance(){
+    const app = document.getElementById('app'); if(!app) return;
+    if(!reduce){ app.classList.remove('page-in'); void app.offsetWidth; app.classList.add('page-in'); }
+    const hero = app.querySelector('.hero');
+    if(hero && !reduce){ const h1 = hero.querySelector('h1'); if(h1) splitWords(h1);
+      const go = () => requestAnimationFrame(() => { hero.classList.add('go'); h1 && h1.classList.add('go'); });
+      document.fonts && document.fonts.ready ? document.fonts.ready.then(go) : go(); }
+    else if(hero){ hero.classList.add('go'); }
+    if(io) app.querySelectorAll('.card .ph, .story-fig, .split > img, .hero picture').forEach(el => {
+      if(el.dataset.wipe) return; el.dataset.wipe = 1;
+      const r = el.getBoundingClientRect(); el.classList.add('wipe');
+      if(r.top < innerHeight * .95) requestAnimationFrame(() => setTimeout(() => el.classList.add('in'), 120)); else { const t = el.parentElement; if(!wipeMap.has(t)) wipeMap.set(t, []); wipeMap.get(t).push(el); io.observe(t); } });
+    parEls = [...app.querySelectorAll('.story-fig img, .hero picture img')];
+    parEls.forEach(el => el.dataset.par = el.closest('.hero') ? 24 : 36);
+    parallax();
+  }
+  new MutationObserver(() => requestAnimationFrame(enhance)).observe(document.getElementById('app'), {childList:true});
+  enhance();
+
+  /* 6. Bekræftelse på den knap, der lagde varen i kurven */
+  let lastBtn = null;
+  document.addEventListener('click', e => { const b = e.target.closest('[data-quick], #addBtn, .bbar .btn'); if(b) lastBtn = b; }, true);
+  if(typeof window.addItem === 'function'){ const orig = window.addItem;
+    window.addItem = function(item){ const r = orig.apply(this, arguments); const b = lastBtn; lastBtn = null;
+      if(b && !b.classList.contains('added')){ const html = b.innerHTML; b.classList.add('added'); b.innerHTML = '<span class="chk"></span>Lagt i kurven';
+        setTimeout(() => { b.classList.remove('added'); b.innerHTML = html; }, 1800); }
+      return r; }; }
+})();
+
 </script>
 </body>
 </html>
