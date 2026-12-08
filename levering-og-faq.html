@@ -594,6 +594,39 @@ footer{background:var(--green) var(--pat-soft);background-size:72px;border-top:3
   .hero .btn-light{background:var(--green);color:#fff}.hero .btn-light:hover{background:var(--green-2)}
   .hero .btn-ghost{border-color:var(--green);color:var(--green)}.hero .btn-ghost:hover{background:rgba(30,58,47,.06)}
 }
+
+/* === UX-fix dec 2026 === */
+.hero-prices{font-size:14px!important;color:var(--muted);margin:14px 0 0!important;letter-spacing:.01em}
+.secure{flex-direction:column;gap:8px}
+.sec-t{display:inline-flex;align-items:center;gap:7px}
+.pays{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.pay{font-style:normal;font-size:11.5px;font-weight:600;line-height:1;padding:6px 9px;border-radius:6px;background:#fff;border:1px solid var(--line);color:#1a1a1a;white-space:nowrap}
+.pay-mobilepay{background:#5A78FF;border-color:#5A78FF;color:#fff}
+.pay-visa{color:#1A1F71}.pay-mastercard{color:#C2410C}
+.pay-applepay,.pay-googlepay{background:#111;border-color:#111;color:#fff}
+footer .pay{border-color:transparent}
+.btn-quick{cursor:pointer}
+.band .card .btn-quick{background:var(--gold-l,#E6C77C);color:#1e2a22;border-color:transparent}
+.hero-prices{max-width:none!important}
+@media (max-width:900px){
+  .hero picture,.hero img{aspect-ratio:16/10;max-height:30vh}
+  .hero .wrap{padding-top:16px;padding-bottom:18px}
+  .hero .orn{display:none}
+  .hero h1{font-size:28px!important;margin-bottom:6px}
+  .hero p{font-size:14.5px;margin-bottom:14px}
+  .hero-prices{color:#E9DFC8!important;font-size:13px!important;margin-top:10px!important;text-align:center}
+  .hero p:not(.hero-prices){display:none}
+  .hero .ctas{margin-top:12px}
+  #shop .sec-h p{display:none}
+  #shop .sec-h h2{font-size:26px}
+  .trust{padding:10px 18px}
+  #shop{padding-top:28px}
+  #shop .sec-h{margin-bottom:16px}
+  #shop .sec-h .orn{display:none}
+  .card .row .btn{min-height:40px;padding:0 14px;font-size:13.5px;white-space:nowrap}
+  .card .row .price{white-space:nowrap}
+  .pays{gap:4px}.pay{font-size:10.5px;padding:5px 7px}
+}
 </style>
 </head>
 <body>
@@ -678,7 +711,9 @@ const ICON = {
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   chat:'<path d="M4 5h16v11H8l-4 4z"/>', shield:'<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/>'};
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-const secureLine = () => `${ico('lock')}<span>Sikker betaling via Stripe · MobilePay, kort, Apple Pay og Google Pay</span>`;
+const PAYS = ['MobilePay','Visa','Mastercard','Apple Pay','Google Pay'];
+const payBadges = () => `<span class="pays" aria-label="Betal med ${PAYS.join(', ')}">${PAYS.map(x=>`<i class="pay pay-${x.toLowerCase().replace(' ','')}">${x}</i>`).join('')}</span>`;
+const secureLine = () => `<span class="sec-t">${ico('lock')}<span>Sikker betaling via Stripe</span></span>${payBadges()}`;
 function addWorkdays(d, n){ const x=new Date(d); while(n>0){ x.setDate(x.getDate()+1); const w=x.getDay(); if(w!==0 && w!==6) n--; } return x; }
 function eta(){ const a = addWorkdays(new Date(), 4), b = addWorkdays(new Date(), 8);
   const D=['søn','man','tir','ons','tor','fre','lør'], M=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
@@ -799,12 +834,19 @@ addEventListener('keydown', e => { if(e.key==='Escape'){ if($('#drawer').classLi
     if(e.shiftKey && document.activeElement===f[0]){ e.preventDefault(); f.at(-1).focus(); } else if(!e.shiftKey && document.activeElement===f.at(-1)){ e.preventDefault(); f[0].focus(); } } });
 
 /* ================= views ================= */
+function cardCta(p){
+  if(!p.sizes && !p.colors && !p.pick) return `<button type="button" class="btn btn-dark btn-quick" data-quick="${p.id}" aria-label="Læg ${esc(p.name)} i kurven">Læg i kurv</button>`;
+  const l = p.pick>1 ? 'Vælg 4 emner' : p.pick ? 'Vælg emne' : p.optLabel==='Design' ? 'Vælg design' : p.colors ? 'Vælg farve' : 'Vælg størrelse';
+  return `<span class="btn btn-outline">${l}</span>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-quick]'); if(!b) return;
+  e.preventDefault(); e.stopPropagation(); addItem({id:b.dataset.quick, qty:1}); }, true);
 function card(p){
   const tag = p.compare ? `<span class="tag gold">Spar ${kr(p.compare-p.price)}</span>` : p.tag ? `<span class="tag">${p.tag}</span>` : '';
   return `<a class="card" href="p/${p.id}.html">
     <div class="ph">${tag}<img src="${img(p.imgs[0],1)}" srcset="${img(p.imgs[0],1)} 800w, ${img(p.imgs[0])} 1600w" sizes="(max-width:900px) 100vw, 33vw" alt="${esc(p.name+' – '+p.type)}" loading="lazy"></div>
     <div><h3>${p.name}${p.ar?` <span class="ar" lang="ar">${p.ar}</span>`:''}</h3></div><div class="ty">${p.type}</div>
-    <div class="row"><span class="price">${p.sizes?'Fra ':''}${kr(fromPrice(p))}${p.compare?`<s>${kr(p.compare)}</s>`:''}</span><span class="btn btn-outline">Vælg</span></div></a>`;
+    <div class="row"><span class="price">${p.sizes?'Fra ':''}${kr(fromPrice(p))}${p.compare?`<s>${kr(p.compare)}</s>`:''}</span>${cardCta(p)}</div></a>`;
 }
 const FAQ = [
   ['Hvor hurtigt får jeg min ordre?','Vi printer efter bestilling, kontrollerer og sender inden for 3–5 hverdage. PostNord leverer normalt på 1–3 hverdage.'],
@@ -831,7 +873,8 @@ function viewHome(){
     <div class="wrap">${ORN}
       <h1>Kalligrafi og Ramadan-pynt til hjemmet</h1>
       <p>Lanterner, pynt og hyldeskilte i sort og guld. Printet efter bestilling, tjekket i hånden og sendt inden for 3–5 hverdage.</p>
-      <div class="ctas"><a href="#shop" class="btn btn-light">Se Ramadan-pynt</a><a href="#hjem" class="btn btn-ghost">Til hjemmet</a></div></div>
+      <div class="ctas"><a href="#shop" class="btn btn-light">Se Ramadan-pynt</a><a href="#hjem" class="btn btn-ghost">Til hjemmet</a></div>
+      <p class="hero-prices">Lanterner fra 99 kr · Hyldeskilte fra 69 kr · Pyntkasse 299 kr</p></div>
   </section>
   <div class="wrap">${trustHtml()}</div>
   <section class="sec band" id="shop"><div class="wrap">
