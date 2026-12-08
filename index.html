@@ -1152,6 +1152,7 @@ footer .about{margin-top:var(--s3)!important}
 .acc ul{padding-left:var(--s4)!important}
 .crumbs{padding:var(--s3) 0!important}
 .facts b,.craft i,.steps i,.hero h1,.sec-h h2,.split h2,.story h2,.conf h1{font-variant-numeric:lining-nums}
+@media (max-width:900px),(hover:none){.header{transform:none!important;transition:box-shadow .4s var(--q-ease)!important;top:0!important}}
 </style>
 </head>
 <body>
@@ -1789,7 +1790,7 @@ badge(); route();
 
   /* 1. Blød scroll på computer (Lenis). Telefoner beholder deres egen scroll. */
   if(!reduce && finePointer && window.Lenis){
-    const lenis = new Lenis({lerp:.09, wheelMultiplier:.9, anchors:false});
+    const lenis = new Lenis({lerp:.2, wheelMultiplier:1, anchors:false});
     window.__lenis = lenis;
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
     addEventListener('hashchange', () => lenis.resize());
@@ -1814,10 +1815,12 @@ badge(); route();
 
   /* 3. Header viger ved scroll ned og kommer igen ved scroll op */
   const hd = document.querySelector('.header'); let lastY = scrollY, ticking = false;
+  const hideOk = () => finePointer && innerWidth > 900;
   const onScroll = () => {
     const y = scrollY;
     if(hd){ hd.classList.toggle('scrolled', y > 8);
-      if(y < 160 || y < lastY - 4) hd.classList.remove('hide');
+      /* kun på computer: på telefon bliver headeren altid stående øverst */
+      if(!hideOk() || y < 160 || y < lastY - 4) hd.classList.remove('hide');
       else if(y > lastY + 4 && !document.querySelector('#drawer.on, #mnav.on')) hd.classList.add('hide'); }
     lastY = y; parallax(); ticking = false;
   };
