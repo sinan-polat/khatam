@@ -1170,6 +1170,17 @@ body .hero picture,body .hero picture img{aspect-ratio:1.15!important;object-pos
 body .hero .wrap .ctas{margin-top:0!important}
 }
 @media(max-width:700px){#shop .grid>.card:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 8px);justify-self:center}}
+</style><style>
+.variantScene{position:relative;flex:0 0 100%;width:100%;aspect-ratio:1;scroll-snap-align:center;overflow:hidden;background:var(--q-sand)}
+.variantScene svg,.miniScene svg{width:100%;height:auto;display:block}
+.variantScene svg{position:absolute;inset:0}
+.variantScene .pickArea{position:absolute;top:17%;height:61%;border:0;background:transparent;cursor:pointer}
+.variantScene .pickArea:focus-visible{outline:2px solid white;outline-offset:-3px}
+.choiceNote{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;color:white;background:#193e34;padding:8px 16px;font-size:clamp(12px,1vw,15px);border-radius:3px;letter-spacing:.02em}
+.selectedInfo{display:flex;align-items:center;gap:14px;margin:12px 0 20px;font-size:14px;line-height:1.55;border-left:2px solid #ac8b4f;padding:4px 12px}
+.selectedInfo small{display:block;font-size:12px;color:#625b50}
+.miniScene{display:none}
+@media(max-width:900px){.miniScene{display:block;flex:0 0 96px}.selectedInfo{padding:0;border:0}.choiceNote{bottom:9%}}
 </style></head>
 <body>
 <a class="skip" href="#app">Spring til indhold</a>
@@ -1500,9 +1511,14 @@ function signsHtml(list, n){
   const out = []; for(let k=0;k<n;k++){ const s = subj(list[k]); out.push(s ? `<div class="sign"><i class="l"></i><span class="ar" lang="ar">${s[2]}</span><i class="r"></i></div>` : (n>1 ? `<div class="sign empty"><span><b>${k+1}</b>Emne ${k+1}</span></div>` : `<div class="sign empty"><span>Vælg et emne</span></div>`)); }
   return n>1 ? `<div class="stack">${out.join('')}</div>` : out[0];
 }
+function variantScene(p){
+ const keys=Object.keys(focusShapes[p.id]||{});
+ const zones=p.id==='lanterne'?[15,37,62,89]:[10,23,36,50,64,77,91];
+ return `<div id="variantScene" class="variantScene"><div class="sceneArt"></div>${keys.map((k,i)=>`<button class="pickArea" type="button" data-pick="${k}" aria-label="Vælg ${esc(p.sizes.find(s=>s.id===k).label)}" style="left:${zones[i]}%;width:${zones[i+1]-zones[i]}%"></button>`).join('')}<span class="choiceNote"></span></div>`;
+}
 function viewProduct(id, params){
   const p = byId(id); if(!p) return viewHome();
-  const pre = params?.get('emne'); pv = {id, qty:1, subjects: p.pick===1 ? [subj(pre)?pre:'fiqh'] : p.pick ? [] : undefined, size: p.sizes ? (p.sizes.find(x=>x.id===params?.get('variant'))?.id||p.defSize||p.sizes[0].id) : undefined, color: p.colors ? p.colors[0].id : undefined};
+  const pre = params?.get('emne'); pv = {id, qty:1, subjects: p.pick===1 ? [subj(pre)?pre:'fiqh'] : p.pick ? [] : undefined, size: p.sizes ? (p.sizes.find(x=>x.id===params?.get('variant'))?.id||p.defSize||p.sizes[0].id) : undefined, color: p.colors ? p.colors.find(c=>c.id===params.get("farve"))?.id||p.colors[0].id : undefined};
   const startPrice = p.sizes ? p.sizes.find(s=>s.id===pv.size).price : p.price;
   const others = P.filter(x=>x.id!==id);
   let opts = '';
@@ -1524,7 +1540,7 @@ function viewProduct(id, params){
   return `<div class="wrap">
     <nav class="crumbs" aria-label="Brødkrummer"><a href="#/">Forside</a> › <span>${p.name}</span></nav>
     <div class="pdp">
-      <div class="gal"><div class="gal-main" id="galMain">${p.imgs.map((k,n)=>`<img src="${img(k)}" alt="${esc(p.name)} – billede ${n+1}" ${n?'loading="lazy"':'fetchpriority="high"'}>`).join('')}</div>
+      <div class="gal"><div class="gal-main" id="galMain">${p.imgs.map((k,n)=>!n&&p.sizes&&(focusShapes[id]||id==="qibla")?variantScene(p):`<img src="${img(k)}" alt="${esc(p.name)} – billede ${n+1}" ${n?'loading="lazy"':'fetchpriority="high"'}>`).join('')}</div>
         <div class="gal-th">${p.imgs.map((k,n)=>`<button data-g="${n}" class="${n?'':'on'}" aria-label="Vis billede ${n+1}"><img src="${img(k,1)}" alt=""></button>`).join('')}</div>
         <div class="gal-dots">${p.imgs.map((k,n)=>`<i class="${n?'':'on'}"></i>`).join('')}</div></div>
       <div class="conf">
@@ -1533,6 +1549,7 @@ function viewProduct(id, params){
         <div class="pprice"><span id="pPrice">${kr(startPrice)}</span>${p.compare?`<s>${kr(p.compare)}</s> <span class="save">Spar ${kr(p.compare-p.price)}</span>`:''}<span id="pSave"></span></div>
         <p class="lead">${p.lead}</p>
         ${opts}
+        ${p.sizes&&(focusShapes[id]||id==='qibla')?'<div class="selectedInfo" id="choiceInfo" aria-live="polite"></div>':''}
         <div class="buy"><div class="qty"><button data-q="-1" aria-label="Færre">−</button><span id="qv">1</span><button data-q="1" aria-label="Flere">+</button></div>
           <button class="btn btn-dark" id="addBtn">Læg i kurven</button></div>
         <p class="ship-line" id="delivery" aria-live="polite"></p>
@@ -1555,6 +1572,46 @@ function viewProduct(id, params){
   </div>
   <section class="sec bg-panel related"><div class="wrap"><div class="sec-h"><h2>Se også</h2></div><div class="grid">${others.map(card).join('')}</div></div></section>
   <div class="bbar" id="bbar" aria-hidden="true"><div><span>${p.name}</span><b id="bbPrice">${kr(startPrice)}</b></div><button class="btn btn-dark" id="bbBtn" tabindex="-1">Læg i kurven</button></div>`;
+}
+// Coordinates on the 1254 px catalogue photographs, in display order.
+const focusShapes={
+ lanterne:{
+ lille:'M320 427 A24 24 0 0 1 338 466 L338 488 Q413 513 426 627 L436 632 V658 L425 664 V880 L435 885 V941 Q321 974 207 941 V885 L217 880 V664 L207 658 V630 L216 627 Q226 517 304 488 V466 A24 24 0 0 1 320 427Z',
+ mellem:'M617 354 A25 25 0 0 1 634 397 V418 Q712 449 734 580 L744 584 V612 L733 618 V879 L744 884 V945 Q616 973 490 945 V885 L500 880 V617 L490 611 V584 L500 581 Q520 450 601 418 V397 A25 25 0 0 1 617 354Z',
+ stor:'M951 266 A30 30 0 0 1 969 316 V337 Q1070 380 1088 516 L1099 522 V552 L1089 557 V879 L1099 884 V947 Q952 976 805 947 V883 L815 879 V556 L805 552 V521 L815 516 Q831 380 934 337 V316 A30 30 0 0 1 951 266Z'},
+ bogmaerker:{
+ mihrab:'M142 895 V393 Q145 343 215 309 Q278 342 284 393 V895Z',
+ kuppel:'M326 895 V390 L391 325 L456 390 V895Z',
+ hilal:'M492 329 H627 V896 H492Z',
+ linje:'M658 898 V408 A66 75 0 0 1 790 408 V898Z',
+ stjerne:'M820 890 V389 A66 65 0 0 1 952 389 V890Z',
+ buer:'M988 335 H1120 V896 H988Z'}
+};
+function updateScene(p){
+ const scene=$('#variantScene'); if(!scene)return;
+ const v=p.sizes.find(x=>x.id===pv.size),shapes=focusShapes[p.id],lan=p.id==='lanterne';
+ const white=p.id==='qibla'&&pv.color==='hvid';
+ const source=img(white?'qibla-3':p.imgs[0]);
+ const label=p.id==='qibla'?v.label+' · '+p.colors.find(c=>c.id===pv.color).label:lan&&v.id!=='saet'?v.label+' · '+v.meta:v.label;
+ const svg=prefix=>{
+ let body='';
+ if(shapes){
+ body='<image href="'+source+'" width="1254" height="1254"/>';
+ if(shapes[v.id])for(const [id,path] of Object.entries(shapes)){
+ if(id===v.id)continue;
+ const clip=prefix+id;
+ body+='<mask id="'+clip+'"><path fill="white" stroke="white" stroke-width="14" stroke-linejoin="round" style="filter:blur(5px)" d="'+path+'"/></mask><g mask="url(#'+clip+')"><image href="'+source+'" width="1254" height="1254" style="filter:grayscale(1)"/><rect width="1254" height="1254" fill="#eeeae2" opacity=".46"/></g>';
+ }
+ }else{
+ const n=v.id==='4'?2:1,side=1254/n;
+ for(let i=0;i<n*n;i++)body+='<image href="'+source+'" x="'+(i%n*side)+'" y="'+(Math.floor(i/n)*side)+'" width="'+side+'" height="'+side+'" preserveAspectRatio="xMidYMid slice"/>';
+ }
+ return '<svg viewBox="0 0 1254 1254" aria-hidden="true">'+body+'</svg>';
+ };
+ scene.querySelector('.sceneArt').innerHTML=svg('main');
+ scene.querySelector('.choiceNote').textContent=label;
+ scene.querySelectorAll('.pickArea').forEach(b=>b.setAttribute('aria-pressed',v.id==='saet'||b.dataset.pick===v.id));
+ $('#choiceInfo').innerHTML='<div class="miniScene">'+svg('mini')+'</div><div><b>'+esc(label)+'</b><small>'+ (lan?(v.id==='saet'?'Alle tre størrelser med hver sit LED-lys':'Diameter × højde med bund og ophæng · Inkl. LED-lys'):p.id==='bogmaerker'?(v.id==='saet'?'Ét af hvert design':'1 bogmærke'):'Valgt antal og farve')+'</small></div>';
 }
 function bindProduct(){
   const p = byId(pv.id); if(!p) return;
@@ -1583,9 +1640,17 @@ function bindProduct(){
       render();
       if(pv.subjects.length===p.pick && (p.pick===1 || before<p.pick)) setTimeout(()=>reveal($('.prev')), 60);
       return; }
-    const z = e.target.closest('[data-size]'); if(z){ pv.size=z.dataset.size; history.replaceState(null,'',location.pathname+location.search+'#/p/'+p.id+'?variant='+encodeURIComponent(pv.size)); render(); return; }
-    const cl = e.target.closest('[data-color]'); if(cl){ pv.color=cl.dataset.color; render();
-      const n = p.colors.findIndex(c=>c.id===pv.color), m=$('#galMain'); if(p.id==='qibla' && m){ const gi=[0,2][n]; m.scrollTo({left:m.clientWidth*gi, behavior:'smooth'}); } return; }
+    const choice=e.target.closest('[data-size],[data-color],[data-pick]');
+    if(choice){
+      pv.size=choice.dataset.size||choice.dataset.pick||pv.size;
+      if(choice.dataset.color)pv.color=choice.dataset.color;
+      const params=new URLSearchParams({variant:pv.size});
+      if(pv.color)params.set('farve',pv.color);
+      history.replaceState(null,'',location.pathname+location.search+'#/p/'+p.id+'?'+params);
+      render(); updateScene(p);
+      $('#galMain').scrollTo({left:0,behavior:'instant'});
+      return;
+    }
     const q = e.target.closest('[data-q]'); if(q){ pv.qty=Math.max(1,Math.min(20,pv.qty + +q.dataset.q)); render(); return; }
     if(e.target.closest('#addBtn,#bbBtn')){ add(); return; }
     const g = e.target.closest('[data-g]'); if(g){ const m=$('#galMain'); m.scrollTo({left:m.clientWidth * +g.dataset.g, behavior:'smooth'}); }
@@ -1594,7 +1659,7 @@ function bindProduct(){
   m.addEventListener('scroll', () => { const n=Math.round(m.scrollLeft/m.clientWidth); $$('.gal-th button').forEach((b,i)=>b.classList.toggle('on',i===n)); $$('.gal-dots i').forEach((d,i)=>d.classList.toggle('on',i===n)); }, {passive:true});
   const bar = $('#bbar'), btn = $('#addBtn');
   if('IntersectionObserver' in window){ window._io?.disconnect(); window._io = new IntersectionObserver(([e]) => { const on=!e.isIntersecting; bar.classList.toggle('on',on); bar.setAttribute('aria-hidden',!on); $('#bbBtn').tabIndex = on?0:-1; }); window._io.observe(btn); document.body.classList.add('has-bbar'); }
-  render();
+  render(); updateScene(p);
 }
 
 /* ================= checkout ================= */
