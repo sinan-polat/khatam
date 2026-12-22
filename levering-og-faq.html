@@ -28,7 +28,7 @@
 <link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
 <style>
 @font-face{font-family:Italiana;src:url(fonts/Italiana-Regular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Poppins;src:url(fonts/Poppins-Light.woff2) format("woff2");font-weight:300;font-display:swap}
@@ -1181,6 +1181,20 @@ body .hero .wrap .ctas{margin-top:0!important}
 .selectedInfo small{display:block;font-size:12px;color:#625b50}
 .miniScene{display:none}
 @media(max-width:900px){.miniScene{display:block;flex:0 0 96px}.selectedInfo{padding:0;border:0}.choiceNote{bottom:9%}}
+</style><style>
+.gal-th:not(:has(button:nth-child(2))),.gal-dots:not(:has(i:nth-child(2))){display:none!important}
+.story-fig img{scale:1.13}
+.shelfPhoto{display:block;position:relative;aspect-ratio:1;width:100%;background:center/cover url(img/p/skilt-base.webp);overflow:hidden}
+.shelfPhoto:after{content:'';position:absolute;inset:31.7% 29.5% auto 27.5%;aspect-ratio:60/26;background:var(--letters) center/contain no-repeat;transform:skewY(3deg);filter:drop-shadow(0 1px 0 #976018) drop-shadow(1px 2px 1px #150b03)}
+.shelfSet{display:grid;grid-template-columns:1fr 1fr;width:100%;aspect-ratio:1;gap:2px}
+.shelfSet .emptySlot{background:#e8dfd1;display:grid;place-items:center;color:#756654;font-size:13px}
+#shelfMain{width:100%;flex:none;aspect-ratio:1}
+.conf .prev.shelfPreview{background:transparent!important;padding:0!important;display:flex;align-items:center;gap:14px}
+.shelfPreview #signPrev{width:100px;flex-shrink:0}
+.shelfPreview #prevTxt{margin:0;text-align:left}
+@media(min-width:901px){.shelfPreview #signPrev{display:none}}
+.bmPhoto{position:relative;width:100%;aspect-ratio:1;background:center/cover url(img/p/bogmaerker-sol.webp)}
+.bmPhoto span{position:absolute;inset:0;background:inherit;filter:grayscale(1) brightness(1.45) contrast(.48)}
 </style></head>
 <body>
 <a class="skip" href="#app">Spring til indhold</a>
@@ -1248,7 +1262,7 @@ const inSeason=()=> Date.now()<Date.parse("2027-02-08T00:00:00+01:00");
 const RAMADAN_DEADLINE = new Date('2027-01-25T23:59:59+01:00');
 const SUBJECTS = [['quran','Quran','القرآن'],['tafsir','Tafsir','التفسير'],['hadith','Hadith','الحديث'],['aqidah','Aqidah','العقيدة'],['fiqh','Fiqh','الفقه'],['seerah','Seerah','السيرة'],['tazkiyah','Tazkiyah','التزكية'],['adab','Adab','الآداب'],['tarikh','Tarikh','التاريخ']];
 /* Produkter og "Kommer snart" kommer fra data/products.json. Ret dem på qalam.dk/admin (eller i filen + kør node tools/seo.mjs). */
-/*DATA*/const P = [{"id":"pyntkasse","name":"Ramadan-pyntkasse","ar":"رمضان كريم","seo":"Ramadan-pyntkasse: dørskilt og ophæng i sort og guld – 299 kr","type":"Dørskilt + 9 dele til ophæng","price":299,"tag":"Ramadan","imgs":["pyntkasse-sol","pyntkasse-1","pyntkasse-2","pyntkasse-3"],"lead":"Alt til at pynte op til Ramadan i én kasse: et dørskilt med Ramadan Kareem og ni dele til ophæng – måner, stjerner og små lanterner.","details":"Dørskilt med Ramadan Kareem på arabisk og dansk, 176 × 176 mm, med hul til ophæng. Ophæng: 2 måner, 5 stjerner og 2 mini-lanterner med huller til snor. Sort med hævet guld. Til brug inde.","section":"ramadan"},{"id":"bordkasse","name":"Ramadan-bordpyntkasse","ar":"إفطار","seo":"Ramadan-bordpyntkasse til 6 personer – 349 kr","type":"Iftar-bordet til 6 personer","price":349,"tag":"Til 6 personer","imgs":["bordkasse-sol","bordkasse-1","bordkasse-2","bordkasse-3"],"lead":"Dæk iftar-bordet i samme stil: servietringe med gittermønster, daddelholdere og små kort med en huskeliste over, hvem du kan bede for – til 6 personer.","details":"6 servietringe, 6 daddelholdere og 6 iftar-kort med holder. Kortet (10,5 × 14,8 cm) er en sort mat plade med samme gittermønster som servietringene og guldtekst på dansk: Din familie, dine forældre, de syge, de trængende og fred i verden. PLA er ikke godkendt til fødevarer, så læg et stykke papir under dadlen.","section":"ramadan"},{"id":"lanterne","name":"Ramadanlanterne","ar":"فانوس","seo":"Ramadan-lanterne med LED-lys – fra 99 kr","type":"Med LED-lys i 3 størrelser","price":99,"imgs":["lanterne-sol","lanterne-1","lanterne-2"],"tag":"3 størrelser","defSize":"lille","sizes":[{"id":"lille","label":"Lille","price":99,"meta":"Ø 5,9 × 13,1 cm"},{"id":"mellem","label":"Mellem","price":149,"meta":"Ø 6,4 × 15 cm"},{"id":"stor","label":"Stor","price":199,"meta":"Ø 7,4 × 17,2 cm"},{"id":"saet","label":"Sæt med alle 3","price":275,"compare":447,"meta":"Tre størrelser · 3 LED-lys"}],"lead":"En lanterne med kuppel og stjernemønster i sort og guld. LED-lyset i bunden skinner gennem stjernerne. Til Ramadan, Eid eller hele året.","details":"Sort med guldkant og stjernemønster. LED-lys med batteri følger med i bunden (sættet har 3 lys). Fås i lille, mellem og stor. Til brug inde. Højder med ophæng er 13,1 cm, 15 cm og 17,2 cm.","section":"ramadan"},{"id":"hyldeskilt","name":"Hyldeskilt","seo":"Hyldeskilt med arabisk kalligrafi – 69 kr","type":"Ét skilt til bogreolen","price":69,"pick":1,"imgs":["hyldeskilt-sol","hyldeskilt-1","hyldeskilt-2","hyldeskilt-4"],"lead":"Et skilt med emnet i arabisk kalligrafi, så dine bøger om fx Fiqh eller Seerah altid er lige til at finde.","details":"Printet i sort med guld skrift, dobbelt guldkant og en rosette i hver side. Står selv på hylden foran eller ved siden af bøgerne. Til brug inde.","section":"hjem"},{"id":"maktaba","name":"Maktaba","ar":"مكتبة","seo":"Maktaba – 4 hyldeskilte med arabisk kalligrafi","type":"Sæt med 4 hyldeskilte","price":249,"compare":276,"pick":4,"imgs":["maktaba-sol","maktaba-1","maktaba-3","hyldeskilt-3"],"lead":"Fire hyldeskilte, du selv sammensætter. Vælg de fire emner, du har flest bøger om, og giv hver bog sin plads.","details":"Fire skilte i sort med guld skrift og dobbelt guldkant. Står selv på hylden. Til brug inde.","section":"hjem"},{"id":"qibla","name":"Qibla-markør","ar":"القبلة","seo":"Qibla-markør – pil med القبلة i sort/guld eller hvid – 79 kr","type":"Sort med guld eller hvid","price":79,"tag":"2 farver","imgs":["qibla-sol","qibla-1","qibla-2","qibla-3"],"colors":[{"id":"sortguld","label":"Sort med guld"},{"id":"hvid","label":"Hvid med sort"}],"optLabel":"Antal","defSize":"1","sizes":[{"id":"1","label":"1 stk","price":79},{"id":"4","label":"4 stk","price":249,"compare":316}],"lead":"En pil med القبلة og Kaba, så det er nemt at finde retningen til bøn – hjemme, i gæsteværelset eller på kontoret.","details":"133 × 70 mm og 5 mm tyk. Fås sort med guld skrift eller hvid med sort skrift. Til brug inde.","section":"hjem"},{"id":"bogmaerker","name":"Bogmærker","seo":"Bogmærker med islamisk mønster i sort og guld – 25 kr","type":"6 designs i sort og guld","price":25,"tag":"6 designs","optLabel":"Design","defSize":"saet","imgs":["bogmaerker-sol","bogmaerker-1","bogmaerker-3","bogmaerker-2"],"sizes":[{"id":"saet","label":"Alle 6","price":129,"compare":150},{"id":"mihrab","label":"Mihrab","price":25},{"id":"kuppel","label":"Kuppel","price":25},{"id":"hilal","label":"Hilal","price":25},{"id":"linje","label":"Linje","price":25},{"id":"stjerne","label":"Stjerne","price":25},{"id":"buer","label":"Buer","price":25}],"lead":"Tynde bogmærker med buer, stjernemønstre og halvmåne i sort og guld. Til Koranen, dine bøger eller som en lille gave.","details":"Seks designs: Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer. Sort med guldkant. Køb ét eller alle seks for 129 kr.","section":"hjem"}];
+/*DATA*/const P = [{"id":"pyntkasse","name":"Ramadan-pyntkasse","ar":"رمضان كريم","seo":"Ramadan-pyntkasse: dørskilt og ophæng i sort og guld – 299 kr","type":"Dørskilt + 9 dele til ophæng","price":299,"tag":"Ramadan","imgs":["pyntkasse-sol"],"lead":"Alt til at pynte op til Ramadan i én kasse: et dørskilt med Ramadan Kareem og ni dele til ophæng – måner, stjerner og små lanterner.","details":"Dørskilt med Ramadan Kareem på arabisk og dansk, 176 × 176 mm, med hul til ophæng. Ophæng: 2 måner, 5 stjerner og 2 mini-lanterner med huller til snor. Sort med hævet guld. Til brug inde.","section":"ramadan"},{"id":"bordkasse","name":"Ramadan-bordpyntkasse","ar":"إفطار","seo":"Ramadan-bordpyntkasse til 6 personer – 349 kr","type":"Iftar-bordet til 6 personer","price":349,"tag":"Til 6 personer","imgs":["bordkasse-sol"],"lead":"Dæk iftar-bordet i samme stil: servietringe med gittermønster, daddelholdere og små kort med en huskeliste over, hvem du kan bede for – til 6 personer.","details":"6 servietringe, 6 daddelholdere og 6 iftar-kort med holder. Kortet (10,5 × 14,8 cm) er en sort mat plade med samme gittermønster som servietringene og guldtekst på dansk: Din familie, dine forældre, de syge, de trængende og fred i verden. PLA er ikke godkendt til fødevarer, så læg et stykke papir under dadlen.","section":"ramadan"},{"id":"lanterne","name":"Ramadanlanterne","ar":"فانوس","seo":"Ramadan-lanterne med LED-lys – fra 99 kr","type":"Med LED-lys i 3 størrelser","price":99,"imgs":["lanterne-sol"],"tag":"3 størrelser","defSize":"lille","sizes":[{"id":"lille","label":"Lille","price":99,"meta":"Ø 5,9 × 13,1 cm"},{"id":"mellem","label":"Mellem","price":149,"meta":"Ø 6,4 × 15 cm"},{"id":"stor","label":"Stor","price":199,"meta":"Ø 7,4 × 17,2 cm"},{"id":"saet","label":"Sæt med alle 3","price":275,"compare":447,"meta":"Tre størrelser · 3 LED-lys"}],"lead":"En lanterne med kuppel og stjernemønster i sort og guld. LED-lyset i bunden skinner gennem stjernerne. Til Ramadan, Eid eller hele året.","details":"Sort med guldkant og stjernemønster. LED-lys med batteri følger med i bunden (sættet har 3 lys). Fås i lille, mellem og stor. Til brug inde. Højder med ophæng er 13,1 cm, 15 cm og 17,2 cm.","section":"ramadan"},{"id":"hyldeskilt","name":"Hyldeskilt","seo":"Hyldeskilt med arabisk kalligrafi – 69 kr","type":"Ét skilt til bogreolen","price":69,"pick":1,"imgs":["hyldeskilt-sol"],"lead":"Et skilt med emnet i arabisk kalligrafi, så dine bøger om fx Fiqh eller Seerah altid er lige til at finde.","details":"Printet i sort med guld skrift, dobbelt guldkant og en rosette i hver side. Står selv på hylden foran eller ved siden af bøgerne. Til brug inde.","section":"hjem"},{"id":"maktaba","name":"Maktaba","ar":"مكتبة","seo":"Maktaba – 4 hyldeskilte med arabisk kalligrafi","type":"Sæt med 4 hyldeskilte","price":249,"compare":276,"pick":4,"imgs":["maktaba-sol"],"lead":"Fire hyldeskilte, du selv sammensætter. Vælg de fire emner, du har flest bøger om, og giv hver bog sin plads.","details":"Fire skilte i sort med guld skrift og dobbelt guldkant. Står selv på hylden. Til brug inde.","section":"hjem"},{"id":"qibla","name":"Qibla-markør","ar":"القبلة","seo":"Qibla-markør – pil med القبلة i sort/guld eller hvid – 79 kr","type":"Sort med guld eller hvid","price":79,"tag":"2 farver","imgs":["qibla-sol"],"colors":[{"id":"sortguld","label":"Sort med guld"},{"id":"hvid","label":"Hvid med sort"}],"optLabel":"Antal","defSize":"1","sizes":[{"id":"1","label":"1 stk","price":79},{"id":"4","label":"4 stk","price":249,"compare":316}],"lead":"En pil med القبلة og Kaba, så det er nemt at finde retningen til bøn – hjemme, i gæsteværelset eller på kontoret.","details":"133 × 70 mm og 5 mm tyk. Fås sort med guld skrift eller hvid med sort skrift. Til brug inde.","section":"hjem"},{"id":"bogmaerker","name":"Bogmærker","seo":"Bogmærker med islamisk mønster i sort og guld – 25 kr","type":"6 designs i sort og guld","price":25,"tag":"6 designs","optLabel":"Design","defSize":"saet","imgs":["bogmaerker-sol"],"sizes":[{"id":"saet","label":"Alle 6","price":129,"compare":150},{"id":"mihrab","label":"Mihrab","price":25},{"id":"kuppel","label":"Kuppel","price":25},{"id":"hilal","label":"Hilal","price":25},{"id":"linje","label":"Linje","price":25},{"id":"stjerne","label":"Stjerne","price":25},{"id":"buer","label":"Buer","price":25}],"lead":"Tynde bogmærker med buer, stjernemønstre og halvmåne i sort og guld. Til Koranen, dine bøger eller som en lille gave.","details":"Seks designs: Mihrab, Kuppel, Hilal, Linje, Stjerne og Buer. Sort med guldkant. Køb ét eller alle seks for 129 kr.","section":"hjem"}];
 const COMING = [{"t":"Dørskilt med familienavn","ar":"بيت","d":"Familiens navn på arabisk og dansk i sort og guld til hoveddøren."},{"t":"Eid Mubarak-bordskilt","ar":"عيد مبارك","d":"Et lille skilt til Eid-bordet, der passer til lanternerne."},{"t":"Flere emner til hyldeskilte","ar":"مكتبة","d":"Fx Lughah, Usul al-Fiqh og Du'a. Skriv, hvilket emne du mangler."}];/*/DATA*/
 const byId = id => P.find(p => p.id === id);
 const colorOf = (p,i) => p.colors && i.color ? (p.colors.find(c=>c.id===i.color)||{}).label : '';
@@ -1357,15 +1371,15 @@ function upsell(){
   const t=totals(),q=byId('qibla');
   if(q && !t.free && t.missing<=q.price && !cart.some(i=>i.id==='qibla')) return {img:q.imgs[0], title:'Qibla-markør i sort og guld',text:'Få fri fragt til pakkeshop med denne markør.',cta:'Tilføj · '+kr(q.price),quick:true};
   const singles = cart.filter(i=>i.id==='hyldeskilt').reduce((a,i)=>a+i.qty,0);
-  if(singles >= 2 && singles < 4) return {img:'maktaba-1', title:'4 skilte for 249 kr', text:`Du har ${singles} enkelte skilte. Som sæt får du 4 for 249 kr.`, href:'p/maktaba.html', cta:'Se sættet'};
+  if(singles >= 2 && singles < 4) return {img:'maktaba-sol', title:'4 skilte for 249 kr', text:`Du har ${singles} enkelte skilte. Som sæt får du 4 for 249 kr.`, href:'p/maktaba.html', cta:'Se sættet'};
   const qib = cart.filter(i=>i.id==='qibla' && i.size==='1').reduce((a,i)=>a+i.qty,0);
-  if(qib >= 2 && qib < 4) return {img:'qibla-2', title:'4 Qibla-markører for 249 kr', text:`Du har ${qib} enkelte. 4 stk koster 249 kr.`, href:'#/p/qibla?variant=4', cta:'Se 4 stk'};
+  if(qib >= 2 && qib < 4) return {img:'qibla-sol', title:'4 Qibla-markører for 249 kr', text:`Du har ${qib} enkelte. 4 stk koster 249 kr.`, href:'#/p/qibla?variant=4', cta:'Se 4 stk'};
   const bog = cart.filter(i=>i.id==='bogmaerker' && i.size!=='saet').reduce((a,i)=>a+i.qty,0);
-  if(bog >= 4 && bog < 6) return {img:'bogmaerker-1', title:'Alle 6 bogmærker for 129 kr', text:`Du har ${bog} bogmærker. Alle 6 koster 129 kr.`, href:'#/p/bogmaerker?variant=saet', cta:'Se sættet'};
+  if(bog >= 4 && bog < 6) return {img:'bogmaerker-sol', title:'Alle 6 bogmærker for 129 kr', text:`Du har ${bog} bogmærker. Alle 6 koster 129 kr.`, href:'#/p/bogmaerker?variant=saet', cta:'Se sættet'};
   const sizes = new Set(cart.filter(i=>i.id==='lanterne' && i.size!=='saet').map(i=>i.size));
-  if(sizes.size >= 2) return {img:'lanterne-1', title:'Alle 3 lanterner for 275 kr', text:'Sættet med lille, mellem og stor er billigere end at købe dem hver for sig.', href:'#/p/lanterne?variant=saet', cta:'Se sættet'};
-  if(cart.length && !cart.some(i=>i.id==='lanterne')) return {img:'lanterne-2', title:'Lanterne fra 99 kr', text:'Samme sort og guld. LED-lys følger med.', href:'p/lanterne.html', cta:'Se lanterner'};
-  if(cart.length && !cart.some(i=>i.id!=='lanterne')) return {img:'hyldeskilt-4', title:'Hyldeskilt fra 69 kr', text:'Samme sort og guld som lanternen.', href:'p/hyldeskilt.html', cta:'Se skilte'};
+  if(sizes.size >= 2) return {img:'lanterne-sol', title:'Alle 3 lanterner for 275 kr', text:'Sættet med lille, mellem og stor er billigere end at købe dem hver for sig.', href:'#/p/lanterne?variant=saet', cta:'Se sættet'};
+  if(cart.length && !cart.some(i=>i.id==='lanterne')) return {img:'lanterne-sol', title:'Lanterne fra 99 kr', text:'Samme sort og guld. LED-lys følger med.', href:'p/lanterne.html', cta:'Se lanterner'};
+  if(cart.length && !cart.some(i=>i.id!=='lanterne')) return {img:'hyldeskilt-sol', title:'Hyldeskilt fra 69 kr', text:'Samme sort og guld som lanternen.', href:'p/hyldeskilt.html', cta:'Se skilte'};
   return null;
 }
 function renderDrawer(){
@@ -1374,7 +1388,7 @@ function renderDrawer(){
   const u = upsell();
   el.innerHTML = `<div class="dr-body">
     <div class="fs">${t.free?'Fri fragt til pakkeshop er inkluderet.':`Du mangler <b>${kr(t.missing)}</b> til fri fragt.`}<div class="bar"><i style="width:${Math.min(100,t.goods/FREE*100)}%"></i></div></div>
-    ${cart.map((i,n)=>`<div class="li"><img src="${img(byId(i.id).imgs[0],1)}" alt=""><div class="t"><b>${esc(itemTitle(i))}</b><small>${itemMeta(i)}</small>
+    ${cart.map((i,n)=>`<div class="li">${i.id==='hyldeskilt'&&subj(i.subjects?.[0])?'<div style="width:60px">'+shelfView(i.subjects,1)+'</div>':`<img src="${i.id==='qibla'&&i.color==='hvid'?img('qibla-hvid'):img(byId(i.id).imgs[0],1)}" alt="">`}<div class="t"><b>${esc(itemTitle(i))}</b><small>${itemMeta(i)}</small>
       <div class="ctl"><div class="qty"><button data-dq="${n}" data-d="-1" aria-label="Færre">−</button><span>${i.qty}</span><button data-dq="${n}" data-d="1" aria-label="Flere">+</button></div><button class="rm" data-rm="${n}">Fjern</button></div></div>
       <div class="p">${kr(unit(i)*i.qty)}</div></div>`).join('')}
     ${u?`<div class="up"><img src="${img(u.img,1)}" alt=""><div><b>${u.title}</b>${u.text}</div>${u.quick?`<button class="btn btn-outline" onclick="addItem({id:'qibla',size:'1',color:'sortguld',qty:1})">${u.cta}</button>`:`<a class="btn btn-outline" href="${u.href}" data-close>${u.cta}</a>`}</div>`:''}
@@ -1458,7 +1472,7 @@ function viewHome(){
   </div></section>
   <section class="sec story" id="historien"><div class="wrap">
     <div class="story-in">
-      <figure class="story-fig"><img src="${PHOTO_PLACEHOLDERS?phSrc('Stemningsfoto – håndværk','4:5','1600 × 2000 px','img/story.jpg'):'img/story.jpg'}" alt="Kalligrafi i sort og guld under arbejde" loading="lazy"></figure>
+      <figure class="story-fig"><img src="${PHOTO_PLACEHOLDERS?phSrc('Stemningsfoto – håndværk','4:5','1600 × 2000 px','img/pen.webp'):'img/pen.webp'}" alt="En kalligrafipen af rør, sort blæk og et messingblækhus" loading="lazy"></figure>
       <div>
         <p class="q-label">Historien bag</p>
         <h2>Qalam betyder pen</h2>
@@ -1511,6 +1525,12 @@ function signsHtml(list, n){
   const out = []; for(let k=0;k<n;k++){ const s = subj(list[k]); out.push(s ? `<div class="sign"><i class="l"></i><span class="ar" lang="ar">${s[2]}</span><i class="r"></i></div>` : (n>1 ? `<div class="sign empty"><span><b>${k+1}</b>Emne ${k+1}</span></div>` : `<div class="sign empty"><span>Vælg et emne</span></div>`)); }
   return n>1 ? `<div class="stack">${out.join('')}</div>` : out[0];
 }
+function shelfView(keys,count){
+ const one=k=>`<span class="shelfPhoto" role="img" aria-label="Hyldeskilt ${subj(k)[1]} · ${subj(k)[2]}" style="--letters:url(img/skilte/${k}.svg)"></span>`;
+ if(count===1)return one(keys[0]);
+ if(!keys.length)return '<img src="'+img('maktaba-sol')+'" alt="Eksempel på fire hyldeskilte">';
+ return '<div class="shelfSet">'+Array.from({length:4},(_,i)=>keys[i]?one(keys[i]):'<span class="emptySlot">Skilt '+(i+1)+'</span>').join('')+'</div>';
+}
 function variantScene(p){
  const keys=Object.keys(focusShapes[p.id]||{});
  const zones=p.id==='lanterne'?[15,37,62,89]:[10,23,36,50,64,77,91];
@@ -1525,22 +1545,22 @@ function viewProduct(id, params){
   if(p.pick) opts += `<div class="opt"><div class="opt-h">${p.pick===1?'Vælg emne':'Vælg 4 emner'}<span id="pickCount">${p.pick===1?'':'0 af 4 valgt'}</span></div>
     <div class="chips subj" id="subjChips">${SUBJECTS.map(([k,l,a])=>`<button class="chip" data-subj="${k}" aria-pressed="false">${l} <span class="ar" lang="ar">${a}</span></button>`).join('')}</div>
     <p class="opt-err" id="pickErr">Vælg 4 emner, før du lægger sættet i kurven.</p>
-    <div class="prev"><div id="signPrev"></div><small id="prevTxt">Sådan ser ${p.pick===1?'dit skilt':'dine skilte'} ud</small></div></div>`;
+    <div class="prev shelfPreview" aria-live="polite"><div id="signPrev"></div><small id="prevTxt">Sådan ser ${p.pick===1?'dit skilt':'dine skilte'} ud</small></div></div>`;
   if(p.colors) opts += `<div class="opt"><div class="opt-h">Farve</div><div class="chips">${p.colors.map(c=>`<button class="chip size" data-color="${c.id}" aria-pressed="false"><b>${c.label}</b></button>`).join('')}</div></div>`;
   if(p.sizes) opts += `<div class="opt"><div class="opt-h">${p.optLabel||'Størrelse'}</div><div class="chips">${p.sizes.map(s=>`<button class="chip size" data-size="${s.id}" aria-pressed="false"><b>${s.label}</b>${p.id==='lanterne'?'<small>'+s.meta+'</small>':''}<span class="cp">${kr(s.price)}${s.compare?` · spar ${kr(s.compare-s.price)}`:''}</span></button>`).join('')}</div></div>`;
   const NUDGE = {
-    pyntkasse:{img:'bordkasse-1', t:'Ramadan-bordpyntkasse', d:'Servietringe, daddelholdere og duakort til 6 personer.', href:'p/bordkasse.html', cta:'Se kassen'},
-    bordkasse:{img:'pyntkasse-1', t:'Ramadan-pyntkasse', d:'Dørskilt og ophæng i samme sort og guld.', href:'p/pyntkasse.html', cta:'Se kassen'},
-    qibla:{img:'pyntkasse-1', t:'Klar til Ramadan?', d:'Dørskilt og ophæng i samme stil – 299 kr.', href:'p/pyntkasse.html', cta:'Se kassen'},
-    bogmaerker:{img:'maktaba-1', t:'Hyldeskilte til reolen', d:'4 valgfrie emner for 249 kr.', href:'p/maktaba.html', cta:'Se sættet'}};
-  const nudge = NUDGE[id] ? NUDGE[id] : id==='hyldeskilt' ? {img:'maktaba-1', t:'Skal du bruge flere?', d:'Sættet med 4 valgfrie skilte koster 249 kr – du sparer 27 kr.', href:'p/maktaba.html', cta:'Se sættet'}
-    : id==='maktaba' ? {img:'lanterne-1', t:'Lanterne fra 99 kr', d:'Samme sort og guld. Står fint ved siden af skiltene.', href:'p/lanterne.html', cta:'Se lanterner'}
-    : {img:'hyldeskilt-4', t:'Hyldeskilt fra 69 kr', d:'Sæt et skilt ved lanternen på hylden.', href:'p/hyldeskilt.html', cta:'Se skilte'};
+    pyntkasse:{img:'bordkasse-sol', t:'Ramadan-bordpyntkasse', d:'Servietringe, daddelholdere og duakort til 6 personer.', href:'p/bordkasse.html', cta:'Se kassen'},
+    bordkasse:{img:'pyntkasse-sol', t:'Ramadan-pyntkasse', d:'Dørskilt og ophæng i samme sort og guld.', href:'p/pyntkasse.html', cta:'Se kassen'},
+    qibla:{img:'pyntkasse-sol', t:'Klar til Ramadan?', d:'Dørskilt og ophæng i samme stil – 299 kr.', href:'p/pyntkasse.html', cta:'Se kassen'},
+    bogmaerker:{img:'maktaba-sol', t:'Hyldeskilte til reolen', d:'4 valgfrie emner for 249 kr.', href:'p/maktaba.html', cta:'Se sættet'}};
+  const nudge = NUDGE[id] ? NUDGE[id] : id==='hyldeskilt' ? {img:'maktaba-sol', t:'Skal du bruge flere?', d:'Sættet med 4 valgfrie skilte koster 249 kr – du sparer 27 kr.', href:'p/maktaba.html', cta:'Se sættet'}
+    : id==='maktaba' ? {img:'lanterne-sol', t:'Lanterne fra 99 kr', d:'Samme sort og guld. Står fint ved siden af skiltene.', href:'p/lanterne.html', cta:'Se lanterner'}
+    : {img:'hyldeskilt-sol', t:'Hyldeskilt fra 69 kr', d:'Sæt et skilt ved lanternen på hylden.', href:'p/hyldeskilt.html', cta:'Se skilte'};
   const deadline = RAMADAN_DEADLINE - Date.now() > 0 ? `<div>${ico('clock')}<span>Bestil senest <b>25. januar</b>, så når det frem før Ramadan.</span></div>` : '';
   return `<div class="wrap">
     <nav class="crumbs" aria-label="Brødkrummer"><a href="#/">Forside</a> › <span>${p.name}</span></nav>
     <div class="pdp">
-      <div class="gal"><div class="gal-main" id="galMain">${p.imgs.map((k,n)=>!n&&p.sizes&&(focusShapes[id]||id==="qibla")?variantScene(p):`<img src="${img(k)}" alt="${esc(p.name)} – billede ${n+1}" ${n?'loading="lazy"':'fetchpriority="high"'}>`).join('')}</div>
+      <div class="gal"><div class="gal-main" id="galMain">${p.imgs.map((k,n)=>!n&&p.pick?'<div id="shelfMain"></div>':!n&&p.sizes&&(focusShapes[id]||id==="qibla")?variantScene(p):`<img src="${img(k)}" alt="${esc(p.name)} – billede ${n+1}" ${n?'loading="lazy"':'fetchpriority="high"'}>`).join('')}</div>
         <div class="gal-th">${p.imgs.map((k,n)=>`<button data-g="${n}" class="${n?'':'on'}" aria-label="Vis billede ${n+1}"><img src="${img(k,1)}" alt=""></button>`).join('')}</div>
         <div class="gal-dots">${p.imgs.map((k,n)=>`<i class="${n?'':'on'}"></i>`).join('')}</div></div>
       <div class="conf">
@@ -1591,9 +1611,20 @@ function updateScene(p){
  const scene=$('#variantScene'); if(!scene)return;
  const v=p.sizes.find(x=>x.id===pv.size),shapes=focusShapes[p.id],lan=p.id==='lanterne';
  const white=p.id==='qibla'&&pv.color==='hvid';
- const source=img(white?'qibla-3':p.imgs[0]);
+ const source=img(white?'qibla-hvid':p.imgs[0]);
  const label=p.id==='qibla'?v.label+' · '+p.colors.find(c=>c.id===pv.color).label:lan&&v.id!=='saet'?v.label+' · '+v.meta:v.label;
  const svg=prefix=>{
+ if(p.id==='bogmaerker'){
+   const outlines={
+    mihrab:'11.2% 72%,11.2% 31%,12% 29%,17% 24.5%,22.9% 29.5%,22.9% 72%',
+    kuppel:'25.7% 72%,25.7% 29.4%,31.3% 25%,36.9% 29.6%,36.9% 72%',
+    hilal:'38.9% 25.8%,50.5% 25.8%,50.5% 72%,38.9% 72%',
+    linje:'52% 72%,52% 30%,55% 26.4%,60% 26.4%,63.6% 30%,63.6% 72%',
+    stjerne:'65% 72%,65% 29%,67% 25.7%,74% 25.7%,76.5% 29%,76.5% 72%',
+    buer:'78.4% 26%,90% 26%,90% 72.6%,78.4% 72.6%'};
+   return '<div class="bmPhoto">'+Object.keys(outlines).filter(k=>v.id!=='saet'&&k!==v.id).map(k=>'<span style="clip-path:polygon('+outlines[k]+')"></span>').join('')+'</div>';
+ }
+
  let body='';
  if(shapes){
  body='<image href="'+source+'" width="1254" height="1254"/>';
@@ -1625,7 +1656,8 @@ function bindProduct(){
     if(p.pick){ $$('[data-subj]').forEach(b=>{ const n=pv.subjects.indexOf(b.dataset.subj), on=n>-1; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
         b.querySelector('.n')?.remove(); if(on && p.pick>1) b.insertAdjacentHTML('afterbegin', `<span class="n">${n+1}</span>`); });
       if(p.pick>1) $('#pickCount').textContent = `${pv.subjects.length} af 4 valgt`;
-      $('#signPrev').innerHTML = signsHtml(pv.subjects, p.pick);
+      $('#shelfMain').innerHTML=$('#signPrev').innerHTML=shelfView(pv.subjects,p.pick);
+      if(p.pick===1) $('#prevTxt').textContent='Valgt skilt · '+subj(pv.subjects[0])[1]+' · '+subj(pv.subjects[0])[2];
       if(p.pick>1) $('#prevTxt').textContent = pv.subjects.length===4 ? 'Sådan ser dine 4 skilte ud' : `Vælg ${4-pv.subjects.length} ${4-pv.subjects.length===1?'emne':'emner'} mere`; if(pv.subjects.length===p.pick) $('#pickErr').classList.remove('on'); }
   };
   const add = () => {
@@ -1638,7 +1670,8 @@ function bindProduct(){
       const before = pv.subjects.length;
       if(p.pick===1) pv.subjects=[k]; else if(n>-1) pv.subjects.splice(n,1); else if(pv.subjects.length<4) pv.subjects.push(k); else toast('Du har valgt 4. Fravælg ét for at vælge et andet.');
       render();
-      if(pv.subjects.length===p.pick && (p.pick===1 || before<p.pick)) setTimeout(()=>reveal($('.prev')), 60);
+      if(p.pick===1) history.replaceState(null,'',location.pathname+location.search+'#/p/hyldeskilt?emne='+k);
+      if(innerWidth<=900 && pv.subjects.length===p.pick && (p.pick===1 || before<p.pick)) setTimeout(()=>reveal($('.prev')), 60);
       return; }
     const choice=e.target.closest('[data-size],[data-color],[data-pick]');
     if(choice){
@@ -1663,7 +1696,7 @@ function bindProduct(){
 }
 
 /* ================= checkout ================= */
-function sumItems(){ return cart.map(i=>`<div class="li"><img src="${img(byId(i.id).imgs[0],1)}" alt=""><div class="t"><b>${i.qty} × ${esc(itemTitle(i))}</b><small>${itemMeta(i)}</small></div><div class="p">${kr(unit(i)*i.qty)}</div></div>`).join(''); }
+function sumItems(){ return cart.map(i=>`<div class="li">${i.id==='hyldeskilt'&&subj(i.subjects?.[0])?'<div style="width:60px">'+shelfView(i.subjects,1)+'</div>':`<img src="${i.id==='qibla'&&i.color==='hvid'?img('qibla-hvid'):img(byId(i.id).imgs[0],1)}" alt="">`}<div class="t"><b>${i.qty} × ${esc(itemTitle(i))}</b><small>${itemMeta(i)}</small></div><div class="p">${kr(unit(i)*i.qty)}</div></div>`).join(''); }
 function sumTotals(t){ return `<div style="margin-top:14px"><div class="tot"><span>Varer</span><span>${kr(t.goods)}</span></div><div class="tot"><span>Fragt</span><span>${t.ship?kr(t.ship):'Gratis'}</span></div><div class="tot big" style="margin-bottom:0"><span>I alt</span><span>${kr(t.total)}</span></div></div>`; }
 function viewCheckout(){
   if(!cart.length) return `<div class="wrap thanks"><h1>Din kurv er tom</h1><p class="t">Læg en vare i kurven, før du går til kassen.</p><a class="btn btn-dark" href="#shop">Se produkterne</a></div>`;
