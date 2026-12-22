@@ -9,6 +9,7 @@
    "price": 299,
    "tag": "Ramadan",
    "imgs": [
+    "pyntkasse-sol",
     "pyntkasse-1",
     "pyntkasse-2",
     "pyntkasse-3"
@@ -26,6 +27,7 @@
    "price": 349,
    "tag": "Til 6 personer",
    "imgs": [
+    "bordkasse-sol",
     "bordkasse-1",
     "bordkasse-2",
     "bordkasse-3"
@@ -36,46 +38,47 @@
   },
   {
    "id": "lanterne",
-   "name": "Lanterne",
+   "name": "Ramadanlanterne",
    "ar": "فانوس",
    "seo": "Ramadan-lanterne med LED-lys – fra 99 kr",
    "type": "Med LED-lys i 3 størrelser",
    "price": 99,
    "imgs": [
+    "lanterne-sol",
     "lanterne-1",
     "lanterne-2"
    ],
    "tag": "3 størrelser",
-   "defSize": "mellem",
+   "defSize": "lille",
    "sizes": [
     {
      "id": "lille",
      "label": "Lille",
      "price": 99,
-     "meta": "Inkl. LED-lys"
+     "meta": "Ø 5,9 × 13,1 cm"
     },
     {
      "id": "mellem",
      "label": "Mellem",
      "price": 149,
-     "meta": "Inkl. LED-lys"
+     "meta": "Ø 6,4 × 15 cm"
     },
     {
      "id": "stor",
      "label": "Stor",
      "price": 199,
-     "meta": "Inkl. LED-lys"
+     "meta": "Ø 7,4 × 17,2 cm"
     },
     {
      "id": "saet",
      "label": "Sæt med alle 3",
      "price": 275,
      "compare": 447,
-     "meta": "Lille, mellem og stor · 3 LED-lys"
+     "meta": "Tre størrelser · 3 LED-lys"
     }
    ],
    "lead": "En lanterne med kuppel og stjernemønster i sort og guld. LED-lyset i bunden skinner gennem stjernerne. Til Ramadan, Eid eller hele året.",
-   "details": "Sort med guldkant og stjernemønster. LED-lys med batteri følger med i bunden (sættet har 3 lys). Fås i lille, mellem og stor. Til brug inde.",
+   "details": "Sort med guldkant og stjernemønster. LED-lys med batteri følger med i bunden (sættet har 3 lys). Fås i lille, mellem og stor. Til brug inde. Højder med ophæng er 13,1 cm, 15 cm og 17,2 cm.",
    "section": "ramadan"
   },
   {
@@ -86,6 +89,7 @@
    "price": 69,
    "pick": 1,
    "imgs": [
+    "hyldeskilt-sol",
     "hyldeskilt-1",
     "hyldeskilt-2",
     "hyldeskilt-4"
@@ -104,6 +108,7 @@
    "compare": 276,
    "pick": 4,
    "imgs": [
+    "maktaba-sol",
     "maktaba-1",
     "maktaba-3",
     "hyldeskilt-3"
@@ -121,6 +126,7 @@
    "price": 79,
    "tag": "2 farver",
    "imgs": [
+    "qibla-sol",
     "qibla-1",
     "qibla-2",
     "qibla-3"
@@ -164,6 +170,7 @@
    "optLabel": "Design",
    "defSize": "saet",
    "imgs": [
+    "bogmaerker-sol",
     "bogmaerker-1",
     "bogmaerker-3",
     "bogmaerker-2"

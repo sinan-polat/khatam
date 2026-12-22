@@ -82,14 +82,14 @@ ${ld ? [].concat(ld).map(v => `<script type="application/ld+json">${js(v)}</scri
   const urls = [SITE], feed = [];
   for (const p of P) {
     const file = `p/${p.id}.html`, url = SITE + file, name = `${p.name} – ${p.type || ''}`.replace(/ – $/, ''), images = pics(p);
-    let desc = `${p.lead || ''} ${p.sizes ? 'Fra ' + from(p) : p.price} kr. Gratis fragt over ${FREE} kr.`.trim();
-    if (desc.length > 158) desc = `${p.name} i sort og guld. ${p.sizes ? 'Fra ' + from(p) : p.price} kr. Kontrolleret i hånden. Gratis fragt over ${FREE} kr.`.slice(0, 158);
+    let desc = `${p.lead || ''} ${p.sizes ? 'Fra ' + from(p) : p.price} kr. Gratis pakkeshop fra ${FREE} kr.`.trim();
+    if (desc.length > 158) desc = `${p.name} i sort og guld. ${p.sizes ? 'Fra ' + from(p) : p.price} kr. Kontrolleret i hånden. Gratis pakkeshop fra ${FREE} kr.`.slice(0, 158);
     const full = `${p.lead || ''} ${p.details || ''}`.trim();
     let ld;
     if (p.sizes) {
       ld = { '@context': 'https://schema.org', '@type': 'ProductGroup', name: `${p.name} ${p.ar || ''}`.trim(), description: full, image: images,
         brand: { '@type': 'Brand', name: 'QALAM' }, productGroupID: p.id, variesBy: ['https://schema.org/size'], url,
-        hasVariant: p.sizes.map(s => ({ '@type': 'Product', name: `${p.name} – ${s.label}`, sku: `${p.id}-${s.id}`, size: s.label, image: images[0], offers: offer(s.price, url) })) };
+        hasVariant: p.sizes.map(s => ({ '@type': 'Product', name: `${p.name} – ${s.label}`, sku: `${p.id}-${s.id}`, size: s.label, image: images[0], offers: offer(s.price, url+"?variant="+encodeURIComponent(s.id)) })) };
     } else {
       ld = { '@context': 'https://schema.org', '@type': 'Product', name: `${p.name} ${p.ar || ''}`.trim(), description: full, image: images,
         brand: { '@type': 'Brand', name: 'QALAM' }, sku: p.id, offers: offer(p.price, url) };
@@ -99,10 +99,10 @@ ${ld ? [].concat(ld).map(v => `<script type="application/ld+json">${js(v)}</scri
     urls.push(page({ file, depth: 1, boot: `/p/${p.id}`, img: og(p.id), alt: name, type: 'product', title: `${p.seo || name} | QALAM`, desc, ld: [ld, crumbs] }));
     const variants = p.sizes ? p.sizes.map(s => ({ id: `${p.id}-${s.id}`, title: `${p.name} – ${s.label}`, price: s.price, size: s.label, group: p.id }))
       : [{ id: p.id, title: name, price: p.price }];
-    for (const v of variants) feed.push({ ...v, desc: full, link: url, images });
+    for (const v of variants) feed.push({ ...v, desc: full, link: v.group ? url+"?variant="+encodeURIComponent(v.id.slice(p.id.length+1)) : url, images });
   }
   urls.push(page({ file: 'levering-og-faq.html', depth: 0, boot: '/info', img: og('forside'),
-    title: 'Levering, retur og spørgsmål | QALAM', desc: `Fragt, leveringstid, Ramadan-frist, 14 dages returret og svar på de mest stillede spørgsmål. Gratis fragt over ${FREE} kr.`, ld: null }));
+    title: 'Levering, retur og spørgsmål | QALAM', desc: `Fragt, leveringstid, Ramadan-frist, 14 dages returret og svar på de mest stillede spørgsmål. Gratis pakkeshop fra ${FREE} kr.`, ld: null }));
 
   // hidden products and old addresses → forsiden / nyt sted
   for (const p of data.products.filter(p => p.hidden)) redirect(`p/${p.id}.html`, SITE);
