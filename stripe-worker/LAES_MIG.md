@@ -22,5 +22,15 @@ Stripe Checkout-side. Kunden betaler hos Stripe og kommer tilbage til `qalam.dk/
 Brug først `sk_test_`-nøglen. Betal med testkortet `4242 4242 4242 4242`, en dato i fremtiden og en vilkårlig CVC.
 Ordren dukker op i Stripe under **Payments** (husk "Test mode"). Ordrenummer, navne, farver, adresse, telefon og besked står under **Metadata**.
 
+## Når butikken skal tage imod rigtige betalinger
+1. **MobilePay og Google Pay:** Stripe → Settings → Payment methods. Slå begge til. (Stod slået fra 25. december 2026.)
+2. **Navn og logo:** Stripe → Settings → Business. Ret "Khatam" til "QALAM", og læg logoet ind.
+3. **Den rigtige nøgle:** Stripe → sørg for at være ude af sandkassen → Developers → API keys → Secret key (`sk_live_...`).
+   Cloudflare → qalam-checkout → **Settings → Variables and Secrets** → ret `STRIPE_SECRET_KEY` → **Deploy**.
+4. **Køb én vare selv** med MobilePay og én med kort. Tjek ordrenummer, kvittering og ordren under Payments.
+
+Adressen på betalingssiden viser, hvilken nøgle der bruges: `cs_test_` er test, `cs_live_` er rigtige penge.
+
 ## Når du ændrer priser eller produkter
-Ret både `const P` i `index.html` **og** `PRODUCTS` øverst i `worker.js`, og deploy workeren igen. Det samme gælder fragtpriserne.
+Ret dem på qalam.dk/admin. Workeren henter selv priserne fra `data/products.json`.
+Kun fragtpriserne står to steder: `const FREE = ...` i `index.html` og øverst i `worker.js`.

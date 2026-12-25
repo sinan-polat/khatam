@@ -23,6 +23,7 @@
 <meta name="twitter:title" content="Ramadan-pyntkasse: dørskilt og ophæng i sort og guld – 299 kr | QALAM">
 <meta name="twitter:description" content="Ramadan-pyntkasse i sort og guld. 299 kr. Kontrolleret i hånden. Gratis pakkeshop fra 349 kr.">
 <meta name="twitter:image" content="https://qalam.dk/img/og/pyntkasse.jpg">
+<link rel="preload" as="image" href="img/p/pyntkasse-sol.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Ramadan-pyntkasse رمضان كريم","description":"Alt til at pynte op til Ramadan i én kasse: et dørskilt med Ramadan Kareem og ni dele til ophæng – måner, stjerner og små lanterner. Dørskilt med Ramadan Kareem på arabisk og dansk, 176 × 176 mm, med hul til ophæng. Ophæng: 2 måner, 5 stjerner og 2 mini-lanterner med huller til snor. Sort med hævet guld. Til brug inde.","image":["https://qalam.dk/img/p/pyntkasse-sol.webp"],"brand":{"@type":"Brand","name":"QALAM"},"sku":"pyntkasse","offers":{"@type":"Offer","price":"299","priceCurrency":"DKK","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":"https://qalam.dk/p/pyntkasse.html","seller":{"@type":"Organization","name":"QALAM","url":"https://qalam.dk/"},"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"45","currency":"DKK"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"DK"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":3,"unitCode":"DAY"}}},"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"DK","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":14,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnShippingFees","merchantReturnLink":"https://qalam.dk/levering-og-faq.html"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"QALAM","item":"https://qalam.dk/"},{"@type":"ListItem","position":2,"name":"Ramadan-pyntkasse","item":"https://qalam.dk/p/pyntkasse.html"}]}</script>
 <!--/seo-->
@@ -607,7 +608,7 @@ img,svg,video{max-width:100%}
 .sec-t{display:inline-flex;align-items:center;gap:7px}
 .pays{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .pay{font-style:normal;font-size:11.5px;font-weight:600;line-height:1;padding:6px 9px;border-radius:6px;background:#fff;border:1px solid var(--line);color:#1a1a1a;white-space:nowrap}
-.pay-mobilepay{background:#5A78FF;border-color:#5A78FF;color:#fff}
+.pay-mobilepay,.pay-vipps{background:#5A78FF;border-color:#5A78FF;color:#fff}
 .pay-visa{color:#1A1F71}.pay-mastercard{color:#C2410C}
 .pay-applepay,.pay-googlepay{background:#111;border-color:#111;color:#fff}
 footer .pay{border-color:transparent}
@@ -1198,6 +1199,26 @@ body .hero .wrap .ctas{margin-top:0!important}
 @media(min-width:901px){.shelfPreview #signPrev{display:none}}
 .bmPhoto{position:relative;width:100%;aspect-ratio:1;background:center/cover url(img/p/bogmaerker-sol.webp)}
 .bmPhoto span{position:absolute;inset:0;background:inherit;filter:grayscale(1) brightness(1.45) contrast(.48)}
+
+/* ---------- rettelser 25. december 2026 ---------- */
+/* Chrome viser ikke et inline-element, der afdækkes med clip-path. Derfor skal hovedbilledet være en blok. */
+.hero picture{display:block}
+/* Koranvers i en skrift, der er lavet til mushaf-tekst. Cairo mangler stopmærket ۚ */
+@font-face{font-family:"Amiri Quran";src:url(fonts/AmiriQuran.woff2) format("woff2");font-display:swap}
+.story .ayah{font-family:"Amiri Quran",var(--ar);font-weight:400;font-size:31px;line-height:2;padding-top:.35em;margin-bottom:14px!important}
+/* ū, ā, ḥ osv. manglede i skrifterne og blev vist i en anden skrift */
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/CormorantGaramond-500-ext.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+100-17F,U+1E00-1EFF,U+2BE-2BF}
+@font-face{font-family:Inter;src:url(fonts/Inter-400-ext.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+100-17F,U+1E00-1EFF,U+2BE-2BF}
+@font-face{font-family:Inter;src:url(fonts/Inter-500-ext.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+100-17F,U+1E00-1EFF,U+2BE-2BF}
+/* Bunden af siden skal ikke blinke frem, før indholdet er klar */
+#app:empty{min-height:100vh}
+/* Kassen */
+.sum-m summary{padding-left:var(--s3)!important}
+.pay-err{color:var(--err);font-size:14px;line-height:1.45;text-align:center;margin:0 0 var(--s2)}
+/* Lukket menu må ikke kunne nås med tastatur */
+.mnav{visibility:hidden;transition:opacity .25s,visibility 0s .3s}.mnav.on{visibility:visible;transition:opacity .25s}
+/* Tydeligere tal */
+.craft i{color:var(--q-guldtekst)}
 </style></head>
 <body>
 <a class="skip" href="#app">Spring til indhold</a>
@@ -1230,7 +1251,7 @@ body .hero .wrap .ctas{margin-top:0!important}
     <div><h4>Hjælp</h4><a href="levering-og-faq.html">Levering &amp; FAQ</a><a href="#/info#retur">Returret</a><a href="#/info#kontakt">Kontakt</a></div>
     <div><h4>Info</h4><a href="#/info#handel">Handelsbetingelser</a><a href="#/info#privat">Privatlivspolitik</a><a href="#" id="cookieLink">Cookie-indstillinger</a></div>
   </div>
-  <div class="bottom"><span>© 2026 QALAM · CVR 43925474 · <a href="mailto:hej@qalam.dk">hej@qalam.dk</a></span><span class="secure" data-secure></span></div>
+  <div class="bottom"><span>© <span id="yr">2026</span> QALAM · CVR 43925474 · <a href="mailto:ordre@qalam.dk">ordre@qalam.dk</a></span><span class="secure" data-secure></span></div>
 </div></footer>
 
 <nav class="tabbar" aria-label="Genveje">
@@ -1250,7 +1271,7 @@ body .hero .wrap .ctas{margin-top:0!important}
 <script>
 /* ================= data ================= */
 const SITE_URL = 'https://qalam.dk/';
-const CONTACT_EMAIL = 'hej@qalam.dk';
+const CONTACT_EMAIL = 'ordre@qalam.dk';
 /* Kundeanmeldelser: tilføj rigtige anmeldelser her, så vises de på forsiden.
    Eksempel: {navn:'Amina', by:'Aarhus', produkt:'Maktaba', stjerner:5, tekst:'…'}  – brug kun rigtige kunder med deres tilladelse. */
 const REVIEWS = [];
@@ -1294,10 +1315,15 @@ const ICON = {
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   chat:'<path d="M4 5h16v11H8l-4 4z"/>', shield:'<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/>'};
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-const PAYS = ['MobilePay','Visa','Mastercard','Apple Pay','Google Pay'];
+/* MobilePay hedder Vipps fra 12. januar 2027 */
+const WALLET = Date.now() >= Date.parse('2027-01-12T00:00:00+01:00') ? 'Vipps' : 'MobilePay';
+const PAYS = [WALLET,'Visa','Mastercard','Apple Pay','Google Pay'];
 const payBadges = () => `<span class="pays" aria-label="Betal med ${PAYS.join(', ')}">${PAYS.map(x=>`<i class="pay pay-${x.toLowerCase().replace(' ','')}">${x}</i>`).join('')}</span>`;
 const secureLine = () => `<span class="sec-t">${ico('lock')}<span>Sikker betaling via Stripe</span></span>${payBadges()}`;
-function addWorkdays(d, n){ const x=new Date(d); while(n>0){ x.setDate(x.getDate()+1); const w=x.getDay(); if(w!==0 && w!==6) n--; } return x; }
+/* Helligdage på hverdage (måned-dag). Tilføj næste års påske, Kr. himmelfart og pinse, når de nærmer sig. */
+const HOLIDAYS = ['12-24','12-25','12-26','12-31','1-1','2027-3-25','2027-3-26','2027-3-29','2027-5-6','2027-5-17'];
+const isHoliday = x => { const md=(x.getMonth()+1)+'-'+x.getDate(); return HOLIDAYS.includes(md) || HOLIDAYS.includes(x.getFullYear()+'-'+md); };
+function addWorkdays(d, n){ const x=new Date(d); while(n>0){ x.setDate(x.getDate()+1); const w=x.getDay(); if(w!==0 && w!==6 && !isHoliday(x)) n--; } return x; }
 function eta(){ const a = addWorkdays(new Date(), 4), b = addWorkdays(new Date(), 8);
   const D=['søn','man','tir','ons','tor','fre','lør'], M=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
   return `${D[a.getDay()]}. ${a.getDate()}.${a.getMonth()===b.getMonth()?'':' '+M[a.getMonth()]+'.'} – ${D[b.getDay()]}. ${b.getDate()}. ${M[b.getMonth()]}.`; }
@@ -1365,7 +1391,7 @@ function itemMeta(i){ const p=byId(i.id);
   return [colorOf(p,i), sizeMeta(i)].filter(Boolean).join(' · '); }
 function addItem(item){
   item.key = keyOf(item); const same = cart.find(i=>i.key===item.key);
-  if(same) same.qty += item.qty; else cart.push(item);
+  if(same){ if(same.qty+item.qty>20) toast('Du kan højst bestille 20 af samme vare.'); same.qty = Math.min(20, same.qty+item.qty); } else cart.push(item);
   save(); badge(true); track('Læg i kurven', {produkt:item.id}); openDrawer();
 }
 function badge(bump){ const n=totals().count; $$('.count').forEach(c=>{ c.textContent=n; c.dataset.n=n; if(bump){ c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); } }); }
@@ -1440,7 +1466,7 @@ const FAQ = [
   ['Bliver varerne tjekket, før de sendes?','Ja. Hver ordre bliver kontrolleret i hånden: at det er de rigtige emner og størrelser, at skrift og guldkant står skarpt, og at lys og batteri virker. Først derefter pakkes og sendes den.'],
   ['Kan jeg returnere?','Ja. Du har 14 dages returret på alle varer. Er der fejl i en vare, laver vi den om eller giver pengene tilbage.'],
   ['Hvad er de lavet af?','De er 3D-printet i sort med guld. De er lavet til brug inde og tåler ikke direkte sol eller varme over ca. 50 °C. Aftørres med en tør eller let fugtig klud.'],
-  ['Hvordan betaler jeg?','Du betaler sikkert hos Stripe med MobilePay, kort, Apple Pay eller Google Pay. Vi ser aldrig dine kortoplysninger.'],
+  ['Hvordan betaler jeg?',`Du betaler sikkert hos Stripe med ${WALLET}, kort, Apple Pay eller Google Pay. Vi ser aldrig dine kortoplysninger.`],
 ];
 const faqHtml = () => FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 const trustHtml = () => `<div class="trust">
@@ -1448,7 +1474,7 @@ const trustHtml = () => `<div class="trust">
   <div>${ico('truck')}<div><b>Fri fragt fra ${FREE} kr</b><span>Afsendes inden for 3–5 hverdage</span></div></div>
   <div>${ico('shield')}<div><b>Kontrolleret før afsendelse</b><span>Hver vare tjekkes i hånden</span></div></div>
   <div>${ico('back')}<div><b>14 dages returret</b><span>Er noget galt, laver vi det om</span></div></div>
-  <div>${ico('lock')}<div><b>Sikker betaling</b><span>MobilePay, kort, Apple Pay og Google Pay</span></div></div></div>`;
+  <div>${ico('lock')}<div><b>Sikker betaling</b><span>${WALLET}, kort, Apple Pay og Google Pay</span></div></div></div>`;
 
 const ORN = `<div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 100 100">${SEAL}</svg><i></i></div>`;
 function viewHome(){
@@ -1715,10 +1741,10 @@ function viewCheckout(){
       ${f('name','Fulde navn','autocomplete="name"')}
       ${f('addr','Adresse','autocomplete="street-address" placeholder="Vej og husnummer"')}
       <div class="two zip">${f('zip','Postnr.','inputmode="numeric" autocomplete="postal-code" maxlength="4"')}${f('city','By','autocomplete="address-level2"')}</div>
-      <div class="radio ${c.ship!=='home'?'on':''}" data-ship="pakkeshop"><span class="dot"></span><span class="rt"><b>PostNord pakkeshop</b><small>Sendes til pakkeshoppen nærmest din adresse</small></span><span class="rp">${t.free?'Gratis':kr(SHIP_PS)}</span></div>
-      <div class="radio ${c.ship==='home'?'on':''}" data-ship="home"><span class="dot"></span><span class="rt"><b>Levering til døren</b><small>PostNord</small></span><span class="rp">${kr(t.free?HOME_UPGRADE:SHIP_HOME)}</span></div>
+      <div role="radiogroup" aria-label="Vælg levering"><div class="radio ${c.ship!=='home'?'on':''}" role="radio" tabindex="${c.ship!=='home'?0:-1}" aria-checked="${c.ship!=='home'}" data-ship="pakkeshop"><span class="dot"></span><span class="rt"><b>PostNord pakkeshop</b><small>Sendes til pakkeshoppen nærmest din adresse</small></span><span class="rp">${t.free?'Gratis':kr(SHIP_PS)}</span></div>
+      <div class="radio ${c.ship==='home'?'on':''}" role="radio" tabindex="${c.ship==='home'?0:-1}" aria-checked="${c.ship==='home'}" data-ship="home"><span class="dot"></span><span class="rt"><b>Levering til døren</b><small>PostNord</small></span><span class="rp">${kr(t.free?HOME_UPGRADE:SHIP_HOME)}</span></div></div>
       <p class="muted" style="font-size:13.5px;margin-top:4px">Forventet levering ${eta()}</p>
-      <details style="margin-top:12px"><summary class="link" style="cursor:pointer;font-size:14px">Tilføj en besked (valgfrit)</summary><textarea class="input" id="note" rows="3" style="margin-top:10px">${esc(c.note)}</textarea></details>
+      <details style="margin-top:12px" ${c.note?'open':''}><summary class="link" style="cursor:pointer;font-size:14px">Tilføj en besked (valgfrit)</summary><textarea class="input" id="note" rows="3" style="margin-top:10px">${esc(c.note)}</textarea></details>
     </div>
     <div class="paybar"><button class="btn btn-dark btn-block" id="payBtn" ${location.protocol==='file:'?'disabled':''} style="min-height:58px;margin-top:20px;font-size:16px">${location.protocol==='file:'?'Forhåndsvisning · betaling slået fra':'Gå til betaling'} · ${kr(t.total)}</button>
     <div class="secure">${secureLine()}</div></div>
@@ -1727,30 +1753,40 @@ function viewCheckout(){
   <aside><div class="sum"><h2>Din ordre</h2>${sumItems()}${sumTotals(t)}</div></aside></div></div>`;
 }
 const MSG = {email:'Skriv en gyldig e-mail, fx navn@mail.dk.', phone:'Skriv dit mobilnummer.', name:'Skriv dit navn.', addr:'Skriv vej og husnummer.', zip:'Postnummeret skal være 4 cifre.', city:'Skriv din by.'};
+/* Postnummer → by. Listen ligger på siden selv (data/postnumre.json), så den virker uden andre tjenester. */
+let ZIPS = null, autoCity = '';
+const loadZips = () => ZIPS || (ZIPS = fetch('data/postnumre.json').then(r=>r.ok?r.json():[]).catch(()=>{ ZIPS=null; return []; }));
+function fillCity(z){ if(!/^\d{4}$/.test(z)) return; loadZips().then(l => { const n=(l.find(([a,b])=>+z>=a && +z<=b)||[])[2], ci=$('#city');
+  if(!n || !ci || checkout.zip!==z || (checkout.city.trim() && checkout.city!==autoCity)) return;
+  autoCity=checkout.city=ci.value=n; ci.classList.remove('err'); ci.parentElement.querySelector('.err-msg')?.remove(); save(); }); }
 function bindCheckout(){
-  const app = $('#app');
+  const app = $('#app'); loadZips();
   app.oninput = e => { const id=e.target.id; if(id in checkout){ checkout[id]=e.target.value; e.target.classList.remove('err'); e.target.parentElement.querySelector('.err-msg')?.remove(); save(); }
-    if(id==='zip' && /^\d{4}$/.test(e.target.value) && !checkout.city.trim()) fetch('https://api.dataforsyningen.dk/postnumre/'+e.target.value).then(r=>r.ok?r.json():null).then(d=>{ if(d&&d.navn&&!checkout.city.trim()){ checkout.city=d.navn; const ci=$('#city'); ci.value=d.navn; ci.classList.remove('err'); ci.parentElement.querySelector('.err-msg')?.remove(); save(); } }).catch(()=>{}); };
+    if(id==='zip') fillCity(e.target.value); };
   app.onclick = e => {
-    const s = e.target.closest('[data-ship]'); if(s){ const y=scrollY; checkout.ship=s.dataset.ship; save(); app.innerHTML=viewCheckout(); bindCheckout(); scrollTo(0,y); return; }
+    const s = e.target.closest('[data-ship]'); if(s){ const y=scrollY; checkout.ship=s.dataset.ship; save(); app.innerHTML=viewCheckout(); bindCheckout(); scrollTo(0,y); $('.radio.on')?.focus({preventScroll:true}); return; }
     if(e.target.closest('#payBtn')){
-      const bad = Object.keys(MSG).filter(k => !checkout[k].trim() || (k==='email'&&!/^\S+@\S+\.\S+$/.test(checkout.email)) || (k==='zip'&&!/^\d{4}$/.test(checkout.zip)) || (k==='phone'&&checkout.phone.replace(/\D/g,'').length<8));
+      const bad = Object.keys(MSG).filter(k => !checkout[k].trim() || (k==='email'&&!/^\S+@\S+\.\S+$/.test(checkout.email)) || (k==='zip'&&!/^\d{4}$/.test(checkout.zip)) || (k==='addr'&&!/\d/.test(checkout.addr)) || (k==='phone'&&checkout.phone.replace(/\D/g,'').length<8));
       $$('.err-msg').forEach(x=>x.remove());
       if(bad.length){ bad.forEach(k=>{ const el=$('#'+k); el.classList.add('err'); el.insertAdjacentHTML('afterend', `<span class="err-msg">${MSG[k]}</span>`); }); const f=$('#'+bad[0]); f.focus({preventScroll:true}); goTo(f.closest('.field'),'center'); return; }
       pay();
     }
   };
 }
+addEventListener('keydown', e => { const s=e.target.closest?.('[data-ship]'); if(!s || !/^(Arrow|Enter$| $)/.test(e.key)) return; e.preventDefault();
+  (e.key.startsWith('Arrow') ? $$('[data-ship]').find(x=>x!==s) : s).click(); });
+function payError(m){ $('.pay-err')?.remove(); $('#payBtn')?.insertAdjacentHTML('beforebegin', `<p class="pay-err" role="alert">${esc(m)}</p>`); }
 function pay(){
+  $('.pay-err')?.remove();
   const btn = $('#payBtn'), label = btn.textContent;
   if(!CHECKOUT_API){ finishOrder({no:'TEST-'+(100+Math.floor(Math.random()*900)), email:checkout.email}); location.hash='#/tak'; return; }
   btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Åbner sikker betaling …';
   store.set('qalam_pending', {items:JSON.parse(JSON.stringify(cart)), t:totals(), email:checkout.email});
-  const items = cart.map(i => ({id:i.id, qty:i.qty, size:i.size, subjects:i.subjects}));
+  const items = cart.map(i => ({id:i.id, qty:i.qty, size:i.size, color:i.color, subjects:i.subjects}));
   const [fname, ...rest] = checkout.name.trim().split(/\s+/);
   fetch(CHECKOUT_API + '/checkout', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({items, checkout:{...checkout, fname, lname:rest.join(' ')}})})
     .then(r=>r.json()).then(d=>{ if(!d.url) throw new Error(d.error||'Betalingen kunne ikke startes.'); track('Til betaling'); location.href=d.url; })
-    .catch(err=>{ btn.disabled=false; btn.textContent=label; toast((err&&err.message)||'Betalingen kunne ikke startes. Prøv igen.'); });
+    .catch(err=>{ btn.disabled=false; btn.textContent=label; payError(err instanceof TypeError || err instanceof SyntaxError ? 'Vi fik ikke forbindelse til betalingen. Tjek dit internet, og prøv igen.' : (err&&err.message)||'Betalingen kunne ikke startes. Prøv igen.'); });
 }
 function finishOrder(info){
   const pend = store.get('qalam_pending', null);
@@ -1792,7 +1828,7 @@ function viewInfo(){
 
     <section id="forloeb"><h2>Sådan foregår det</h2>
       <ol class="steps">
-        <li><i>1</i><div><b>Du bestiller</b><span>Betal sikkert med MobilePay eller kort.</span></div></li>
+        <li><i>1</i><div><b>Du bestiller</b><span>Betal sikkert med ${WALLET} eller kort.</span></div></li>
         <li><i>2</i><div><b>Vi printer din ordre</b><span>Lavet efter bestilling i sort og guld.</span></div></li>
         <li><i>3</i><div><b>Vi kontrollerer hver vare</b><span>Rigtige emner, skarp skrift, lys og batteri virker.</span></div></li>
         <li><i>4</i><div><b>PostNord leverer</b><span>Du får besked, når pakken er på vej.</span></div></li>
@@ -1821,7 +1857,7 @@ function viewInfo(){
         <details id="handel"><summary>Handelsbetingelser</summary><div class="body">
     <p><b>Sælger:</b> ${BUSINESS.name}, CVR ${BUSINESS.cvr}, ${BUSINESS.city}, Danmark. E-mail: <a class="link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
     <p><b>Priser:</b> Alle priser er i danske kroner og er de endelige priser. ${BUSINESS.name} er ikke momsregistreret, så der lægges ikke moms oven i. Fragt vises i kurven og i kassen, før du betaler.</p>
-    <p><b>Bestilling og betaling:</b> Aftalen er indgået, når du har betalt. Du betaler sikkert via Stripe med MobilePay, kort, Apple Pay eller Google Pay. Beløbet trækkes ved bestillingen. Vi gemmer ikke dine kortoplysninger.</p>
+    <p><b>Bestilling og betaling:</b> Aftalen er indgået, når du har betalt. Du betaler sikkert via Stripe med ${WALLET}, kort, Apple Pay eller Google Pay. Beløbet trækkes ved bestillingen. Vi gemmer ikke dine kortoplysninger.</p>
     <p><b>Levering:</b> Vi sender med PostNord i Danmark inden for 3–5 hverdage efter bestillingen. PostNord leverer normalt på 1–3 hverdage.</p>
     <p><b>Fortrydelsesret:</b> Du kan fortryde dit køb inden for 14 dage efter, at du har modtaget varen. Skriv til os inden fristen, og send varen retur i samme stand senest 14 dage efter. Du betaler selv returfragten. Vi refunderer købsprisen inklusive den oprindelige standardfragt senest 14 dage efter, at vi har modtaget din besked, men vi kan vente, til vi har fået varen retur.</p>
     <p><b>Reklamation:</b> Du har 2 års reklamationsret efter købeloven. Er der fejl i en vare, laver vi den om eller refunderer den. Skriv til os med et billede af fejlen.</p>
@@ -1900,11 +1936,13 @@ function closeMenu(){ if($('#mnav').classList.contains('on')) document.documentE
 $('#burger').onclick = openMenu; $('#mnav').onclick = e => { if(e.target.id==='mnav' || e.target.closest('[data-close-menu]')) closeMenu(); };
 document.addEventListener('focusin', e => { if(e.target.matches('input,textarea')) document.body.classList.add('typing'); });
 document.addEventListener('focusout', () => setTimeout(()=>{ if(!document.activeElement?.matches('input,textarea')) document.body.classList.remove('typing'); }, 50));
-$$('.seal-svg').forEach(s=>s.innerHTML=SEAL); $$('[data-secure]').forEach(s=>s.innerHTML=secureLine());
-if(RAMADAN_DEADLINE - Date.now() <= 0) $('#announce').innerHTML = 'Fri fragt til pakkeshop fra 349 kr. · Sendes inden for 3–5 hverdage';
+$('#yr').textContent = new Date().getFullYear(); $$('.seal-svg').forEach(s=>s.innerHTML=SEAL); $$('[data-secure]').forEach(s=>s.innerHTML=secureLine());
+if(RAMADAN_DEADLINE - Date.now() <= 0) $('#announce').innerHTML = 'Sendes inden for 3–5 hverdage<span class="more"><span class="sep">·</span>Fri fragt til pakkeshop fra 349 kr.</span>';
 $('#cookieLink').addEventListener('click', e => { e.preventDefault(); consentBanner(true); });
 setTimeout(()=>consentBanner(false), 800);
 addEventListener('hashchange', route);
+/* Tilbage fra betalingssiden: browseren viser siden, som den blev forladt, med låst knap. Tegn kassen igen. */
+addEventListener('pageshow', e => { if(e.persisted && location.hash.startsWith('#/kasse')) route(); });
 badge(); route();
 /* ================= QALAM v3: bevægelse ================= */
 (() => {
@@ -1930,7 +1968,7 @@ badge(); route();
   /* 2. Topbjælken som rolig ticker */
   const ann = document.getElementById('announce');
   if(ann && !reduce){
-    const parts = [ann.querySelector('b')?.textContent.trim() + ' · ' + [...ann.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' '),
+    const parts = [[ann.querySelector('b')?.textContent.trim(), [...ann.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ')].filter(Boolean).join(' · '),
       'Printet på bestilling i Danmark', 'Fri fragt fra 349 kr', '14 dages returret'].filter(s => s && s.replace(/[·\s]/g,''));
     const row = parts.map(t => `<span>${t}</span>`).join('');
     ann.innerHTML = `<div class="tick" aria-hidden="true">${row}${row}</div><span class="sr">${parts.join('. ')}</span>`;

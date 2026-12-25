@@ -85,9 +85,9 @@ async function createCheckout(req, env) {
   const free = goods >= FREE, home = c.ship === 'home';
   const ship = home ? (free ? HOME_UPGRADE : SHIP_HOME) : (free ? 0 : SHIP_PS);
   const site = (env.SITE_URL || 'https://qalam.dk').replace(/\/$/, '');
-  // short, readable order number: day + month + 3 digits, e.g. 2711-482
+  // short, readable order number: day + month + 4 digits, e.g. 2711-4826
   const dm = new Intl.DateTimeFormat('da-DK', { timeZone: 'Europe/Copenhagen', day: '2-digit', month: '2-digit' }).formatToParts(new Date());
-  const order = dm.find(p => p.type === 'day').value + dm.find(p => p.type === 'month').value + '-' + (100 + Math.floor(Math.random() * 900));
+  const order = dm.find(p => p.type === 'day').value + dm.find(p => p.type === 'month').value + '-' + (1000 + crypto.getRandomValues(new Uint32Array(1))[0] % 9000);
   const email = clean(c.email, 120), phone = clean(c.phone, 20);
   const name = clean(`${c.fname || ''} ${c.lname || ''}`, 80);
 
@@ -106,7 +106,10 @@ async function createCheckout(req, env) {
     mode: 'payment', locale: 'da', client_reference_id: order,
     customer_email: /^\S+@\S+\.\S+$/.test(email) ? email : undefined,
     line_items, metadata,
-    payment_intent_data: { description: `QALAM ordre ${order}`, metadata,
+    // altid i kroner – uden dette viser Stripe udenlandsk valuta til kunder på udenlandsk net
+    adaptive_pricing: { enabled: 'false' },
+    // receipt_email: kunden får altid en kvittering på mail, uanset indstillingen i Stripe
+    payment_intent_data: { description: `QALAM ordre ${order}`, metadata, receipt_email: /^\S+@\S+\.\S+$/.test(email) ? email : undefined,
       shipping: c.addr ? { name: name || 'Kunde', phone, address: { line1: clean(c.addr, 120), postal_code: clean(c.zip, 4), city: clean(c.city, 60), country: 'DK' } } : undefined },
     success_url: `${site}/#/tak?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${site}/#/kasse`,

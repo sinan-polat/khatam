@@ -37,7 +37,7 @@ export function build({ html, data, ogKeys = [], today = new Date().toISOString(
   if (!html.includes('<!--seo-->') || !html.includes('<!--/seo-->')) throw new Error('index.html mangler <!--seo--> ... <!--/seo-->');
   const out = { 'index.html': html };
 
-  function page({ file, boot, title, desc, img, ld, depth, alt, type }) {
+  function page({ file, boot, title, desc, img, ld, depth, alt, type, preload }) {
     const url = SITE + file;
     const head = `<!--seo-->
 ${depth ? '<base href="../">\n' : ''}<script>window.QALAM_BOOT = ${JSON.stringify(boot)};</script>
@@ -58,7 +58,7 @@ ${depth ? '<base href="../">\n' : ''}<script>window.QALAM_BOOT = ${JSON.stringif
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${img}">
-${ld ? [].concat(ld).map(v => `<script type="application/ld+json">${js(v)}</script>\n`).join('') : ''}<!--/seo-->`;
+${preload ? `<link rel="preload" as="image" href="${preload}" fetchpriority="high">\n` : ''}${ld ? [].concat(ld).map(v => `<script type="application/ld+json">${js(v)}</script>\n`).join('') : ''}<!--/seo-->`;
     out[file] = html.replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, () => head);
     return url;
   }
@@ -96,7 +96,7 @@ ${ld ? [].concat(ld).map(v => `<script type="application/ld+json">${js(v)}</scri
     }
     const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'QALAM', item: SITE }, { '@type': 'ListItem', position: 2, name: p.name, item: url }] };
-    urls.push(page({ file, depth: 1, boot: `/p/${p.id}`, img: og(p.id), alt: name, type: 'product', title: `${p.seo || name} | QALAM`, desc, ld: [ld, crumbs] }));
+    urls.push(page({ file, depth: 1, boot: `/p/${p.id}`, img: og(p.id), alt: name, type: 'product', preload: p.pick ? '' : imgPath(p.imgs[0]), title: `${p.seo || name} | QALAM`, desc, ld: [ld, crumbs] }));
     const variants = p.sizes ? p.sizes.map(s => ({ id: `${p.id}-${s.id}`, title: `${p.name} – ${s.label}`, price: s.price, size: s.label, group: p.id }))
       : [{ id: p.id, title: name, price: p.price }];
     for (const v of variants) feed.push({ ...v, desc: full, link: v.group ? url+"?variant="+encodeURIComponent(v.id.slice(p.id.length+1)) : url, images });
