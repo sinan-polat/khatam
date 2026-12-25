@@ -22,15 +22,12 @@ Stripe Checkout-side. Kunden betaler hos Stripe og kommer tilbage til `qalam.dk/
 Brug først `sk_test_`-nøglen. Betal med testkortet `4242 4242 4242 4242`, en dato i fremtiden og en vilkårlig CVC.
 Ordren dukker op i Stripe under **Payments** (husk "Test mode"). Ordrenummer, navne, farver, adresse, telefon og besked står under **Metadata**.
 
-## Når butikken skal tage imod rigtige betalinger
-Gjort 25. december 2026: Google Pay er slået til, Klarna er slået fra, og butikken hedder QALAM i Stripe. Betalingssiden viser logo og
-farver, som styres af `BRAND` øverst i `worker.js`.
+## Status: butikken tager rigtige betalinger
+Sat i gang 25. december 2026 og prøvet samme aften med et rigtigt køb på 5 kr. (ordre 2512-3302). Google Pay er slået til, Klarna er
+slået fra, og butikken hedder QALAM i Stripe. Betalingssiden viser logo og farver, som styres af `BRAND` øverst i `worker.js`.
 
-1. **Den rigtige nøgle:** Stripe → sørg for at være ude af sandkassen → Developers → API keys → Secret key (`sk_live_...`).
-   Cloudflare → qalam-checkout → **Settings → Variables and Secrets** → ret `STRIPE_SECRET_KEY` → **Deploy**.
-2. **Test med 5 kr:** Åbn `qalam.dk/#/test` på telefonen. Den lægger en testvare til 5 kr uden fragt i kurven. Betal, og tjek
-   ordrenummer, kvittering og ordren under Payments.
-   Testvaren vises ingen steder i butikken. Slet alt med "testvare" i `index.html` og `worker.js`, når du er færdig.
+Skal nøglen skiftes en dag: Stripe → API keys → **Create a secret key** → Building your own integration → skabelonen **One-time payments**.
+Cloudflare → qalam-checkout → **Settings → Variables and Secrets → Edit** → ret `STRIPE_SECRET_KEY` → **Deploy**.
 
 ## MobilePay (venter)
 MobilePay koster 35 kr. om måneden plus 1,5 % + 2,80 kr. pr. betaling. Når du vil have det:

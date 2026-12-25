@@ -15,8 +15,6 @@
 // Workeren stoler aldrig på priser fra browseren. Fragt står her:
 const FREE = 349, SHIP_PS = 45, SHIP_HOME = 59, HOME_UPGRADE = 15;
 const MIN_PRICE = 10; // sikkerhedsnet: varer under 10 kr afvises (beskytter mod en fejl eller et hack i produktfilen)
-// Testvare til 5 kr uden fragt. Kan kun bestilles via qalam.dk/#/test. Slet alt med "testvare" her og i index.html for at fjerne den igen.
-const TESTVARE = { id: 'testvare', name: 'Testvare', type: 'Kun til test af betaling. Der bliver ikke sendt noget.', price: 5 };
 // Sådan ser Stripes betalingsside ud: QALAMs navn, logo og farver
 const BRAND = { display_name: 'QALAM', background_color: '#F7F4EE', button_color: '#1F4A3D', border_style: 'rounded', font_family: 'inter',
   icon: { type: 'url', url: 'https://qalam.dk/icons/icon-512.png' } };
@@ -30,14 +28,14 @@ async function catalog(env) {
   const res = await fetch(`${site}/data/products.json`, { cf: { cacheTtl: 60 } });
   if (!res.ok) { if (CATALOG) return CATALOG; throw new Error('Butikken kan ikke hente priserne lige nu. Prøv igen om lidt.'); }
   const data = await res.json();
-  CATALOG = Object.fromEntries((data.products || []).filter(p => !p.hidden).map(p => [p.id, p])); CATALOG.testvare = TESTVARE; CATALOG_AT = Date.now();
+  CATALOG = Object.fromEntries((data.products || []).filter(p => !p.hidden).map(p => [p.id, p])); CATALOG_AT = Date.now();
   return CATALOG;
 }
 
 const clean = (s, n = 40) => String(s ?? '').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, n);
 const sizeOf = (p, it) => (p.sizes || []).find(s => s.id === it.size);
 const price = (P, it) => { const p = P[it.id]; return p.sizes ? sizeOf(p, it).price : p.price; };
-const title = (P, it) => { const p = P[it.id]; if (it.id === 'testvare') return p.name; return p.sizes ? `${p.name} – ${sizeOf(p, it).label}` : `${p.name}${p.type ? ' – ' + p.type : ''}`; };
+const title = (P, it) => { const p = P[it.id]; return p.sizes ? `${p.name} – ${sizeOf(p, it).label}` : `${p.name}${p.type ? ' – ' + p.type : ''}`; };
 function describe(P, it) {
   const p = P[it.id], parts = [];
   if (it.subjects) parts.push('Emner: ' + it.subjects.map(k => SUBJECTS[k]).join(', '));
@@ -58,7 +56,7 @@ function readItems(P, raw) {
       if (s.length !== p.pick) throw new Error(p.pick === 1 ? 'Vælg et emne.' : `Vælg ${p.pick} emner.`);
       it.subjects = s;
     }
-    if (!(price(P, it) >= MIN_PRICE) && it.id !== 'testvare') throw new Error('Prisen på en vare ser forkert ud. Skriv til os.');
+    if (!(price(P, it) >= MIN_PRICE)) throw new Error('Prisen på en vare ser forkert ud. Skriv til os.');
     return it;
   });
 }
@@ -87,9 +85,8 @@ async function createCheckout(req, env) {
   const P = await catalog(env);
   const items = readItems(P, raw);
   const goods = items.reduce((a, it) => a + price(P, it) * it.qty, 0);
-  const test = items.every(it => it.id === 'testvare');
   const free = goods >= FREE, home = c.ship === 'home';
-  const ship = test ? 0 : home ? (free ? HOME_UPGRADE : SHIP_HOME) : (free ? 0 : SHIP_PS);
+  const ship = home ? (free ? HOME_UPGRADE : SHIP_HOME) : (free ? 0 : SHIP_PS);
   const site = (env.SITE_URL || 'https://qalam.dk').replace(/\/$/, '');
   // short, readable order number: day + month + 4 digits, e.g. 2711-4826
   const dm = new Intl.DateTimeFormat('da-DK', { timeZone: 'Europe/Copenhagen', day: '2-digit', month: '2-digit' }).formatToParts(new Date());
@@ -105,7 +102,7 @@ async function createCheckout(req, env) {
   if (ship) line_items.push({ quantity: 1, price_data: { currency: 'dkk', unit_amount: ship * 100,
     product_data: { name: home ? 'Levering til døren (PostNord)' : 'Levering til PostNord pakkeshop' } } });
 
-  const metadata = { ordre: order, levering: test ? 'TEST – skal ikke sendes' : home ? 'Til døren' : 'Pakkeshop', telefon: phone, besked: clean(c.note, 480) };
+  const metadata = { ordre: order, levering: home ? 'Til døren' : 'Pakkeshop', telefon: phone, besked: clean(c.note, 480) };
   items.forEach((it, i) => { metadata[`vare_${i + 1}`] = `${it.qty} × ${title(P, it)}: ${describe(P, it)}`.slice(0, 480); });
 
   const params = {
