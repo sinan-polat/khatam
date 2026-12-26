@@ -511,6 +511,17 @@ footer .secure{color:#C9C2B3;margin:0}footer .secure svg{color:#9fd0b2}
 .contact{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--green);color:#fff;border-radius:var(--r);padding:22px;margin-top:30px}
 .contact p{color:#D8D2C4!important;margin:0!important}.contact .btn{background:#fff;color:var(--ink)}.contact .btn svg{width:18px;height:18px}
 .legal details .body p{font-size:14px}
+.hint{color:var(--muted);font-size:13px;line-height:1.45}
+.fort{max-width:1000px}.fort-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:48px;align-items:start}
+.fort .box{margin-top:0}.fort .btn-block{margin-top:6px}.fort .fort-g h2{margin-top:0!important}
+.fort .fine{font-size:var(--q-caption)!important;margin:16px 0 0!important}
+.info .contact h2{margin:0 0 6px!important}a[href^="tel:"]{white-space:nowrap}
+.steps.one{grid-template-columns:1fr}.steps.one li{flex-direction:row;gap:14px}.steps.one i{flex:none}
+.regret-row{display:flex;align-items:center;gap:18px;margin-top:16px}.regret-row .fine{margin:0}
+.thanks .regret{margin-top:14px;font-size:14px;color:var(--muted)}
+.maker{margin-top:14px;overflow-wrap:anywhere}
+.eu{display:block;max-width:420px;margin-top:14px;border:1px solid var(--line)}.eu img{display:block;width:100%;height:auto}
+@media (max-width:900px){.fort-g{grid-template-columns:1fr;gap:0}.fort .fort-g h2{margin-top:var(--s5)!important}.regret-row{flex-direction:column;align-items:stretch;gap:10px}}
 @media (max-width:900px){
   .jump{top:54px;margin:0 -18px 6px;padding:10px 18px}
   .ship,.icards{grid-template-columns:1fr}
@@ -1247,8 +1258,8 @@ body .hero .wrap .ctas{margin-top:0!important}
     <div><a href="#/" class="logo"><svg viewBox="0 0 100 100" class="seal-svg"></svg><span>QALAM</span></a>
       <p class="about">Qalam betyder pen. Arabisk kalligrafi og Ramadan-pynt i sort og guld, printet efter bestilling i Danmark.</p></div>
     <div><h4>Shop</h4><a href="p/pyntkasse.html">Ramadan-pynt</a><a href="p/bordkasse.html">Bordpynt</a><a href="p/lanterne.html">Lanterner</a><a href="p/hyldeskilt.html">Hyldeskilte</a><a href="p/qibla.html">Qibla-markør</a><a href="p/bogmaerker.html">Bogmærker</a></div>
-    <div><h4>Hjælp</h4><a href="levering-og-faq.html">Levering &amp; FAQ</a><a href="#/info#retur">Returret</a><a href="#/info#kontakt">Kontakt</a></div>
-    <div><h4>Info</h4><a href="#/info#handel">Handelsbetingelser</a><a href="#/info#privat">Privatlivspolitik</a><a href="#" id="cookieLink">Cookie-indstillinger</a></div>
+    <div><h4>Hjælp</h4><a href="levering-og-faq.html">Levering &amp; FAQ</a><a href="#/info#retur">Returret</a><a href="#/fortryd">Fortryd aftale</a><a href="#/info#kontakt">Kontakt</a></div>
+    <div><h4>Info</h4><a href="#/info#handel">Handelsbetingelser</a><a href="#/info#reklamation">Reklamationsret</a><a href="#/info#privat">Privatlivspolitik</a><a href="#" id="cookieLink">Cookie-indstillinger</a></div>
   </div>
   <div class="bottom"><span>© <span id="yr">2026</span> QALAM · CVR 43925474 · <a href="mailto:ordre@qalam.dk">ordre@qalam.dk</a></span><span class="secure" data-secure></span></div>
 </div></footer>
@@ -1277,7 +1288,16 @@ const REVIEWS = [];
 /* Nyhedsbrev (Brevo): indsæt formularens adresse fra Brevo → Contacts → Forms → Share → "Embed" (action="https://…sibforms.com/serve/…").
    Tom = tilmeldingen vises ikke. */
 const NEWSLETTER_URL = '';
-const BUSINESS = {name:'QALAM', cvr:'43925474', city:'Egedalsvænge, 2980 Kokkedal'};
+/* Butikkens oplysninger. Adressen vises kun i betingelser og producentoplysninger. De samme oplysninger står i BUTIK i stripe-worker/worker.js (ordremails). */
+const BUSINESS = {name:'QALAM', cvr:'43925474', address:'Egedalsvænge 50, 2980 Kokkedal', phone:'50 58 42 45'};
+const telLink = `<a class="link" href="tel:+45${BUSINESS.phone.replace(/ /g,'')}">${BUSINESS.phone}</a>`, mailLink = `<a class="link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
+/* Sikkerhed på varesiden: de fælles linjer gælder alle varer, de ekstra kun den enkelte vare (id fra data/products.json). */
+const SAFETY = ['Til pynt og brug inde. Det er ikke legetøj.', 'Hold varen væk fra direkte sol, varme over 50&nbsp;°C og levende lys.', 'Tør den af med en tør eller let fugtig klud.'];
+const SAFETY_EXTRA = {
+  lanterne:['Brug kun det LED-lys, der følger med. Sæt aldrig et levende lys i lanternen, for plasten kan brænde.', 'LED-lyset har et batteri. Hold det væk fra børn. Tror du, at et barn har slugt et batteri, så ring 112 med det samme.'],
+  pyntkasse:['Kassen har små dele, som et barn kan få galt i halsen. Hold dem væk fra børn under 3 år.', 'Hæng pynten op, så små børn ikke kan nå snorene.'],
+  bordkasse:['Kassen har små dele, som et barn kan få galt i halsen. Hold dem væk fra børn under 3 år.', 'Plasten er ikke godkendt til mad. Læg et stykke papir under dadlen.'],
+  bogmaerker:['Bogmærkerne er tynde og kan knække i små stykker. Hold dem væk fra børn under 3 år.']};
 /* Stripe checkout backend (Cloudflare Worker). Empty = a test dialog instead of real payment. */
 const CHECKOUT_API = location.protocol==='file:' ? '' : 'https://qalam-checkout.sinanp2020.workers.dev';
 const FREE = 349, SHIP_PS = 45, SHIP_HOME = 59, HOME_UPGRADE = 15;
@@ -1465,7 +1485,7 @@ const FAQ = [
   ['Hvad koster fragt?',`Levering til pakkeshop koster ${SHIP_PS} kr og er gratis, når du handler for ${FREE} kr eller mere. Levering til døren koster ${SHIP_HOME} kr, eller ${HOME_UPGRADE} kr når du har gratis fragt.`],
   ...(Date.now()<RAMADAN_DEADLINE ? [['Kan jeg nå at få det før Ramadan?','Ja, hvis du bestiller senest 25. januar 2027.']] : []),
   ['Bliver varerne tjekket, før de sendes?','Ja. Hver ordre bliver kontrolleret i hånden: at det er de rigtige emner og størrelser, at skrift og guldkant står skarpt, og at lys og batteri virker. Først derefter pakkes og sendes den.'],
-  ['Kan jeg returnere?','Ja. Du har 14 dages returret på alle varer. Er der fejl i en vare, laver vi den om eller giver pengene tilbage.'],
+  ['Kan jeg returnere?','Ja. Du har 14 dages returret på alle varer. Tryk på <a class="link" href="#/fortryd">Fortryd aftale</a>, som også står nederst på siden. Er der fejl i en vare, laver vi den om eller giver pengene tilbage.'],
   ['Hvad er de lavet af?','De er 3D-printet i sort med guld. De er lavet til brug inde og tåler ikke direkte sol eller varme over ca. 50 °C. Aftørres med en tør eller let fugtig klud.'],
   ['Hvordan betaler jeg?',`Du betaler sikkert hos Stripe med ${payWays('eller')}. Vi ser aldrig dine kortoplysninger.`],
 ];
@@ -1614,7 +1634,8 @@ function viewProduct(id, params){
         <div class="acc">
           <details open><summary>Detaljer</summary><div class="body"><p>${p.details}</p></div></details>
           <details><summary>Levering</summary><div class="body"><ul><li>Printes og sendes inden for 3–5 hverdage.</li><li>PostNord pakkeshop ${SHIP_PS} kr – gratis fra ${FREE} kr.</li><li>Levering til døren ${SHIP_HOME} kr (${HOME_UPGRADE} kr ved gratis fragt).</li></ul></div></details>
-          <details><summary>Returret</summary><div class="body"><p>Du har 14 dages returret. Skriv til ${CONTACT_EMAIL}, og send varen retur i samme stand. Er der fejl, laver vi den om eller refunderer den.</p></div></details>
+          <details><summary>Returret</summary><div class="body"><p>Du har 14 dages returret. Tryk på <a class="link" href="#/fortryd">Fortryd aftale</a>, og send varen retur. Du må gerne se på den og prøve den, som du ville i en butik. Er der fejl i varen, laver vi den om eller giver pengene tilbage.</p></div></details>
+          <details><summary>Producent og sikkerhed</summary><div class="body"><ul>${[...(SAFETY_EXTRA[id]||[]), ...SAFETY].map(x=>`<li>${x}</li>`).join('')}</ul><p class="maker"><b>Producent:</b> ${BUSINESS.name}, ${BUSINESS.address}, ${mailLink}<br><b>Varenummer:</b> <span id="sku">${id}</span><br><b>Materiale:</b> PLA-plast, 3D-printet i Danmark</p></div></details>
           <details><summary>Spørgsmål?</summary><div class="body"><p>Skriv til <a class="link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>. Vi svarer inden for én hverdag.</p></div></details>
         </div>
       </div>
@@ -1679,6 +1700,7 @@ function bindProduct(){
   const render = () => {
     const price = p.sizes ? p.sizes.find(s=>s.id===pv.size).price : p.price;
     $('#delivery').textContent=price*pv.qty>=FREE?'Fri fragt til pakkeshop':'Pakkeshop '+kr(SHIP_PS)+' · Fri fragt fra '+kr(FREE);
+    $('#sku').textContent = p.id + (p.sizes ? '-'+pv.size : '');
     $('#pPrice').textContent = kr(price*pv.qty); $('#bbPrice').textContent = kr(price*pv.qty); $('#qv').textContent = pv.qty;
     if(p.sizes){ const s=p.sizes.find(x=>x.id===pv.size); $('#pSave').innerHTML = s.compare ? ` <s>${kr(s.compare*pv.qty)}</s> <span class="save">Spar ${kr((s.compare-s.price)*pv.qty)}</span>` : '';
       $$('[data-size]').forEach(b=>{ const on=b.dataset.size===pv.size; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
@@ -1808,8 +1830,9 @@ function viewThanks(){
   return `<div class="wrap thanks"><svg viewBox="0 0 100 100">${SEAL}</svg>
     <h1>Tak for din bestilling</h1>
     ${o?`<p class="no">Ordrenummer <b>${esc(o.no)}</b></p>`:''}
-    <p class="t">Du får en kvittering på ${o&&o.email?esc(o.email):'din e-mail'}. Vi printer, kontrollerer og sender din ordre inden for 3–5 hverdage.</p>
-    <a href="#/" class="btn btn-dark">Tilbage til forsiden</a></div>`;
+    <p class="t">Du får en ordrebekræftelse på ${o&&o.email?esc(o.email):'din e-mail'}. Vi printer, kontrollerer og sender din ordre inden for 3–5 hverdage.</p>
+    <a href="#/" class="btn btn-dark">Tilbage til forsiden</a>
+    <a class="link regret" href="#/fortryd">Fortryd aftale</a></div>`;
 }
 function viewInfo(){
   const card = (icon, t, d) => `<div class="icard">${ico(icon)}<div><b>${t}</b><span>${d}</span></div></div>`;
@@ -1840,42 +1863,114 @@ function viewInfo(){
     <section id="retur"><h2>Returret</h2>
       <div class="icards">
         ${card('back','14 dages returret','På alle varer, fra du har modtaget dem.')}
-        ${card('chat','Skriv til os først',`<a class="link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> – send varen retur i samme stand.`)}
+        ${card('check','Fortryd her på siden','Tryk på knappen, og få straks en kvittering på mail.')}
         ${card('shield','Fejl laver vi om','Er noget galt, laver vi en ny eller giver pengene tilbage.')}
       </div>
-      <p class="fine">Du betaler selv returfragten ved fortrydelse. Ved fejl betaler vi.</p>
+      <p class="regret-row"><a class="btn btn-dark" href="#/fortryd">Fortryd aftale</a><span class="fine">Du betaler selv returfragten, når du fortryder. Er der fejl i varen, betaler vi.</span></p>
     </section>
 
     <section id="faq"><h2>Spørgsmål</h2><div class="faq" style="margin:0">${faqHtml()}</div></section>
 
     <section id="kontakt"><div class="contact">
-      <div><h2 style="margin:0 0 4px">Har du et spørgsmål?</h2><p>Vi svarer inden for én hverdag.</p></div>
+      <div><h2 style="margin:0 0 4px">Har du et spørgsmål?</h2><p>Vi svarer på mail inden for én hverdag. Telefon: ${telLink}.</p></div>
       <a class="btn btn-dark" href="mailto:${CONTACT_EMAIL}">${ico('chat')} Skriv til os</a>
     </div></section>
 
     <section id="vilkaar"><h2>Betingelser</h2>
       <div class="acc legal">
         <details id="handel"><summary>Handelsbetingelser</summary><div class="body">
-    <p><b>Sælger:</b> ${BUSINESS.name}, CVR ${BUSINESS.cvr}, ${BUSINESS.city}, Danmark. E-mail: <a class="link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+    <p><b>Sælger:</b> ${BUSINESS.name}, CVR ${BUSINESS.cvr}, ${BUSINESS.address}, Danmark. Telefon: ${telLink}. E-mail: ${mailLink}.</p>
     <p><b>Priser:</b> Alle priser er i danske kroner og er de endelige priser. ${BUSINESS.name} er ikke momsregistreret, så der lægges ikke moms oven i. Fragt vises i kurven og i kassen, før du betaler.</p>
-    <p><b>Bestilling og betaling:</b> Aftalen er indgået, når du har betalt. Du betaler sikkert via Stripe med ${payWays('eller')}. Beløbet trækkes ved bestillingen. Vi gemmer ikke dine kortoplysninger.</p>
+    <p><b>Bestilling og betaling:</b> Aftalen er indgået, når du har betalt. Du betaler sikkert via Stripe med ${payWays('eller')}. Beløbet trækkes ved bestillingen, og du får en ordrebekræftelse på mail. Vi gemmer ikke dine kortoplysninger.</p>
     <p><b>Levering:</b> Vi sender med PostNord i Danmark inden for 3–5 hverdage efter bestillingen. PostNord leverer normalt på 1–3 hverdage.</p>
-    <p><b>Fortrydelsesret:</b> Du kan fortryde dit køb inden for 14 dage efter, at du har modtaget varen. Skriv til os inden fristen, og send varen retur i samme stand senest 14 dage efter. Du betaler selv returfragten. Vi refunderer købsprisen inklusive den oprindelige standardfragt senest 14 dage efter, at vi har modtaget din besked, men vi kan vente, til vi har fået varen retur.</p>
-    <p><b>Reklamation:</b> Du har 2 års reklamationsret efter købeloven. Er der fejl i en vare, laver vi den om eller refunderer den. Skriv til os med et billede af fejlen.</p>
+    <p><b>Fortrydelsesret:</b> Du kan fortryde dit køb uden at give en grund inden for 14 dage, efter at du har fået varen. Har du købt flere varer, regnes fristen fra den sidste. Brug <a class="link" href="#/fortryd">Fortryd aftale</a>, som også står nederst på siden, skriv til os, eller brug standardformularen herunder. Det er nok, at du sender beskeden, før fristen udløber.</p>
+    <p><b>Returnering:</b> Send varen til ${BUSINESS.name}, ${BUSINESS.address}, senest 14 dage efter din besked. Du betaler selv returfragten. Du må gerne se på varen og prøve den, som du ville i en butik. Er den brugt mere end det, kan vi trække værditabet fra.</p>
+    <p><b>Pengene tilbage:</b> Du får det hele tilbage, også fragten, dog højst det, som vores billigste levering koster. Vi betaler med det samme betalingsmiddel, du selv brugte, senest 14 dage efter din besked. Vi kan vente, til vi har fået varen, eller du har vist, at den er sendt.</p>
+    <p><b>Reklamation:</b> Du har 2 års reklamationsret efter købeloven. Er der fejl i en vare, laver vi den om eller giver pengene tilbage, og vi betaler fragten. Skriv til os med et billede af fejlen. Se også <a class="link" href="#/info#reklamation">Reklamationsret</a>.</p>
     <p><b>Klage:</b> Er du utilfreds, så skriv til os, så finder vi en løsning. Du kan også klage til Nævnenes Hus, Toldboden 2, 8800 Viborg, via <a class="link" href="https://naevneneshus.dk" target="_blank" rel="noopener">naevneneshus.dk</a>.</p>
+    <p class="nopdf"><a class="link" href="handelsbetingelser.pdf" target="_blank" rel="noopener">Hent betingelserne som PDF</a></p>
+            </div></details>
+        <details id="formular"><summary>Standardfortrydelsesformular</summary><div class="body">
+    <p>Du kan kopiere teksten til en mail eller skrive den ud. Det er nemmere at bruge <a class="link" href="#/fortryd">Fortryd aftale</a>.</p>
+    <p>(Denne formular udfyldes og returneres kun, hvis fortrydelsesretten gøres gældende)</p>
+    <ul>
+      <li>Til ${BUSINESS.name}, ${BUSINESS.address}, ${CONTACT_EMAIL}:</li>
+      <li>Jeg/vi (*) meddeler herved, at jeg/vi (*) ønsker at gøre fortrydelsesretten gældende i forbindelse med min/vores (*) købsaftale om følgende varer (*)/levering af følgende tjenesteydelser (*)</li>
+      <li>Bestilt den (*)/modtaget den (*)</li>
+      <li>Forbrugerens navn (Forbrugernes navne)</li>
+      <li>Forbrugerens adresse (Forbrugernes adresse)</li>
+      <li>Forbrugerens underskrift (Forbrugernes underskrifter) (kun hvis formularens indhold meddeles på papir)</li>
+      <li>Dato</li>
+    </ul>
+    <p>(*) Det ikke relevante udstreges</p>
+            </div></details>
+        <details id="reklamation"><summary>Reklamationsret</summary><div class="body">
+    <p>Du har 2 års reklamationsret efter købeloven. Er der fejl i en vare, så skriv til ${mailLink} med et billede. Her er EU's officielle oplysning om dine rettigheder:</p>
+    <a class="eu" href="https://europa.eu/youreurope/citizens/consumers/shopping/guarantees-returns/index_da.htm" target="_blank" rel="noopener"><img src="img/eu-retlig-garanti.jpg" width="891" height="1200" loading="lazy" alt="EU's meddelelse om retlig garanti. Retlig garanti på mindst to år for varer, der sælges i Den Europæiske Union. Sælgeren er ansvarlig for mangler, der fandtes, da varen blev leveret, og skal tilbyde gratis reparation eller omlevering og i nogle tilfælde afslag i prisen eller pengene tilbage. Læs mere på europa.eu/youreurope/garantier."></a>
             </div></details>
         <details id="privat"><summary>Privatlivspolitik</summary><div class="body">
-    <p><b>Dataansvarlig:</b> ${BUSINESS.name}, CVR ${BUSINESS.cvr}, ${BUSINESS.city}, ${CONTACT_EMAIL}.</p>
-    <p><b>Når du handler</b> bruger vi dit navn, din adresse, e-mail og telefonnummer til at levere din ordre og svare på spørgsmål. Grundlaget er aftalen med dig. Regnskabsoplysninger gemmer vi i 5 år, som bogføringsloven kræver.</p>
-    <p><b>Hvem ser dine data:</b> Kun dem, der skal bruge dem for at levere: Stripe (betaling), PostNord (fragt) og Cloudflare (sender din bestilling videre til Stripe). Siden ligger hos GitHub Pages, som ligesom andre webhoteller registrerer tekniske oplysninger som IP-adresse. Vi sælger aldrig dine oplysninger.</p>
+    <p><b>Dataansvarlig:</b> ${BUSINESS.name}, CVR ${BUSINESS.cvr}, ${BUSINESS.address}. Telefon: ${telLink}. E-mail: ${mailLink}.</p>
+    <p><b>Når du handler</b> bruger vi dit navn, din adresse, e-mail og telefonnummer til at levere din ordre og svare på spørgsmål. Grundlaget er aftalen med dig. Fortryder du et køb, bruger vi dit navn, din e-mail og dit ordrenummer til at behandle det og sende dig en kvittering. Regnskabsoplysninger gemmer vi i 5 år, som bogføringsloven kræver.</p>
+    <p><b>Hvem ser dine data:</b> Kun dem, der skal bruge dem for at levere: Stripe (betaling), PostNord (fragt), Cloudflare (sender din bestilling videre til Stripe), Resend (sender ordremails) samt ImprovMX og Microsoft (vores mail). Siden ligger hos GitHub Pages, som ligesom andre webhoteller registrerer tekniske oplysninger som IP-adresse. Flere af firmaerne er amerikanske. Bliver oplysninger behandlet i USA, sker det efter EU's regler for overførsel (EU-US Data Privacy Framework eller EU's standardkontrakter). Vi sælger aldrig dine oplysninger.</p>
     ${NEWSLETTER_URL?`<p><b>Nyhedsbrev:</b> Tilmelder du dig, gemmer vi din e-mail hos Brevo, som sender nyhedsbrevet. Grundlaget er dit samtykke. Du kan altid afmelde dig via linket i bunden af hver mail.</p>`:''}
     <p><b>Cookies:</b> Din kurv gemmes kun i din egen browser. Vi bruger kun cookies til statistik og annoncer, hvis du siger ja til det i cookie-banneret. Du kan altid ændre dit valg via "Cookie-indstillinger" nederst på siden.</p>
     <p><b>Dine rettigheder:</b> Du kan få indsigt i, rettet eller slettet dine oplysninger ved at skrive til os. Du kan klage til Datatilsynet (datatilsynet.dk).</p>
             </div></details>
       </div>
-      <p class="fine">${BUSINESS.name} · CVR ${BUSINESS.cvr} · ${BUSINESS.city}</p>
+      <p class="fine">${BUSINESS.name} · CVR ${BUSINESS.cvr} · ${BUSINESS.address} · ${telLink}</p>
     </section>
   </div></div>`;
+}
+/* ================= fortryd aftale (forbrugeraftaleloven § 20 a) =================
+   Kunden udfylder navn, ordre og e-mail, trykker "Bekræft fortrydelse" og får straks en kvittering på mail fra serveren (/fortryd). */
+function viewFortryd(params){
+  const o = store.get('qalam_last_order', null) || {}, given = params.get('ordre') || '', same = !given || given===o.no;
+  const f = (id,label,attrs,val,hint) => `<div class="field"><label for="${id}">${label}</label><input class="input" id="${id}" value="${esc(val||'')}" ${attrs}${hint?` aria-describedby="${id}H"`:''}>${hint?`<small class="hint" id="${id}H">${hint}</small>`:''}</div>`;
+  return `<div class="wrap"><div class="info fort">
+    <h1>Fortryd aftale</h1>
+    <p class="sub">Du kan fortryde i 14 dage, fra du har fået varen. Du behøver ikke at give en grund.</p>
+    <div class="fort-g"><form class="box" id="fortForm" novalidate>
+      ${f('fNavn','Dit navn','autocomplete="name"')}
+      ${f('fOrdre','Ordrenummer','autocomplete="off"', given || o.no, 'Står i din ordrebekræftelse, fx 2512-1234. Kan du ikke finde det, så skriv, hvad du købte og hvornår.')}
+      ${f('fMail','E-mail','type="email" inputmode="email" autocomplete="email" placeholder="navn@mail.dk"', same ? o.email : '', 'Vi sender din kvittering hertil.')}
+      ${f('fVarer','Hvilke varer? <span>(valgfrit)</span>','autocomplete="off" placeholder="Hele ordren"','','Udfyld kun, hvis du vil beholde resten af ordren.')}
+      <button class="btn btn-dark btn-block" id="fortBtn">Bekræft fortrydelse</button>
+    </form>
+    <div><h2>Sådan foregår det</h2>
+    <ol class="steps one">
+      <li><i>1</i><div><b>Du bekræfter her</b><span>Du får straks en kvittering på mail med dato og tidspunkt.</span></div></li>
+      <li><i>2</i><div><b>Du sender varen retur</b><span>Senest 14 dage efter din besked. Adressen står i kvitteringen. Du betaler selv returfragten.</span></div></li>
+      <li><i>3</i><div><b>Du får pengene tilbage</b><span>Senest 14 dage efter din besked. Vi kan vente, til vi har varen, eller du har vist, at den er sendt.</span></div></li>
+    </ol>
+    <p class="fine">Er der fejl i varen, skal du ikke fortryde. Skriv til ${mailLink}, så laver vi den om eller giver pengene tilbage, og vi betaler fragten.</p>
+    <p class="fine">Du kan også fortryde på mail eller med <a class="link" href="#/info#formular">standardformularen</a>. Læs mere i <a class="link" href="#/info#handel">handelsbetingelserne</a>.</p>
+    </div></div>
+  </div></div>`;
+}
+function bindFortryd(){
+  const app = $('#app'), form = $('#fortForm'), btn = $('#fortBtn'), val = id => $('#'+id).value.trim();
+  const clear = el => { el.classList.remove('err'); el.removeAttribute('aria-invalid'); el.parentElement.querySelector('.err-msg')?.remove(); };
+  const fail = m => { $('.pay-err')?.remove(); btn.insertAdjacentHTML('beforebegin', `<p class="pay-err" role="alert">${esc(m)}</p>`); };
+  app.oninput = e => { if(e.target.matches('.input')) clear(e.target); };
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); $('.pay-err')?.remove(); $$('.input', form).forEach(clear);
+    const bad = [['fNavn', val('fNavn').length>1, 'Skriv dit navn.'], ['fOrdre', val('fOrdre').length>2, 'Skriv dit ordrenummer, eller hvad du købte og hvornår.'], ['fMail', /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(val('fMail')), 'Skriv en gyldig e-mail, fx navn@mail.dk.']].filter(x=>!x[1]);
+    if(bad.length){ bad.forEach(([id,,m]) => { const el=$('#'+id); el.classList.add('err'); el.setAttribute('aria-invalid','true'); el.insertAdjacentHTML('afterend', `<span class="err-msg" role="alert">${m}</span>`); });
+      const el=$('#'+bad[0][0]); el.focus({preventScroll:true}); goTo(el.closest('.field'),'center'); return; }
+    if(!CHECKOUT_API){ fail('Forhåndsvisning. Knappen virker kun på qalam.dk.'); return; }
+    const mail = val('fMail'), label = btn.textContent; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Sender …';
+    try{
+      const r = await fetch(CHECKOUT_API + '/fortryd', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({navn:val('fNavn'), ordre:val('fOrdre'), email:mail, varer:val('fVarer')})}), d = await r.json();
+      if(!d.ok) throw new Error(d.error || 'Det virkede ikke. Prøv igen.');
+      app.innerHTML = `<div class="wrap thanks"><svg viewBox="0 0 100 100">${SEAL}</svg>
+        <h1>Din fortrydelse er modtaget</h1>
+        <p class="no">${esc(d.tid)}</p>
+        <p class="t">Vi har sendt en kvittering til ${esc(mail)}. Der står også, hvor du skal sende varen hen. Kan du ikke finde den, så se i uønsket post, eller skriv til ${CONTACT_EMAIL}.</p>
+        <a href="#/" class="btn btn-dark">Tilbage til forsiden</a></div>`;
+      scrollTo(0,0); app.focus({preventScroll:true});
+    }catch(err){ btn.disabled = false; btn.textContent = label;
+      fail(err instanceof TypeError || err instanceof SyntaxError ? `Vi fik ikke forbindelse, så din fortrydelse er ikke sendt. Prøv igen, eller skriv til ${CONTACT_EMAIL}.` : err.message); }
+  });
 }
 function openAnchor(id){ const el=document.getElementById(id); if(!el) return; if(el.tagName==='DETAILS') el.open=true; goTo(el); }
 
@@ -1901,9 +1996,10 @@ function route(){
   if(path.startsWith('/p/')){ const id=path.slice(3).split('?')[0]; app.innerHTML = viewProduct(id, params); bindProduct(); const p=byId(id); if(p) setMeta(`${p.seo||p.name+' – '+p.type} | QALAM`); top(); }
   else if(path==='/kasse'){ track('Til kassen'); app.innerHTML = viewCheckout(); bindCheckout(); setMeta('Kassen | QALAM'); top(); }
   else if(path==='/tak'){ scrollTo(0,0); if(params.get('session_id') && CHECKOUT_API) confirmPayment(params.get('session_id')); else app.innerHTML = viewThanks(); }
+  else if(path==='/fortryd'){ app.innerHTML = viewFortryd(params); bindFortryd(); setMeta('Fortryd aftale | QALAM'); top(); }
   else if(path.startsWith('/info')){ app.innerHTML = viewInfo(); const a=h.split('#')[1]; setTimeout(()=>a&&!back?openAnchor(a):top(), 30); setMeta('Levering, retur og spørgsmål | QALAM'); }
   else { app.innerHTML = viewHome(); setMeta('QALAM – kalligrafi og Ramadan-pynt i sort og guld'); if(window._toShop){ window._toShop=false; scrollTo(0,0); setTimeout(()=>goTo($('#shop .sec-h')),40); } else top(); }
-  const tab = path.startsWith('/info') ? 'info' : (path==='/' && location.hash.includes('shop')) ? 'shop' : path==='/' ? 'home' : '';
+  const tab = path.startsWith('/info') || path==='/fortryd' ? 'info' : (path==='/' && location.hash.includes('shop')) ? 'shop' : path==='/' ? 'home' : '';
   $$('[data-tab]').forEach(a=>a.classList.toggle('on', a.dataset.tab===tab));
   $$('.nav a').forEach(a=>a.classList.toggle('on', path==='/p/'+a.dataset.nav || (a.dataset.nav==='info' && path.startsWith('/info'))));
 }

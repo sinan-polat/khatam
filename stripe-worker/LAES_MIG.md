@@ -20,7 +20,7 @@ Stripe Checkout-side. Kunden betaler hos Stripe og kommer tilbage til `qalam.dk/
 
 ## Test
 Brug først `sk_test_`-nøglen. Betal med testkortet `4242 4242 4242 4242`, en dato i fremtiden og en vilkårlig CVC.
-Ordren dukker op i Stripe under **Payments** (husk "Test mode"). Ordrenummer, navne, farver, adresse, telefon og besked står under **Metadata**.
+Ordren dukker op i Stripe under **Payments** (husk "Test mode"). Varerne står i beskrivelsen, og alle valg, adresse, telefon og besked står under **Metadata**.
 
 ## Status: butikken tager rigtige betalinger
 Sat i gang 25. december 2026 og prøvet samme aften med et rigtigt køb på 5 kr. (ordre 2512-3302). Google Pay er slået til, Klarna er
@@ -28,6 +28,26 @@ slået fra, og butikken hedder QALAM i Stripe. Betalingssiden viser logo og farv
 
 Skal nøglen skiftes en dag: Stripe → API keys → **Create a secret key** → Building your own integration → skabelonen **One-time payments**.
 Cloudflare → qalam-checkout → **Settings → Variables and Secrets → Edit** → ret `STRIPE_SECRET_KEY` → **Deploy**.
+
+## Ordremails
+Når en ordre er betalt, giver Stripe besked til workeren (webhooken `qalam-ordremails` peger på `/stripe`). Workeren henter ordren hos
+Stripe og sender to mails gennem Resend:
+- **"Ny ordre ..."** til ordre@qalam.dk: hvad der skal printes, adresse, telefon og hvornår den senest skal sendes.
+- **"Din ordre ..."** til kunden: varer, priser og levering. Handelsbetingelserne er vedhæftet som PDF, fordi loven kræver, at kunden får dem.
+
+Hver ordre får kun mails én gang. I Stripe står der `ordremail: sendt` på betalingen, når de er sendt.
+
+- Virker det? Åbn https://qalam-checkout.sinanp2020.workers.dev/. Der skal stå `"mails":true`. Sendte mails kan ses på resend.com under **Emails**.
+- Nøglen ligger i Cloudflare som `RESEND_API_KEY` (Secret). Mangler den, virker betalingen stadig, men der kommer ingen mails.
+- DNS-posterne `resend._domainkey`, `rsend` og `send` hos Simply må ikke slettes.
+- CVR, adresse og telefon står to steder: `BUSINESS` i `index.html` og `BUTIK` i `worker.js`.
+- Retter du handelsbetingelserne i `index.html`, skal `handelsbetingelser.pdf` laves igen.
+- Retter du `worker.js`, skal koden også lægges op i Cloudflare. Et push til GitHub opdaterer kun siden.
+
+## Fortryd aftale
+Siden `qalam.dk/#/fortryd` er lovpligtig og skal kunne findes fra alle sider (den står nederst). Kunden får straks en kvittering på mail med
+dato og tidspunkt, og du får en mail med, hvad du skal gøre. Pengene skal være sendt retur senest 14 dage efter beskeden:
+Stripe → betalingen → **Refund**. Du må vente, til du har fået varen, eller kunden har vist, at den er sendt.
 
 ## MobilePay (venter)
 MobilePay koster 35 kr. om måneden plus 1,5 % + 2,80 kr. pr. betaling. Når du vil have det:
